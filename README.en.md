@@ -217,7 +217,6 @@ If AgentGym helps you learn AI Agents systematically, consider giving the repo a
 ## Privacy, Dual License & Acknowledgements
 
 - **Offline-First Privacy**: AgentGym declares no `android.permission.INTERNET` and embeds no third-party telemetry, ads, or network SDKs. All learning records stay on your device (see [docs/privacy.md](docs/privacy.md)).
-- **Archive Note**: This public repository starts from a clean `v1.4.1` snapshot matching the production-signed v1.4.1 APK byte-for-byte. Early development history and full acceptance evidence archives are retained in the private repository `AgentGym-archive`.
 - **Dual License** (see [NOTICE](NOTICE)):
   - **Application source code, build scripts, and tooling**: Licensed under **[Apache License 2.0](LICENSE)**.
   - **Bundled curriculum, learning paths, glossary, and question bank**: Adapted from Datawhale's **[Hello-Agents](https://github.com/datawhalechina/hello-agents)** (copyright **Hello-Agents / Datawhale contributors**) and licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** (Attribution-NonCommercial-ShareAlike 4.0 International). See [CONTENT-LICENSE.md](CONTENT-LICENSE.md) and [docs/content-attribution.md](docs/content-attribution.md). Commercial use of the bundled Hello-Agents content is prohibited; if you build a commercial app from AgentGym's source code, remove and replace the Hello-Agents content assets.

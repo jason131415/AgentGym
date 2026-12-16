@@ -245,7 +245,6 @@ python -m unittest discover -s scripts/tests -v
 ## 隐私承诺、开源许可与致谢
 
 - **零联网隐私承诺**：本应用不声明 `android.permission.INTERNET`，无账号系统、无任何统计/广告/崩溃/网络 SDK，学习记录 100% 存储在你的手机本地（详见 [隐私说明](docs/privacy.md)）。
-- **仓库归档说明**：本公开仓库以 `v1.4.1` 干净代码快照起步，v1.4.1 正式签名 APK 与原始冻结发布逐字节一致；早期完整开发提交历史与过程验收归档保留于私有归档仓 `AgentGym-archive`。
 - **双许可说明**（详见 [NOTICE](NOTICE)）：
   - **应用源代码、构建脚本与工具**：基于 **[Apache License 2.0](LICENSE)** 开源。
   - **内置课程内容、学习路径、术语表与题库**：改编自 Datawhale 社区开源项目 **[Hello-Agents](https://github.com/datawhalechina/hello-agents)**，版权归 **Hello-Agents / Datawhale contributors** 所有，遵循 **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)**（署名—非商业性使用—相同方式共享 4.0 国际），详见 [CONTENT-LICENSE.md](CONTENT-LICENSE.md) 与 [内容来源与许可](docs/content-attribution.md)。课程内容**不可用于商业用途**；如基于本应用源码开发商业产品，请移除并替换 Hello-Agents 课程资产。
