@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "courseId": "hello-agents.zh-cn",
+  "recommended": {
+    "title": "初学者推荐路径",
+    "description": "为零基础学习者精选的进修路线：14 站带你先建立智能体与大模型的核心认知，亲手写出第一个智能体，再逐步进入工程深水区。每站先走必读知识点，选读内容（标「选读」）可在该站或稍后按兴趣补齐——学习记录与完整课程完全共享。",
+    "units": [
+      {
+        "id": "rp.u01",
+        "title": "第一站 · 认识智能体",
+        "summary": "从扫地机器人到大语言模型：智能体是什么、怎么想、怎么干活——全课程的概念地基。",
+        "kpIds": [
+          "ha.beg.p1",
+          "ha.beg.ch01.k02",
+          "ha.beg.p2",
+          "ha.beg.p3",
+          "ha.beg.ch01.k05",
+          "ha.beg.ch01.k06",
+          "ha.beg.ch01.k07",
+          "ha.beg.ch01.k08"
+        ],
+        "optionalKpIds": []
+      },
+      {
+        "id": "rp.u02",
+        "title": "第二站 · 智能体从哪里来",
+        "summary": "七十年路线之争的三个关键转弯：联结主义、强化学习与预训练——读必读三课即可继续，历史细节留给选读。",
+        "kpIds": [
+          "ha.beg.ch02.k06",
+          "ha.beg.p5",
+          "ha.beg.ch02.k08"
+        ],
+        "optionalKpIds": [
+          "ha.beg.p4",
+          "ha.beg.ch02.k02",
+          "ha.beg.ch02.k03",
+          "ha.beg.ch02.k04",
+          "ha.beg.ch02.k05"
+        ]
+      },
+      {
+        "id": "rp.u03",
+        "title": "第三站 · 读懂大语言模型",
+        "summary": "智能体的引擎：注意力与自回归、提示词与温度、分词、选型与幻觉——知其所以然，用之不踩坑。",
+        "kpIds": [
+          "ha.beg.ch03.k02",
+          "ha.beg.ch03.k03",
+          "ha.beg.ch03.k04",
+          "ha.beg.ch03.k05",
+          "ha.beg.ch03.k06",
+          "ha.beg.ch03.k08"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch03.k01",
+          "ha.beg.ch03.k07"
+        ]
+      },
+      {
+        "id": "rp.u04",
+        "title": "第四站 · 亲手写出第一个智能体",
+        "summary": "从封装一次模型调用开始，走过 ReAct、Plan-and-Solve、Reflection 三种范式——本站全为必读：这是“基本实现”的主战场。",
+        "kpIds": [
+          "ha.beg.ch04.k01",
+          "ha.beg.ch04.k02",
+          "ha.beg.ch04.k03",
+          "ha.beg.ch04.k04",
+          "ha.beg.ch04.k05",
+          "ha.beg.ch04.k06",
+          "ha.beg.ch04.k07",
+          "ha.beg.ch04.k08",
+          "ha.beg.ch04.k09",
+          "ha.beg.ch04.k10"
+        ],
+        "optionalKpIds": []
+      },
+      {
+        "id": "rp.u05",
+        "title": "第五站 · 用平台快速搭建",
+        "summary": "低代码平台让你一小时搭出能用的智能体：懂它的价值与选型即可，四个平台的具体玩法按需选读。",
+        "kpIds": [
+          "ha.beg.ch05.k01",
+          "ha.beg.ch05.k02"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch05.k03",
+          "ha.beg.ch05.k04",
+          "ha.beg.ch05.k05",
+          "ha.beg.ch05.k06",
+          "ha.beg.ch05.k07",
+          "ha.beg.ch05.k08",
+          "ha.beg.ch05.k09",
+          "ha.beg.ch05.k10"
+        ]
+      },
+      {
+        "id": "rp.u06",
+        "title": "第六站 · 框架：别人的轮子",
+        "summary": "为什么需要框架、四个框架怎么选、图结构为什么越来越流行——各框架的深入玩法留给选读。",
+        "kpIds": [
+          "ha.beg.ch06.k01",
+          "ha.beg.ch06.k02",
+          "ha.beg.ch06.k09"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch06.k03",
+          "ha.beg.ch06.k04",
+          "ha.beg.ch06.k05",
+          "ha.beg.ch06.k06",
+          "ha.beg.ch06.k07",
+          "ha.beg.ch06.k08",
+          "ha.beg.ch06.k10"
+        ]
+      },
+      {
+        "id": "rp.u07",
+        "title": "第七站 · 造自己的框架",
+        "summary": "从使用者到建造者：万物皆工具、数据契约、函数调用与工具注册——亲手把第 4 章的手写代码升格成框架。",
+        "kpIds": [
+          "ha.beg.ch07.k01",
+          "ha.beg.ch07.k02",
+          "ha.beg.ch07.k06",
+          "ha.beg.ch07.k10",
+          "ha.beg.ch07.k11"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch07.k03",
+          "ha.beg.ch07.k04",
+          "ha.beg.ch07.k05",
+          "ha.beg.ch07.k07",
+          "ha.beg.ch07.k08",
+          "ha.beg.ch07.k09",
+          "ha.beg.ch07.k12"
+        ]
+      },
+      {
+        "id": "rp.u08",
+        "title": "第八站 · 给智能体装上记忆",
+        "summary": "模型天生没有记性：四类记忆与 RAG 两阶段——让智能体“记得你、知道事”。检索工程细节按需选读。",
+        "kpIds": [
+          "ha.beg.ch08.k01",
+          "ha.beg.ch08.k02",
+          "ha.beg.ch08.k04",
+          "ha.beg.ch08.k06",
+          "ha.beg.ch08.k07"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch08.k03",
+          "ha.beg.ch08.k05",
+          "ha.beg.ch08.k08",
+          "ha.beg.ch08.k09",
+          "ha.beg.ch08.k10"
+        ]
+      },
+      {
+        "id": "rp.u09",
+        "title": "第九站 · 管好模型的视野",
+        "summary": "上下文工程：窗口越大越要会管——注意力预算、按需加载、跨天策略与命令安全边界。",
+        "kpIds": [
+          "ha.beg.ch09.k01",
+          "ha.beg.ch09.k02",
+          "ha.beg.ch09.k03",
+          "ha.beg.ch09.k04",
+          "ha.beg.ch09.k11"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch09.k05",
+          "ha.beg.ch09.k06",
+          "ha.beg.ch09.k07",
+          "ha.beg.ch09.k08",
+          "ha.beg.ch09.k09",
+          "ha.beg.ch09.k10",
+          "ha.beg.ch09.k12"
+        ]
+      },
+      {
+        "id": "rp.u10",
+        "title": "第十站 · 让系统开口说话",
+        "summary": "标准化通信协议：为什么需要、三条车道与 MCP 的核心机制——智能体互联时代的通用语言。",
+        "kpIds": [
+          "ha.beg.ch10.k01",
+          "ha.beg.ch10.k02",
+          "ha.beg.ch10.k03",
+          "ha.beg.ch10.k04",
+          "ha.beg.ch10.k06"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch10.k05",
+          "ha.beg.ch10.k07",
+          "ha.beg.ch10.k08",
+          "ha.beg.ch10.k09",
+          "ha.beg.ch10.k10",
+          "ha.beg.ch10.k11",
+          "ha.beg.ch10.k12"
+        ]
+      },
+      {
+        "id": "rp.u11",
+        "title": "第十一站 · 训练智能体",
+        "summary": "Agentic-RL：智能体不是只靠提示词调教——训练闭环与奖励设计的核心思想。训练工程细节量力选读。",
+        "kpIds": [
+          "ha.beg.ch11.k01",
+          "ha.beg.ch11.k02",
+          "ha.beg.ch11.k03",
+          "ha.beg.ch11.k05"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch11.k04",
+          "ha.beg.ch11.k06",
+          "ha.beg.ch11.k07",
+          "ha.beg.ch11.k08",
+          "ha.beg.ch11.k09",
+          "ha.beg.ch11.k10",
+          "ha.beg.ch11.k11",
+          "ha.beg.ch11.k12",
+          "ha.beg.ch11.k13",
+          "ha.beg.ch11.k14"
+        ]
+      },
+      {
+        "id": "rp.u12",
+        "title": "第十二站 · 验收你的智能体",
+        "summary": "系统化评估：评估对象、工具调用链路、分类报告与质量闭环——没有评估的改进都是盲飞。",
+        "kpIds": [
+          "ha.beg.ch12.k01",
+          "ha.beg.ch12.k02",
+          "ha.beg.ch12.k03",
+          "ha.beg.ch12.k05",
+          "ha.beg.ch12.k07",
+          "ha.beg.ch12.k08",
+          "ha.beg.ch12.k11"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch12.k04",
+          "ha.beg.ch12.k06",
+          "ha.beg.ch12.k09",
+          "ha.beg.ch12.k10"
+        ]
+      },
+      {
+        "id": "rp.u13",
+        "title": "第十三站 · 三个毕业项目",
+        "summary": "实战演练：旅行助手、深度研究、赛博小镇——每项目先走骨架课（链路、拆分、交接、记忆），工程细节按项目选读。",
+        "kpIds": [
+          "ha.beg.ch13.k01",
+          "ha.beg.ch13.k02",
+          "ha.beg.ch13.k05",
+          "ha.beg.ch13.k07",
+          "ha.beg.ch14.k01",
+          "ha.beg.ch14.k03",
+          "ha.beg.ch15.k01",
+          "ha.beg.ch15.k03",
+          "ha.beg.ch15.k04"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch13.k03",
+          "ha.beg.ch13.k04",
+          "ha.beg.ch13.k06",
+          "ha.beg.ch13.k08",
+          "ha.beg.ch13.k09",
+          "ha.beg.ch13.k10",
+          "ha.beg.ch13.k11",
+          "ha.beg.ch13.k12",
+          "ha.beg.ch13.k13",
+          "ha.beg.ch14.k02",
+          "ha.beg.ch14.k04",
+          "ha.beg.ch14.k05",
+          "ha.beg.ch14.k06",
+          "ha.beg.ch14.k07",
+          "ha.beg.ch14.k08",
+          "ha.beg.ch14.k09",
+          "ha.beg.ch14.k10",
+          "ha.beg.ch14.k11",
+          "ha.beg.ch14.k12",
+          "ha.beg.ch14.k13",
+          "ha.beg.ch15.k02",
+          "ha.beg.ch15.k05",
+          "ha.beg.ch15.k06",
+          "ha.beg.ch15.k07",
+          "ha.beg.ch15.k08",
+          "ha.beg.ch15.k09",
+          "ha.beg.ch15.k10",
+          "ha.beg.ch15.k11",
+          "ha.beg.ch15.k12",
+          "ha.beg.ch15.k13"
+        ]
+      },
+      {
+        "id": "rp.u14",
+        "title": "第十四站 · 毕业设计",
+        "summary": "把全部所学变成一个可交付的系统：问题优先、范围控制、可复现交付、README 契约与项目质量五维——出发吧。",
+        "kpIds": [
+          "ha.beg.ch16.k01",
+          "ha.beg.ch16.k02",
+          "ha.beg.ch16.k03",
+          "ha.beg.ch16.k04",
+          "ha.beg.ch16.k07",
+          "ha.beg.ch16.k11",
+          "ha.beg.ch16.k12"
+        ],
+        "optionalKpIds": [
+          "ha.beg.ch16.k05",
+          "ha.beg.ch16.k06",
+          "ha.beg.ch16.k08",
+          "ha.beg.ch16.k09",
+          "ha.beg.ch16.k10"
+        ]
+      }
+    ]
+  }
+}

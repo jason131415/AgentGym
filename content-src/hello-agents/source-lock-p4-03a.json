@@ -1,0 +1,27 @@
+{
+  "repository": "jason131415/hello-agents",
+  "remoteUrl": "https://github.com/jason131415/hello-agents",
+  "commitSha": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+  "files": [
+    {
+      "chapterId": "ha.ch01",
+      "path": "docs/chapter1/第一章 初识智能体.md",
+      "blobSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f"
+    },
+    {
+      "chapterId": "ha.ch02",
+      "path": "docs/chapter2/第二章 智能体发展史.md",
+      "blobSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb"
+    },
+    {
+      "chapterId": "ha.ch03",
+      "path": "docs/chapter3/第三章 大语言模型基础.md",
+      "blobSha": "833925875759027be64a175188e42d1eda3ecd59"
+    },
+    {
+      "chapterId": "ha.ch04",
+      "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+      "blobSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "PASS_EXACT_EXTENSION",
+  "parentRawSha256": "f1743e8cec5c0717bf99ea940b07ae8975ebb1a092ce060391b169e9a4cd9df0",
+  "parentCanonical": "3f6aa3946a16c46307ef5d7a51c7295308244a76a263f8943a116b333e1349a2",
+  "rawSha256": "e4b7504216ffe91f4bc9303321c7a2f4e8e72ee20f32dd709086a450fa61c362",
+  "canonical": "66ee8fcc0a12cdc1a30af2f1917c4530c3067d1a86de9511dc895d905eb7af76",
+  "contentVersion": "3.0+5caceca4e4c9.p6-02g-final2-closure1",
+  "oldBlocks": 2417,
+  "newBlocks": 2424,
+  "unchangedKps": 174,
+  "questions": 369,
+  "measurements": [
+    {
+      "id": "ha.ch05.s02.kp01",
+      "U": 1642,
+      "L": 9,
+      "N": 2,
+      "T": 9.96,
+      "E": 10,
+      "oldBlockCount": 14,
+      "appendCount": 3,
+      "mappedBlocks": [
+        "ha.ch05.s02.kp01.card01.block.014",
+        "ha.ch05.s02.kp01.card01.block.015",
+        "ha.ch05.s02.kp01.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch12.s02.kp03",
+      "U": 1647,
+      "L": 25,
+      "N": 2,
+      "T": 11.318333333333333,
+      "E": 12,
+      "oldBlockCount": 17,
+      "appendCount": 4,
+      "mappedBlocks": [
+        "ha.ch12.s02.kp03.card01.block.017",
+        "ha.ch12.s02.kp03.card01.block.018",
+        "ha.ch12.s02.kp03.card01.block.019",
+        "ha.ch12.s02.kp03.card01.block.020"
+      ]
+    }
+  ],
+  "producerWarnings": []
+}

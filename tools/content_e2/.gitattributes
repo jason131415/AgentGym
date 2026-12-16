@@ -1,0 +1,2 @@
+# The immutable E1 fingerprint has a byte-level trust hash on every platform.
+e1-compatibility-baseline.json text eol=lf

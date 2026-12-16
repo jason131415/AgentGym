@@ -1,0 +1,2104 @@
+{
+  "chapter": {
+    "id": "ha.ch02",
+    "title": "第二章 智能体发展史",
+    "order": 2,
+    "summary": "从符号主义、规则对话和心智社会走向学习范式与 LLM 智能体。",
+    "sections": [
+      {
+        "id": "ha.ch02.s01",
+        "title": "基于符号与逻辑的早期智能体",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch02.s01.kp01",
+            "title": "物理符号系统假说",
+            "summary": "符号主义把智能解释为符号表示与规则操作，并提出充分性和必要性论断。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-02"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch02.s01.kp01.card01",
+                "title": "物理符号系统假说",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "符号主义把外部世界表示为内部符号，再依据显式规则进行推理和行动规划。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "PSSH 的充分性论断认为物理符号系统具有产生通用智能行为的充分手段；必要性论断认为展现通用智能行为的系统本质上必是物理符号系统。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch02.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.1 基于符号与逻辑的早期智能体",
+                  "2.1.1 物理符号系统假说"
+                ],
+                "lineStart": 20,
+                "lineEnd": 36,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch02.s01.kp02",
+            "title": "符号系统的适用边界",
+            "summary": "通过专家系统和 SHRDLU 认识规则系统的成就及开放环境中的脆弱性。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch02.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-02"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch02.s01.kp02.card01",
+                "title": "符号系统的适用边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "专家系统依赖人工编码的知识库与推理规则；SHRDLU 在规则明确的积木世界中结合语言、规划和记忆。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "这些成果在限定领域有效，进入开放环境后会遭遇知识获取、常识、框架问题与规则外情形造成的脆弱性。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch02.002",
+                  "ha.q.ch02.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.1 基于符号与逻辑的早期智能体",
+                  "2.1.4 符号主义面临的根本性挑战"
+                ],
+                "lineStart": 101,
+                "lineEnd": 117,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.1 基于符号与逻辑的早期智能体",
+                  "2.1.2 专家系统"
+                ],
+                "lineStart": 54,
+                "lineEnd": 59,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.1 基于符号与逻辑的早期智能体",
+                  "2.1.3 SHRDLU"
+                ],
+                "lineStart": 75,
+                "lineEnd": 99,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch02.s02",
+        "title": "构建基于规则的聊天机器人",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch02.s02.kp01",
+            "title": "ELIZA 的设计思想",
+            "summary": "识别 ELIZA 如何以规则转换制造理解与共情的表象。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch02.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-02"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch02.s02.kp01.card01",
+                "title": "ELIZA 的设计思想",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "ELIZA 的 DOCTOR 脚本识别输入关键词，把用户陈述转换成开放式提问。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "这种对话效果不意味着程序理解情感或内容；它展示了句式转换能制造智能与共情的表象。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch02.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.2 构建基于规则的聊天机器人",
+                  "2.2.1 ELIZA 的设计思想"
+                ],
+                "lineStart": 123,
+                "lineEnd": 131,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch02.s02.kp02",
+            "title": "模式匹配与文本替换",
+            "summary": "掌握关键词优先级、分解、代词转换、重组的规则回应流程。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch02.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-02"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch02.s02.kp02.card01",
+                "title": "模式匹配与文本替换",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "输入出现多个关键词时先选优先级最高的规则，再用带通配符的分解规则捕获片段。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "对片段进行代词转换后，选择重组模板生成回应；无匹配或分解失败时可退回通用回应。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch02.004",
+                  "ha.q.ch02.010"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.2 构建基于规则的聊天机器人",
+                  "2.2.2 模式匹配与文本替换"
+                ],
+                "lineStart": 133,
+                "lineEnd": 173,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch02.s03",
+        "title": "马文·明斯基的心智社会",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch02.s03.kp01",
+            "title": "心智社会的协作观",
+            "summary": "理解专门化简单单元如何通过局部协作产生复杂行为。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch02.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-02"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch02.s03.kp01.card01",
+                "title": "心智社会的协作观",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "明斯基反思单一、集中的推理核心，把心智看成许多功能专门化的简单智能体组成的社会。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "简单智能体形成机构，经激活与抑制协作；复杂行为从局部交互中涌现，而非由某个单元掌握全局计划。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch02.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.3 马文·明斯基的心智社会",
+                  "2.3.2 作为协作体的智能"
+                ],
+                "lineStart": 306,
+                "lineEnd": 321,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.3 马文·明斯基的心智社会",
+                  "2.3.1 对单一整体智能模型的反思"
+                ],
+                "lineStart": 292,
+                "lineEnd": 304,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.3 马文·明斯基的心智社会",
+                  "2.3.3 对多智能体系统的理论启发"
+                ],
+                "lineStart": 328,
+                "lineEnd": 340,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch02.s04",
+        "title": "学习范式的演进与现代智能体",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch02.s04.kp01",
+            "title": "联结主义的学习方式",
+            "summary": "区分显式符号规则与分布式权重表示及样本学习。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch02.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-02"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch02.s04.kp01.card01",
+                "title": "联结主义的学习方式",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "联结主义以大量简单处理单元和连接权重分布式表示知识。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "系统接触样本并迭代调整权重；这与预先把知识写成规则的符号主义形成区别。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch02.006"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.4 学习范式的演进与现代智能体",
+                  "2.4.1 从符号到联结"
+                ],
+                "lineStart": 350,
+                "lineEnd": 365,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch02.s04.kp02",
+            "title": "强化学习的交互反馈",
+            "summary": "掌握智能体、环境、状态、行动和奖励构成的学习循环。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch02.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-02"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch02.s04.kp02.card01",
+                "title": "强化学习的交互反馈",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "强化学习让智能体在环境状态下选择行动，再根据环境奖励调整策略。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "AlphaGo 自我对弈中，棋盘布局是状态、落子是行动、胜负是反馈；学习来自反复交互。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch02.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.4 学习范式的演进与现代智能体",
+                  "2.4.2 基于强化学习的智能体"
+                ],
+                "lineStart": 367,
+                "lineEnd": 381,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch02.s04.kp03",
+            "title": "预训练与 LLM 智能体",
+            "summary": "理解大规模预训练如何提供通用知识基础，再用于感知、规划和执行。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch02.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-02"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch02.s04.kp03.card01",
+                "title": "预训练与 LLM 智能体",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "预训练在海量通用文本上通过自监督任务学习语言和背景知识；后续可用较少任务数据微调。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "以 LLM 为核心的现代智能体把语言理解与环境交互结合，用于感知、规划、决策和执行；它承接了前面多种范式的能力。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch02.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.4 学习范式的演进与现代智能体",
+                  "2.4.3 基于大规模数据的预训练"
+                ],
+                "lineStart": 400,
+                "lineEnd": 427,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter2/第二章 智能体发展史.md",
+                "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+                "headingPath": [
+                  "第二章 智能体发展史",
+                  "2.4 学习范式的演进与现代智能体",
+                  "2.4.4 基于大语言模型的智能体"
+                ],
+                "lineStart": 429,
+                "lineEnd": 451,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch02.001",
+      "ha.qt.ch02.002",
+      "ha.qt.ch02.003",
+      "ha.qt.ch02.004",
+      "ha.qt.ch02.005",
+      "ha.qt.ch02.006",
+      "ha.qt.ch02.007",
+      "ha.qt.ch02.008",
+      "ha.qt.ch02.009",
+      "ha.qt.ch02.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch02.001",
+      "knowledgePointIds": [
+        "ha.ch02.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "物理符号系统假说的充分性论断是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "符号系统具备产生通用智能行为的充分手段"
+        },
+        {
+          "id": "b",
+          "text": "所有符号必须由人手输入"
+        },
+        {
+          "id": "c",
+          "text": "所有智能都依赖神经网络"
+        },
+        {
+          "id": "d",
+          "text": "符号系统只能在积木世界工作"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "充分性谈符号系统是否具备产生通用智能的手段；必要性才反过来约束通用智能系统的本质。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.1 物理符号系统假说"
+          ],
+          "lineStart": 20,
+          "lineEnd": 36,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch02.002",
+      "knowledgePointIds": [
+        "ha.ch02.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "为什么 SHRDLU 在积木世界成功不等于能直接处理开放现实？",
+      "options": [
+        {
+          "id": "a",
+          "text": "它不支持自然语言"
+        },
+        {
+          "id": "b",
+          "text": "它依赖规则明确的封闭环境，开放世界有例外与常识缺口"
+        },
+        {
+          "id": "c",
+          "text": "它没有规划能力"
+        },
+        {
+          "id": "d",
+          "text": "它采用了神经网络"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "SHRDLU 集成语言、规划和记忆，但其能力边界仍由封闭且规则完备的积木世界决定。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.4 符号主义面临的根本性挑战"
+          ],
+          "lineStart": 101,
+          "lineEnd": 117,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.2 专家系统"
+          ],
+          "lineStart": 54,
+          "lineEnd": 59,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.3 SHRDLU"
+          ],
+          "lineStart": 75,
+          "lineEnd": 99,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch02.003",
+      "knowledgePointIds": [
+        "ha.ch02.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "ELIZA 通过什么方式产生似乎理解用户的回应？",
+      "options": [
+        {
+          "id": "a",
+          "text": "训练大型语言模型"
+        },
+        {
+          "id": "b",
+          "text": "根据关键词和预设规则把陈述转成提问"
+        },
+        {
+          "id": "c",
+          "text": "查询外部知识库后事实核查"
+        },
+        {
+          "id": "d",
+          "text": "先生成完整行动计划"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "ELIZA 的 DOCTOR 脚本主要进行关键词识别和句式转换，效果并不证明理解对话内容。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.2 构建基于规则的聊天机器人",
+            "2.2.1 ELIZA 的设计思想"
+          ],
+          "lineStart": 123,
+          "lineEnd": 131,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch02.004",
+      "knowledgePointIds": [
+        "ha.ch02.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "ELIZA 输入含多个关键词时，先按什么选择规则？",
+      "options": [
+        {
+          "id": "a",
+          "text": "关键词长度"
+        },
+        {
+          "id": "b",
+          "text": "规则预设的关键词优先级"
+        },
+        {
+          "id": "c",
+          "text": "上一轮模型评分"
+        },
+        {
+          "id": "d",
+          "text": "随机选择所有规则"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "规则库给关键词设优先级；确定规则后才分解输入、转换代词和重组回应。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.2 构建基于规则的聊天机器人",
+            "2.2.2 模式匹配与文本替换"
+          ],
+          "lineStart": 133,
+          "lineEnd": 173,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch02.005",
+      "knowledgePointIds": [
+        "ha.ch02.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "心智社会中复杂行为从何而来？",
+      "options": [
+        {
+          "id": "a",
+          "text": "一个全知的中央控制器"
+        },
+        {
+          "id": "b",
+          "text": "简单单元之间的局部协作与激活抑制"
+        },
+        {
+          "id": "c",
+          "text": "单一固定规则表直接包含所有动作"
+        },
+        {
+          "id": "d",
+          "text": "每个底层单元各自掌握完整计划"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "明斯基的方案让专门化单元组成机构，复杂行为由局部交互涌现。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.2 作为协作体的智能"
+          ],
+          "lineStart": 306,
+          "lineEnd": 321,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.1 对单一整体智能模型的反思"
+          ],
+          "lineStart": 292,
+          "lineEnd": 304,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.3 对多智能体系统的理论启发"
+          ],
+          "lineStart": 328,
+          "lineEnd": 340,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch02.006",
+      "knowledgePointIds": [
+        "ha.ch02.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "联结主义如何主要表示和获得知识？",
+      "options": [
+        {
+          "id": "a",
+          "text": "手工编写统一逻辑规则"
+        },
+        {
+          "id": "b",
+          "text": "在连接权重中分布式表示并通过样本调整权重"
+        },
+        {
+          "id": "c",
+          "text": "只保存逐字对话模板"
+        },
+        {
+          "id": "d",
+          "text": "把动作后的奖励写进规则库"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "联结主义的知识分布在连接权重中，学习过程逐步调整这些权重。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.1 从符号到联结"
+          ],
+          "lineStart": 350,
+          "lineEnd": 365,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch02.007",
+      "knowledgePointIds": [
+        "ha.ch02.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "AlphaGo 自我对弈中的胜负信号对应强化学习的哪个要素？",
+      "options": [
+        {
+          "id": "a",
+          "text": "状态"
+        },
+        {
+          "id": "b",
+          "text": "行动"
+        },
+        {
+          "id": "c",
+          "text": "奖励"
+        },
+        {
+          "id": "d",
+          "text": "知识库"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "explanation": "棋盘布局对应状态、落子对应行动，胜负反馈用于评价并改进策略。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.2 基于强化学习的智能体"
+          ],
+          "lineStart": 367,
+          "lineEnd": 381,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch02.008",
+      "knowledgePointIds": [
+        "ha.ch02.s04.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "预训练阶段的主要目标是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "为每个任务从零手工编码规则"
+        },
+        {
+          "id": "b",
+          "text": "用大量通用文本通过自监督学习语言和背景知识"
+        },
+        {
+          "id": "c",
+          "text": "仅对某个下游任务作人工标注"
+        },
+        {
+          "id": "d",
+          "text": "让智能体直接执行外部工具"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "通用语料上的自监督预训练先形成广泛知识基础，特定任务适配可在之后进行。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.3 基于大规模数据的预训练"
+          ],
+          "lineStart": 400,
+          "lineEnd": 427,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.4 基于大语言模型的智能体"
+          ],
+          "lineStart": 429,
+          "lineEnd": 451,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch02.009",
+      "knowledgePointIds": [
+        "ha.ch02.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "专家系统的知识库与推理机如何分工？",
+      "options": [
+        {
+          "id": "a",
+          "text": "知识库存规则，推理机依据事实应用规则"
+        },
+        {
+          "id": "b",
+          "text": "知识库执行工具，推理机保存图片"
+        },
+        {
+          "id": "c",
+          "text": "两者都只负责聊天模板"
+        },
+        {
+          "id": "d",
+          "text": "推理机负责人工访谈，知识库负责奖励"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把存放领域规则的知识库和依据事实寻找、应用规则的推理机分开。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.4 符号主义面临的根本性挑战"
+          ],
+          "lineStart": 101,
+          "lineEnd": 117,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.2 专家系统"
+          ],
+          "lineStart": 54,
+          "lineEnd": 59,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.3 SHRDLU"
+          ],
+          "lineStart": 75,
+          "lineEnd": 99,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch02.010",
+      "knowledgePointIds": [
+        "ha.ch02.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "ELIZA 分解出用户片段后，为什么要做代词转换？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保持回应中的对话指向连贯"
+        },
+        {
+          "id": "b",
+          "text": "把所有词换成数字 ID"
+        },
+        {
+          "id": "c",
+          "text": "给规则库训练新权重"
+        },
+        {
+          "id": "d",
+          "text": "验证事实是否真实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "从用户视角转为机器人回应时，I/you 等代词需转换，再进入重组模板。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.2 构建基于规则的聊天机器人",
+            "2.2.2 模式匹配与文本替换"
+          ],
+          "lineStart": 133,
+          "lineEnd": 173,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch02.001",
+      "knowledgePointIds": [
+        "ha.ch02.s01.kp01",
+        "ha.ch02.s01.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "应如何解释？",
+      "options": [
+        {
+          "id": "a",
+          "text": "符号推理可在限定场景有效，但手工知识与规则外情形形成瓶颈"
+        },
+        {
+          "id": "b",
+          "text": "PSSH 保证任何规则系统都能覆盖开放世界"
+        },
+        {
+          "id": "c",
+          "text": "只要使用专家系统就不会遇到常识缺口"
+        },
+        {
+          "id": "d",
+          "text": "SHRDLU 已证明规则外情形可自动解决"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "PSSH 指向符号处理的可能性；专家系统和 SHRDLU 的经验同时暴露知识获取与脆弱性。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.1 物理符号系统假说"
+          ],
+          "lineStart": 20,
+          "lineEnd": 36,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.4 符号主义面临的根本性挑战"
+          ],
+          "lineStart": 101,
+          "lineEnd": 117,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.2 专家系统"
+          ],
+          "lineStart": 54,
+          "lineEnd": 59,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.3 SHRDLU"
+          ],
+          "lineStart": 75,
+          "lineEnd": 99,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "某团队按 PSSH 把知识编码为规则，原型在封闭场景表现好，部署到开放环境后频繁遇到未写入规则的例外。"
+    },
+    {
+      "id": "ha.qt.ch02.002",
+      "knowledgePointIds": [
+        "ha.ch02.s02.kp01",
+        "ha.ch02.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "对它最准确的判断是？",
+      "options": [
+        {
+          "id": "a",
+          "text": "它通过关键词优先级、分解和重组模拟对话，不因此证明理解情感"
+        },
+        {
+          "id": "b",
+          "text": "它依赖预训练获得情感知识"
+        },
+        {
+          "id": "c",
+          "text": "它先做自我反思再输出"
+        },
+        {
+          "id": "d",
+          "text": "它完全不使用文本替换"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "ELIZA 的设计意图和具体规则流程共同说明，对话表象由句式转换产生。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.2 构建基于规则的聊天机器人",
+            "2.2.1 ELIZA 的设计思想"
+          ],
+          "lineStart": 123,
+          "lineEnd": 131,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.2 构建基于规则的聊天机器人",
+            "2.2.2 模式匹配与文本替换"
+          ],
+          "lineStart": 133,
+          "lineEnd": 173,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "一个聊天程序把“我很难过”改写为提问；输入含多个关键词时按预设顺序选规则。"
+    },
+    {
+      "id": "ha.qt.ch02.003",
+      "knowledgePointIds": [
+        "ha.ch02.s01.kp02",
+        "ha.ch02.s03.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "这一转向回应了什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "集中规则系统在常识和变化环境中的局限，转向局部协作产生复杂行为"
+        },
+        {
+          "id": "b",
+          "text": "专家系统已能解决全部开放环境问题"
+        },
+        {
+          "id": "c",
+          "text": "局部单元各自必须拥有全局规划"
+        },
+        {
+          "id": "d",
+          "text": "心智社会主张只用单一推理机"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "符号系统的知识与脆弱性问题促使明斯基反思单一核心，提出协作与涌现。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.4 符号主义面临的根本性挑战"
+          ],
+          "lineStart": 101,
+          "lineEnd": 117,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.2 专家系统"
+          ],
+          "lineStart": 54,
+          "lineEnd": 59,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.3 SHRDLU"
+          ],
+          "lineStart": 75,
+          "lineEnd": 99,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.2 作为协作体的智能"
+          ],
+          "lineStart": 306,
+          "lineEnd": 321,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.1 对单一整体智能模型的反思"
+          ],
+          "lineStart": 292,
+          "lineEnd": 304,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.3 对多智能体系统的理论启发"
+          ],
+          "lineStart": 328,
+          "lineEnd": 340,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "某研究者不再继续扩大单一专家系统的规则库，而把简单专门化单元组织成协作机构。"
+    },
+    {
+      "id": "ha.qt.ch02.004",
+      "knowledgePointIds": [
+        "ha.ch02.s04.kp01",
+        "ha.ch02.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "两者对应什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "前者联结主义，后者强化学习"
+        },
+        {
+          "id": "b",
+          "text": "前者强化学习，后者物理符号系统"
+        },
+        {
+          "id": "c",
+          "text": "两者都只靠人工 IF-THEN 规则"
+        },
+        {
+          "id": "d",
+          "text": "两者都是 ELIZA 的文本替换"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "联结主义强调样本学习和权重表示；强化学习强调行动后的环境反馈。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.1 从符号到联结"
+          ],
+          "lineStart": 350,
+          "lineEnd": 365,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.2 基于强化学习的智能体"
+          ],
+          "lineStart": 367,
+          "lineEnd": 381,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "一个系统通过训练样本调整网络连接权重；另一个在环境中行动，并用奖励改进策略。"
+    },
+    {
+      "id": "ha.qt.ch02.005",
+      "knowledgePointIds": [
+        "ha.ch02.s04.kp02",
+        "ha.ch02.s04.kp03"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "哪种组合最贴合教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "预训练提供通用知识基础，强化学习处理反馈驱动的序贯决策"
+        },
+        {
+          "id": "b",
+          "text": "预训练只负责规则匹配，奖励负责代词转换"
+        },
+        {
+          "id": "c",
+          "text": "预训练意味着不可能再与环境交互"
+        },
+        {
+          "id": "d",
+          "text": "强化学习直接替代所有语言理解"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "两者解决的问题不同：广泛知识来自预训练，行动策略可从交互奖励中学习。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.2 基于强化学习的智能体"
+          ],
+          "lineStart": 367,
+          "lineEnd": 381,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.3 基于大规模数据的预训练"
+          ],
+          "lineStart": 400,
+          "lineEnd": 427,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.4 基于大语言模型的智能体"
+          ],
+          "lineStart": 429,
+          "lineEnd": 451,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "某智能体已有海量文本预训练形成的背景知识，但仍需通过任务交互改进选择行动的策略。"
+    },
+    {
+      "id": "ha.qt.ch02.006",
+      "knowledgePointIds": [
+        "ha.ch02.s01.kp01",
+        "ha.ch02.s04.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "比较符号主义与联结主义，哪些说法符合教材？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "符号主义依赖显式表示与规则操作"
+        },
+        {
+          "id": "b",
+          "text": "联结主义把知识分布于连接权重"
+        },
+        {
+          "id": "c",
+          "text": "联结主义主要依靠人工写完所有 IF-THEN 规则"
+        },
+        {
+          "id": "d",
+          "text": "PSSH 把智能与符号计算关联"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "PSSH 与符号主义强调显式符号，联结主义强调学习调整权重；选项 C 把符号主义特征错置。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.1 物理符号系统假说"
+          ],
+          "lineStart": 20,
+          "lineEnd": 36,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.1 从符号到联结"
+          ],
+          "lineStart": 350,
+          "lineEnd": 365,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch02.007",
+      "knowledgePointIds": [
+        "ha.ch02.s01.kp02",
+        "ha.ch02.s02.kp01",
+        "ha.ch02.s02.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于专家系统、SHRDLU 与 ELIZA，哪些判断成立？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "专家系统可把领域知识放在知识库，由推理机应用规则"
+        },
+        {
+          "id": "b",
+          "text": "SHRDLU 在积木世界集成语言、规划与记忆"
+        },
+        {
+          "id": "c",
+          "text": "ELIZA 用关键词和句式转换，不能据此断言真正理解"
+        },
+        {
+          "id": "d",
+          "text": "三者都无需预设知识或规则"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "前三项对应三类早期符号系统的机制与边界；这些系统依赖预设知识或规则。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.4 符号主义面临的根本性挑战"
+          ],
+          "lineStart": 101,
+          "lineEnd": 117,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.2 专家系统"
+          ],
+          "lineStart": 54,
+          "lineEnd": 59,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.1 基于符号与逻辑的早期智能体",
+            "2.1.3 SHRDLU"
+          ],
+          "lineStart": 75,
+          "lineEnd": 99,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.2 构建基于规则的聊天机器人",
+            "2.2.1 ELIZA 的设计思想"
+          ],
+          "lineStart": 123,
+          "lineEnd": 131,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.2 构建基于规则的聊天机器人",
+            "2.2.2 模式匹配与文本替换"
+          ],
+          "lineStart": 133,
+          "lineEnd": 173,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch02.008",
+      "knowledgePointIds": [
+        "ha.ch02.s03.kp01",
+        "ha.ch02.s04.kp03"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "从心智社会到现代 LLM 智能体，哪些说法正确？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "心智社会强调简单单元协作产生复杂行为"
+        },
+        {
+          "id": "b",
+          "text": "LLM 智能体可把语言能力用于规划与环境交互"
+        },
+        {
+          "id": "c",
+          "text": "心智社会要求一个单元掌握全部任务"
+        },
+        {
+          "id": "d",
+          "text": "预训练能为 LLM 提供广泛背景知识"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "局部协作与 LLM 预训练知识、规划交互分别解释不同层面的能力；心智社会反对全知单元。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.2 作为协作体的智能"
+          ],
+          "lineStart": 306,
+          "lineEnd": 321,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.1 对单一整体智能模型的反思"
+          ],
+          "lineStart": 292,
+          "lineEnd": 304,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.3 对多智能体系统的理论启发"
+          ],
+          "lineStart": 328,
+          "lineEnd": 340,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.3 基于大规模数据的预训练"
+          ],
+          "lineStart": 400,
+          "lineEnd": 427,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.4 基于大语言模型的智能体"
+          ],
+          "lineStart": 429,
+          "lineEnd": 451,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch02.009",
+      "knowledgePointIds": [
+        "ha.ch02.s02.kp02",
+        "ha.ch02.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "ELIZA 与心智社会在“智能从何而来”上的关键区别是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "ELIZA 依预设文本规则回应；心智社会关注简单单元协作的涌现"
+        },
+        {
+          "id": "b",
+          "text": "两者都以同一个中央推理机统管全部知识"
+        },
+        {
+          "id": "c",
+          "text": "ELIZA 通过奖励学习；心智社会只做代词替换"
+        },
+        {
+          "id": "d",
+          "text": "两者都必须先预训练 LLM"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "ELIZA 的规则转换与明斯基的局部协作机制是两种不同解释。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.2 构建基于规则的聊天机器人",
+            "2.2.2 模式匹配与文本替换"
+          ],
+          "lineStart": 133,
+          "lineEnd": 173,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.2 作为协作体的智能"
+          ],
+          "lineStart": 306,
+          "lineEnd": 321,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.1 对单一整体智能模型的反思"
+          ],
+          "lineStart": 292,
+          "lineEnd": 304,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.3 马文·明斯基的心智社会",
+            "2.3.3 对多智能体系统的理论启发"
+          ],
+          "lineStart": 328,
+          "lineEnd": 340,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch02.010",
+      "knowledgePointIds": [
+        "ha.ch02.s04.kp01",
+        "ha.ch02.s04.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "在教材的历史脉络中，预训练 LLM 与联结主义的关系最恰当的是？",
+      "options": [
+        {
+          "id": "a",
+          "text": "LLM 使用神经网络学习并由大规模预训练形成广泛知识"
+        },
+        {
+          "id": "b",
+          "text": "LLM 回到纯手工符号规则，不需要学习"
+        },
+        {
+          "id": "c",
+          "text": "联结主义只用于 ELIZA 的脚本"
+        },
+        {
+          "id": "d",
+          "text": "预训练会禁止使用连接权重"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "联结主义以权重学习知识，预训练把这种学习扩展到大规模通用文本。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.1 从符号到联结"
+          ],
+          "lineStart": 350,
+          "lineEnd": 365,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.3 基于大规模数据的预训练"
+          ],
+          "lineStart": 400,
+          "lineEnd": 427,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter2/第二章 智能体发展史.md",
+          "sourceSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb",
+          "headingPath": [
+            "第二章 智能体发展史",
+            "2.4 学习范式的演进与现代智能体",
+            "2.4.4 基于大语言模型的智能体"
+          ],
+          "lineStart": 429,
+          "lineEnd": 451,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    }
+  ]
+}

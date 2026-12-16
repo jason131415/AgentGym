@@ -1,0 +1,2325 @@
+{
+  "chapter": {
+    "id": "ha.ch10",
+    "title": "第十章 智能体通信协议",
+    "order": 10,
+    "summary": "理解 MCP、A2A 和 ANP 的职责及协作链路。",
+    "sections": [
+      {
+        "id": "ha.ch10.s01",
+        "title": "智能体通信协议基础",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch10.s01.kp01",
+            "title": "为什么 Agent 需要标准化通信协议",
+            "summary": "统一接口使工具接入、能力扩展和 Agent 协作更容易。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s01.kp01.card01",
+                "title": "为什么 Agent 需要标准化通信协议",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "统一接口使工具接入、能力扩展和 Agent 协作更容易。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "逐个服务编写适配器会重复处理连接和调用细节；标准通信接口让新能力可以被发现并复用。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "需求变化时先判断要连接的是工具还是另一个 Agent，再选通信边界。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.1 智能体通信协议基础",
+                  "10.1.1 为何需要通信协议"
+                ],
+                "lineStart": 55,
+                "lineEnd": 80,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch10.s01.kp02",
+            "title": "MCP / A2A / ANP 的职责边界",
+            "summary": "MCP 连接工具与资源，A2A 支持 Agent 协作，ANP 面向网络发现与连接。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s01.kp02.card01",
+                "title": "MCP / A2A / ANP 的职责边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "MCP 连接工具与资源，A2A 支持 Agent 协作，ANP 面向网络发现与连接。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "选择取决于通信对象：外部工具、独立 Agent，或动态变化的 Agent 网络。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "大规模节点频繁加入退出时，先解决发现与选择，再建立具体协作。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.002",
+                  "ha.q.ch10.013"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.1 智能体通信协议基础",
+                  "10.1.2 三种协议设计理念比较"
+                ],
+                "lineStart": 86,
+                "lineEnd": 112,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch10.s01.kp03",
+            "title": "HelloAgents 协议分层架构",
+            "summary": "协议实现、Tool 封装、Agent 集成依次隔离具体通信细节。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s01.kp03.card01",
+                "title": "HelloAgents 协议分层架构",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "协议实现、Tool 封装、Agent 集成依次隔离具体通信细节。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "协议层处理连接与实现；Tool 层提供统一入口；上层 Agent 通过工具系统使用能力。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "新增协议时优先保持统一 Tool 边界，减少 Agent 对底层实现的耦合。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.1 智能体通信协议基础",
+                  "10.1.3 HelloAgents 通信协议架构设计"
+                ],
+                "lineStart": 136,
+                "lineEnd": 151,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch10.s02",
+        "title": "MCP 协议实战",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch10.s02.kp01",
+            "title": "MCP Host / Client / Server 职责",
+            "summary": "Host 管理用户对话，Client 通信，Server 执行具体能力。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s01.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s02.kp01.card01",
+                "title": "MCP Host / Client / Server 职责",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Host 管理用户对话，Client 通信，Server 执行具体能力。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "Host 接收问题并驱动模型；需要外部信息时 Client 连接 Server 并收取结果。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "排查调用链时应先定位是对话编排、协议通信还是服务实现失效。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.004"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.2 MCP 协议实战",
+                  "10.2.1 MCP 协议概念介绍"
+                ],
+                "lineStart": 233,
+                "lineEnd": 254,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch10.s02.kp02",
+            "title": "Tools / Resources / Prompts 能力边界",
+            "summary": "Tools 执行操作，Resources 提供数据，Prompts 提供可复用模板。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s02.kp02.card01",
+                "title": "Tools / Resources / Prompts 能力边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Tools 执行操作，Resources 提供数据，Prompts 提供可复用模板。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "三类能力分别对应主动执行、被动读取和指导性上下文。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "要修改数据应选 Tool；只读取资料应看 Resource；复用任务指引应看 Prompt。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.2 MCP 协议实战",
+                  "10.2.1 MCP 协议概念介绍"
+                ],
+                "lineStart": 256,
+                "lineEnd": 265,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch10.s02.kp03",
+            "title": "MCP 连接、发现与 Agent 工具集成",
+            "summary": "Client 连接 Server 后发现描述，Agent 据此选择并调用工具。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s02.kp03.card01",
+                "title": "MCP 连接、发现与 Agent 工具集成",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Client 连接 Server 后发现描述，Agent 据此选择并调用工具。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "工具描述进入模型可见上下文；模型选择工具，Client 执行，再把结果送回推理。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "没有能力发现，Agent 不能可靠知道新 Server 暴露了什么操作。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.006",
+                  "ha.q.ch10.014"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.2 MCP 协议实战",
+                  "10.2.1 MCP 协议概念介绍"
+                ],
+                "lineStart": 276,
+                "lineEnd": 293,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch10.s03",
+        "title": "A2A 协议实战",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch10.s03.kp01",
+            "title": "A2A 的 Agent-to-Agent 协作模型",
+            "summary": "Agent 可以提供或消费能力，通过任务协作交换结果。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s02.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s03.kp01.card01",
+                "title": "A2A 的 Agent-to-Agent 协作模型",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Agent 可以提供或消费能力，通过任务协作交换结果。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "A2A 面向独立 Agent 的委托、进度和结果；MCP 面向外部工具调用。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "需要对方持续处理任务并返回工件时，应按 Agent 协作建模。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.3 A2A 协议实战"
+                ],
+                "lineStart": 1110,
+                "lineEnd": 1137,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch10.s03.kp02",
+            "title": "多 Agent 协作与协调",
+            "summary": "专业 Agent 分工，协调者按能力委托并整合各方结果。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s03.kp02.card01",
+                "title": "多 Agent 协作与协调",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "专业 Agent 分工，协调者按能力委托并整合各方结果。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "研究、撰写和编辑等角色可各自提供技能，协调者组织任务与结果交接。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "若工作需要独立推理和多轮反馈，Agent 服务比普通单次 Tool 更贴合。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.3 A2A 协议实战",
+                  "10.3.3 使用 HelloAgents A2A 工具"
+                ],
+                "lineStart": 1297,
+                "lineEnd": 1375,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch10.s04",
+        "title": "ANP 协议实战",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch10.s04.kp01",
+            "title": "服务注册、发现与动态连接",
+            "summary": "动态网络先注册能力，再发现、选择并连接可用服务。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s04.kp01.card01",
+                "title": "服务注册、发现与动态连接",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "动态网络先注册能力，再发现、选择并连接可用服务。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "节点随时加入或退出时，预先写死所有连接关系难以维护。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "ANP 在教材中是概念性、早期方案，应学习网络发现目标而非固定实现字段。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.4 ANP 协议实战",
+                  "10.4.1 协议目标"
+                ],
+                "lineStart": 1661,
+                "lineEnd": 1695,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch10.s04.kp02",
+            "title": "网络级调度与服务选择",
+            "summary": "同类服务存在多个节点时，应结合能力匹配与当前负载选择。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s04.kp02.card01",
+                "title": "网络级调度与服务选择",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "同类服务存在多个节点时，应结合能力匹配与当前负载选择。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "网络发现提供候选，选择步骤再考虑是否满足任务和可用条件。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "教材实例是说明性实现，不能把一种调度算法误写成永久协议标准。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.010"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.4 ANP 协议实战",
+                  "10.4.1 协议目标"
+                ],
+                "lineStart": 1663,
+                "lineEnd": 1669,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.4 ANP 协议实战",
+                  "10.4.3 实战案例"
+                ],
+                "lineStart": 1763,
+                "lineEnd": 1815,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch10.s05",
+        "title": "构建自定义 MCP Server",
+        "order": 5,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch10.s05.kp01",
+            "title": "MCP Server 的职责",
+            "summary": "Server 定义并暴露能力，由 Client 发现和调用。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s05.kp01.card01",
+                "title": "MCP Server 的职责",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Server 定义并暴露能力，由 Client 发现和调用。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "服务端说明工具操作与参数，执行实际逻辑并返回结果；Agent 保留选择与推理职责。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "把业务操作封装在 Server，可让不同 Host 和 Agent 共用同一能力。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.5 构建自定义 MCP 服务器",
+                  "10.5.1 创建你的第一个 MCP 服务器"
+                ],
+                "lineStart": 1889,
+                "lineEnd": 1940,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch10.s05.kp02",
+            "title": "自定义服务的发布与接入链路",
+            "summary": "实现服务、暴露工具、运行后由 Client 连接，再供 Agent 使用。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch10.s05.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-10"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch10.s05.kp02.card01",
+                "title": "自定义服务的发布与接入链路",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "实现服务、暴露工具、运行后由 Client 连接，再供 Agent 使用。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "部署让 Server 可连接；Client 发现能力后，Agent 才能依据描述调用它。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "只写实现代码而未运行和连接，不会让 Agent 自动获得新能力。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch10.012"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.5 构建自定义 MCP 服务器",
+                  "10.5.1 创建你的第一个 MCP 服务器"
+                ],
+                "lineStart": 1889,
+                "lineEnd": 1900,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter10/第十章 智能体通信协议.md",
+                "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+                "headingPath": [
+                  "第十章 智能体通信协议",
+                  "10.5 构建自定义 MCP 服务器",
+                  "10.5.2 上传 MCP 服务器"
+                ],
+                "lineStart": 2130,
+                "lineEnd": 2143,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch10.001",
+      "ha.qt.ch10.002",
+      "ha.qt.ch10.003",
+      "ha.qt.ch10.004",
+      "ha.qt.ch10.005",
+      "ha.qt.ch10.006",
+      "ha.qt.ch10.007",
+      "ha.qt.ch10.008",
+      "ha.qt.ch10.009",
+      "ha.qt.ch10.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch10.001",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "团队每增加一种外部服务就要重写适配器，优先解决什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "为能力接入建立可发现的标准接口"
+        },
+        {
+          "id": "b",
+          "text": "把每个服务的调用代码复制给所有 Agent"
+        },
+        {
+          "id": "c",
+          "text": "要求所有 Agent 只使用内置能力"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "标准接口减少逐服务适配的重复工作，并使能力可被发现；复制调用代码会继续放大维护成本。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.1 为何需要通信协议"
+          ],
+          "lineStart": 55,
+          "lineEnd": 80,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.002",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "多个独立研究 Agent 动态加入网络，协调者首先找不到可用节点，应处理哪一层？",
+      "options": [
+        {
+          "id": "a",
+          "text": "ANP 所针对的服务发现与连接"
+        },
+        {
+          "id": "b",
+          "text": "只增加 MCP 文件读取工具"
+        },
+        {
+          "id": "c",
+          "text": "只改 Agent 的回答措辞"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "问题是动态节点发现，属于网络层目标；MCP 的工具调用和提示措辞均不能列出可用 Agent。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.2 三种协议设计理念比较"
+          ],
+          "lineStart": 86,
+          "lineEnd": 112,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.003",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "替换底层协议实现时希望上层 Agent 少改代码，应稳定哪一层？",
+      "options": [
+        {
+          "id": "a",
+          "text": "统一的 Tool 封装接口"
+        },
+        {
+          "id": "b",
+          "text": "把协议细节直接写进每个 Agent"
+        },
+        {
+          "id": "c",
+          "text": "取消协议实现层"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Tool 层把不同协议转为一致调用入口；让 Agent 直接依赖协议细节会使替换成本上升。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.3 HelloAgents 通信协议架构设计"
+          ],
+          "lineStart": 136,
+          "lineEnd": 151,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.004",
+      "knowledgePointIds": [
+        "ha.ch10.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "用户界面正常、模型已选工具，但外部服务连接失败，应首先检查哪个角色？",
+      "options": [
+        {
+          "id": "a",
+          "text": "负责连接与请求响应的 MCP Client"
+        },
+        {
+          "id": "b",
+          "text": "负责显示对话的 Host"
+        },
+        {
+          "id": "c",
+          "text": "负责生成用户问题的 Server"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Client 负责与 Server 建立连接并传递请求；Host 管理对话，Server 实现被调用的能力。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 233,
+          "lineEnd": 254,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.005",
+      "knowledgePointIds": [
+        "ha.ch10.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "系统要读取一份参考文档并提供统一的审阅提示模板，应组合什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resource 提供文档，Prompt 提供模板"
+        },
+        {
+          "id": "b",
+          "text": "只用 Tool 代替所有数据和模板"
+        },
+        {
+          "id": "c",
+          "text": "让 Prompt 直接执行文件修改"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Resource 承载可读取数据，Prompt 承载可复用指引；执行操作才属于 Tool 的主要职责。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 256,
+          "lineEnd": 265,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.006",
+      "knowledgePointIds": [
+        "ha.ch10.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "新 Server 已连接，但 Agent 不知道可调用什么，缺少哪一步？",
+      "options": [
+        {
+          "id": "a",
+          "text": "发现工具描述并交给 Agent 选择"
+        },
+        {
+          "id": "b",
+          "text": "直接让 Agent 猜工具名称"
+        },
+        {
+          "id": "c",
+          "text": "先把返回结果当作工具定义"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Client 先获取工具名称、说明和参数，模型才能结合任务选择；猜名称绕过了能力发现。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 276,
+          "lineEnd": 293,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.007",
+      "knowledgePointIds": [
+        "ha.ch10.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "写作 Agent 要委托研究 Agent 搜集资料并跟踪任务，哪种接口边界更合适？",
+      "options": [
+        {
+          "id": "a",
+          "text": "A2A 的 Agent 任务协作"
+        },
+        {
+          "id": "b",
+          "text": "把研究 Agent 仅当静态 Resource"
+        },
+        {
+          "id": "c",
+          "text": "只给写作 Agent 加一个计算 Tool"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "研究 Agent 是能接任务并返回成果的独立协作者；Resource 只是数据，计算 Tool 不承担任务协商。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.3 A2A 协议实战"
+          ],
+          "lineStart": 1110,
+          "lineEnd": 1137,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.008",
+      "knowledgePointIds": [
+        "ha.ch10.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "协调者需要研究员持续检索并汇报阶段成果，为什么应调用 Agent 服务？",
+      "options": [
+        {
+          "id": "a",
+          "text": "它能承接任务并返回持续协作结果"
+        },
+        {
+          "id": "b",
+          "text": "普通静态数据资源会自主研究"
+        },
+        {
+          "id": "c",
+          "text": "只要有 URL 就自动完成分工"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "独立 Agent 可提供技能并处理委托；静态资源不会自主执行研究，地址本身也不是协作机制。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.3 A2A 协议实战",
+            "10.3.3 使用 HelloAgents A2A 工具"
+          ],
+          "lineStart": 1297,
+          "lineEnd": 1375,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.009",
+      "knowledgePointIds": [
+        "ha.ch10.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "大量 Agent 节点频繁上下线，为什么不能只维护一张人工连接表？",
+      "options": [
+        {
+          "id": "a",
+          "text": "节点变化要求动态注册和发现"
+        },
+        {
+          "id": "b",
+          "text": "人工表会自动反映所有状态"
+        },
+        {
+          "id": "c",
+          "text": "工具描述可以替代节点发现"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "动态注册与发现让调用方找到当前可用节点；静态表会随上下线失效，工具描述也不等于网络发现。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.1 协议目标"
+          ],
+          "lineStart": 1661,
+          "lineEnd": 1695,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.010",
+      "knowledgePointIds": [
+        "ha.ch10.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "发现两个同能力 Agent，但其中一个负载很高，下一步该如何判断？",
+      "options": [
+        {
+          "id": "a",
+          "text": "在能力匹配基础上考虑可用性与负载"
+        },
+        {
+          "id": "b",
+          "text": "永远固定选择第一个注册者"
+        },
+        {
+          "id": "c",
+          "text": "把示例算法当作协议唯一规定"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "发现只提供候选，服务选择还要考虑任务匹配和运行条件；教材示例并未规定永久唯一算法。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.1 协议目标"
+          ],
+          "lineStart": 1663,
+          "lineEnd": 1669,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.3 实战案例"
+          ],
+          "lineStart": 1763,
+          "lineEnd": 1815,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.011",
+      "knowledgePointIds": [
+        "ha.ch10.s05.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "多个 Agent 要共用新数据查询能力，Server 应负责什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "定义并执行查询工具，暴露可发现接口"
+        },
+        {
+          "id": "b",
+          "text": "替所有 Agent 决定最终推理结论"
+        },
+        {
+          "id": "c",
+          "text": "只显示用户聊天界面"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Server 暴露工具及参数并执行查询；工具选择和答案推理仍在 Agent 一侧，界面属于 Host。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.5 构建自定义 MCP 服务器",
+            "10.5.1 创建你的第一个 MCP 服务器"
+          ],
+          "lineStart": 1889,
+          "lineEnd": 1940,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.012",
+      "knowledgePointIds": [
+        "ha.ch10.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "团队写好了自定义 Server，但 Agent 仍看不到工具，下一步应补齐什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "运行服务、连接 Client 并发现工具"
+        },
+        {
+          "id": "b",
+          "text": "让 Agent 猜测服务内部函数"
+        },
+        {
+          "id": "c",
+          "text": "只修改学习卡片标题"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "实现只是链路起点；服务需可运行并被 Client 发现，Agent 才能获得可调用描述。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.5 构建自定义 MCP 服务器",
+            "10.5.1 创建你的第一个 MCP 服务器"
+          ],
+          "lineStart": 1889,
+          "lineEnd": 1900,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.5 构建自定义 MCP 服务器",
+            "10.5.2 上传 MCP 服务器"
+          ],
+          "lineStart": 2130,
+          "lineEnd": 2143,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.013",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Agent 既要读取数据库，又要与独立专家 Agent 协作，怎样分层？",
+      "options": [
+        {
+          "id": "a",
+          "text": "MCP 接数据库能力，A2A 承担 Agent 协作"
+        },
+        {
+          "id": "b",
+          "text": "只用 ANP 代替全部调用"
+        },
+        {
+          "id": "c",
+          "text": "让数据库本身承担专家推理"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "数据库是外部资源，MCP 处理其接入；专家是独立 Agent，A2A 处理协作。ANP 的发现目标不替代两者。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.2 三种协议设计理念比较"
+          ],
+          "lineStart": 86,
+          "lineEnd": 112,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch10.014",
+      "knowledgePointIds": [
+        "ha.ch10.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "MCP 工具结果返回后，为什么还要交回 Agent？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agent 需结合结果继续推理并回答"
+        },
+        {
+          "id": "b",
+          "text": "Server 必须替用户做全部决策"
+        },
+        {
+          "id": "c",
+          "text": "发现阶段可以取代结果整合"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Server 返回的是操作结果；Agent 还需把结果与任务上下文结合，发现工具不能替代推理。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 276,
+          "lineEnd": 293,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch10.001",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp01",
+        "ha.ch10.s01.kp02",
+        "ha.ch10.s02.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "财务 Agent 要查询数据库并交给分析 Agent 研判，怎样分配协议职责？",
+      "options": [
+        {
+          "id": "a",
+          "text": "MCP 接入数据库，A2A 委托分析 Agent"
+        },
+        {
+          "id": "b",
+          "text": "只把两个 Agent 都当静态资源"
+        },
+        {
+          "id": "c",
+          "text": "只用 ANP 执行数据库查询"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "数据库访问属于工具资源，独立分析 Agent 承接协作任务；网络发现本身不执行查询。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.1 为何需要通信协议"
+          ],
+          "lineStart": 55,
+          "lineEnd": 80,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.2 三种协议设计理念比较"
+          ],
+          "lineStart": 86,
+          "lineEnd": 112,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 233,
+          "lineEnd": 254,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "团队扩展财务研究流程。"
+    },
+    {
+      "id": "ha.qt.ch10.002",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp02",
+        "ha.ch10.s03.kp01",
+        "ha.ch10.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "大量专家 Agent 动态上下线，写作 Agent 要找可用专家并委托研究，先做什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用发现机制找节点，再通过 Agent 协作委托"
+        },
+        {
+          "id": "b",
+          "text": "把所有节点硬编码在写作 Agent"
+        },
+        {
+          "id": "c",
+          "text": "只注册一个文件读取工具"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "ANP 的设计目标是动态发现与连接；找到专家后，A2A 才处理独立 Agent 的任务协作。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.2 三种协议设计理念比较"
+          ],
+          "lineStart": 86,
+          "lineEnd": 112,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.3 A2A 协议实战"
+          ],
+          "lineStart": 1110,
+          "lineEnd": 1137,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.1 协议目标"
+          ],
+          "lineStart": 1661,
+          "lineEnd": 1695,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "专家节点随负载变化。"
+    },
+    {
+      "id": "ha.qt.ch10.003",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp03",
+        "ha.ch10.s02.kp01",
+        "ha.ch10.s05.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "团队新增统一查询服务，希望多个 Agent 使用而不依赖内部实现，怎样设计？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Server 暴露工具，Client 连接，Tool 层统一入口"
+        },
+        {
+          "id": "b",
+          "text": "把服务内部函数复制进每个 Agent"
+        },
+        {
+          "id": "c",
+          "text": "让 Host 执行全部数据库逻辑"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Server 提供能力、Client 通信、Tool 封装稳定上层入口；复制实现会破坏分层。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.3 HelloAgents 通信协议架构设计"
+          ],
+          "lineStart": 136,
+          "lineEnd": 151,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 233,
+          "lineEnd": 254,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.5 构建自定义 MCP 服务器",
+            "10.5.1 创建你的第一个 MCP 服务器"
+          ],
+          "lineStart": 1889,
+          "lineEnd": 1940,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "新服务供多个业务 Agent 共用。"
+    },
+    {
+      "id": "ha.qt.ch10.004",
+      "knowledgePointIds": [
+        "ha.ch10.s02.kp02",
+        "ha.ch10.s02.kp03",
+        "ha.ch10.s05.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "自定义服务已运行，Agent 要读取资料并复用审阅模板，下一步是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Client 发现 Resource 与 Prompt，再交给 Agent 使用"
+        },
+        {
+          "id": "b",
+          "text": "让 Agent 猜测服务接口"
+        },
+        {
+          "id": "c",
+          "text": "只改服务部署名称"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "资料与模板分别对应 Resource 和 Prompt，Client 发现后 Agent 才能选择；部署名称不提供能力描述。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 256,
+          "lineEnd": 265,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 276,
+          "lineEnd": 293,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.5 构建自定义 MCP 服务器",
+            "10.5.1 创建你的第一个 MCP 服务器"
+          ],
+          "lineStart": 1889,
+          "lineEnd": 1900,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.5 构建自定义 MCP 服务器",
+            "10.5.2 上传 MCP 服务器"
+          ],
+          "lineStart": 2130,
+          "lineEnd": 2143,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "审阅服务刚接入。"
+    },
+    {
+      "id": "ha.qt.ch10.005",
+      "knowledgePointIds": [
+        "ha.ch10.s03.kp02",
+        "ha.ch10.s04.kp01",
+        "ha.ch10.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "多个研究 Agent 能力相同但负载不同，协调者该如何派工？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先发现候选，再按能力与负载选择可用 Agent"
+        },
+        {
+          "id": "b",
+          "text": "始终选第一个注册节点"
+        },
+        {
+          "id": "c",
+          "text": "把一种示例调度算法视为永久标准"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "网络发现提供候选，选择还要考虑能力和运行条件；教材把 ANP 实现作为概念性实践。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.3 A2A 协议实战",
+            "10.3.3 使用 HelloAgents A2A 工具"
+          ],
+          "lineStart": 1297,
+          "lineEnd": 1375,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.1 协议目标"
+          ],
+          "lineStart": 1661,
+          "lineEnd": 1695,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.1 协议目标"
+          ],
+          "lineStart": 1663,
+          "lineEnd": 1669,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.3 实战案例"
+          ],
+          "lineStart": 1763,
+          "lineEnd": 1815,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "研究任务有时间限制。"
+    },
+    {
+      "id": "ha.qt.ch10.006",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp01",
+        "ha.ch10.s01.kp02",
+        "ha.ch10.s03.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于工具接入与 Agent 协作，哪些判断成立？",
+      "options": [
+        {
+          "id": "a",
+          "text": "MCP 主要解决外部工具访问"
+        },
+        {
+          "id": "b",
+          "text": "A2A 支持独立 Agent 的任务协作"
+        },
+        {
+          "id": "c",
+          "text": "ANP 面向大规模网络发现"
+        },
+        {
+          "id": "d",
+          "text": "A2A 只用于读取被动资源"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "前三项分别对应工具、协作和网络层；被动资源读取并不是 A2A 的核心职责。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.1 为何需要通信协议"
+          ],
+          "lineStart": 55,
+          "lineEnd": 80,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.2 三种协议设计理念比较"
+          ],
+          "lineStart": 86,
+          "lineEnd": 112,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.3 A2A 协议实战"
+          ],
+          "lineStart": 1110,
+          "lineEnd": 1137,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch10.007",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp03",
+        "ha.ch10.s02.kp01",
+        "ha.ch10.s02.kp03"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于 MCP 分层和调用链，哪些做法合理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Host 管理对话"
+        },
+        {
+          "id": "b",
+          "text": "Client 与 Server 通信"
+        },
+        {
+          "id": "c",
+          "text": "Agent 可依据发现的描述选择工具"
+        },
+        {
+          "id": "d",
+          "text": "Server 必须替 Agent 决定最终答案"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Host、Client 和 Agent 各有职责；Server 实现能力并返回结果，不负责替 Agent 综合推理。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.3 HelloAgents 通信协议架构设计"
+          ],
+          "lineStart": 136,
+          "lineEnd": 151,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 233,
+          "lineEnd": 254,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 276,
+          "lineEnd": 293,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch10.008",
+      "knowledgePointIds": [
+        "ha.ch10.s02.kp02",
+        "ha.ch10.s05.kp01",
+        "ha.ch10.s05.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "发布自定义 MCP 能力时，哪些步骤需要完成？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Server 定义操作及参数"
+        },
+        {
+          "id": "b",
+          "text": "运行服务并让 Client 连接"
+        },
+        {
+          "id": "c",
+          "text": "Agent 获取工具描述后调用"
+        },
+        {
+          "id": "d",
+          "text": "只编写代码就自动接入所有 Agent"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "实现、运行、连接和发现构成接入链路；只写服务代码并不会自动出现在 Agent 工具列表中。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 256,
+          "lineEnd": 265,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.5 构建自定义 MCP 服务器",
+            "10.5.1 创建你的第一个 MCP 服务器"
+          ],
+          "lineStart": 1889,
+          "lineEnd": 1940,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.5 构建自定义 MCP 服务器",
+            "10.5.1 创建你的第一个 MCP 服务器"
+          ],
+          "lineStart": 1889,
+          "lineEnd": 1900,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.5 构建自定义 MCP 服务器",
+            "10.5.2 上传 MCP 服务器"
+          ],
+          "lineStart": 2130,
+          "lineEnd": 2143,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch10.009",
+      "knowledgePointIds": [
+        "ha.ch10.s03.kp01",
+        "ha.ch10.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "专家 Agent 需要持续处理任务，网络中又有多个可用节点，最佳组合是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先选择可用节点，再用 A2A 协作"
+        },
+        {
+          "id": "b",
+          "text": "只调用静态文档资源"
+        },
+        {
+          "id": "c",
+          "text": "让 Agent 猜测节点地址"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "网络级选择解决找谁，A2A 解决如何委托独立 Agent；静态资源和猜地址都无法完成协作。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.3 A2A 协议实战"
+          ],
+          "lineStart": 1110,
+          "lineEnd": 1137,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.1 协议目标"
+          ],
+          "lineStart": 1663,
+          "lineEnd": 1669,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.3 实战案例"
+          ],
+          "lineStart": 1763,
+          "lineEnd": 1815,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch10.010",
+      "knowledgePointIds": [
+        "ha.ch10.s01.kp03",
+        "ha.ch10.s02.kp02",
+        "ha.ch10.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "为何统一 Tool 接口仍不能代替服务发现？",
+      "options": [
+        {
+          "id": "a",
+          "text": "统一调用形式与发现可用能力是不同步骤"
+        },
+        {
+          "id": "b",
+          "text": "Tool 接口能自动保证网络所有节点在线"
+        },
+        {
+          "id": "c",
+          "text": "发现只影响界面颜色"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Tool 层降低调用耦合，发现层识别当前可用服务；统一形式本身不提供节点状态。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.1 智能体通信协议基础",
+            "10.1.3 HelloAgents 通信协议架构设计"
+          ],
+          "lineStart": 136,
+          "lineEnd": 151,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.2 MCP 协议实战",
+            "10.2.1 MCP 协议概念介绍"
+          ],
+          "lineStart": 256,
+          "lineEnd": 265,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "headingPath": [
+            "第十章 智能体通信协议",
+            "10.4 ANP 协议实战",
+            "10.4.1 协议目标"
+          ],
+          "lineStart": 1661,
+          "lineEnd": 1695,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    }
+  ]
+}

@@ -1,0 +1,2895 @@
+{
+  "chapter": {
+    "id": "ha.ch07",
+    "title": "第七章 构建你的智能体框架",
+    "order": 7,
+    "summary": "理解 HelloAgents 的 Provider、数据契约、Agent 接口和工具系统。",
+    "sections": [
+      {
+        "id": "ha.ch07.s01",
+        "title": "框架整体架构设计",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch07.s01.kp01",
+            "title": "自建框架的价值与边界",
+            "summary": "教材用自建框架暴露 Agent 思考、工具调用和模块设计的内部机制。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s01.kp01.card01",
+                "title": "自建框架的价值与边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "教材用自建框架暴露 Agent 思考、工具调用和模块设计的内部机制。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "自建可获得定制控制，但也需承担接口、错误处理和维护责任，目标是教学透明与需求适配。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.1 框架整体架构设计",
+                  "7.1.1 为何需要自建Agent框架"
+                ],
+                "lineStart": 24,
+                "lineEnd": 36,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch07.s01.kp02",
+            "title": "HelloAgents 设计原则与“万物皆工具”",
+            "summary": "HelloAgents 强调轻量、标准 API 与渐进学习，并把 Agent 之外的能力统一到工具抽象。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s01.kp02.card01",
+                "title": "HelloAgents 设计原则与“万物皆工具”",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "HelloAgents 强调轻量、标准 API 与渐进学习，并把 Agent 之外的能力统一到工具抽象。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "Memory、RAG 等通过工具接口接入，降低学习时的概念层数。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.002"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.1 框架整体架构设计",
+                  "7.1.2 HelloAgents框架的设计理念"
+                ],
+                "lineStart": 58,
+                "lineEnd": 59,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch07.s02",
+        "title": "HelloAgentsLLM 扩展",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch07.s02.kp01",
+            "title": "多提供商统一接口",
+            "summary": "HelloAgentsLLM 用 provider 处理不同服务商的地址、模型与凭证差异。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s02.kp01.card01",
+                "title": "多提供商统一接口",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "HelloAgentsLLM 用 provider 处理不同服务商的地址、模型与凭证差异。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "调用方通过共同的模型接口工作，减少切换服务商时改动业务逻辑。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.2 HelloAgentsLLM扩展",
+                  "7.2.1 支持多提供商"
+                ],
+                "lineStart": 162,
+                "lineEnd": 174,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch07.s02.kp02",
+            "title": "本地模型与 OpenAI 兼容接口",
+            "summary": "教材把本地推理服务封装成兼容 OpenAI 接口的服务，再交给统一 LLM 客户端调用。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s02.kp02.card01",
+                "title": "本地模型与 OpenAI 兼容接口",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "教材把本地推理服务封装成兼容 OpenAI 接口的服务，再交给统一 LLM 客户端调用。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "本地部署可用于隐私与资源控制；关键在接口兼容，而非记忆某个端口或模型名。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.004"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.2 HelloAgentsLLM扩展",
+                  "7.2.2 本地模型调用"
+                ],
+                "lineStart": 270,
+                "lineEnd": 282,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch07.s02.kp03",
+            "title": "自动检测与凭证解析",
+            "summary": "自动检测先检查服务商环境变量，再参考 base_url，最后才把密钥格式作为辅助线索。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s02.kp03.card01",
+                "title": "自动检测与凭证解析",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "自动检测先检查服务商环境变量，再参考 base_url，最后才把密钥格式作为辅助线索。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "检测服务商与解析实际凭证是不同职责；模糊线索优先级低，不能代替明确配置。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.005",
+                  "ha.q.ch07.013"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.2 HelloAgentsLLM扩展",
+                  "7.2.3 自动检测机制"
+                ],
+                "lineStart": 352,
+                "lineEnd": 364,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.2 HelloAgentsLLM扩展",
+                  "7.2.3 自动检测机制"
+                ],
+                "lineStart": 404,
+                "lineEnd": 416,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.2 HelloAgentsLLM扩展",
+                  "7.2.3 自动检测机制"
+                ],
+                "lineStart": 404,
+                "lineEnd": 416,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch07.s03",
+        "title": "框架接口实现",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch07.s03.kp01",
+            "title": "Message / Config 数据与配置契约",
+            "summary": "Message 统一角色、内容和对话历史格式；Config 汇集模型与运行参数。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s02.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s03.kp01.card01",
+                "title": "Message / Config 数据与配置契约",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Message 统一角色、内容和对话历史格式；Config 汇集模型与运行参数。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "统一的数据和配置契约让 Agent、LLM 和工具间传递的信息更清晰。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.006"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.3 框架接口实现"
+                ],
+                "lineStart": 461,
+                "lineEnd": 473,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.3 框架接口实现",
+                  "7.3.2 Config 类"
+                ],
+                "lineStart": 509,
+                "lineEnd": 521,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch07.s03.kp02",
+            "title": "Agent 抽象基类与统一接口",
+            "summary": "Agent 抽象基类规定具体 Agent 的共同属性和运行行为，而不固定某种范式实现。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s03.kp02.card01",
+                "title": "Agent 抽象基类与统一接口",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Agent 抽象基类规定具体 Agent 的共同属性和运行行为，而不固定某种范式实现。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "SimpleAgent、ReActAgent 等遵循共同接口，调用方可用一致方式组织不同实现。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.3 框架接口实现",
+                  "7.3.3 Agent 抽象基类"
+                ],
+                "lineStart": 552,
+                "lineEnd": 564,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch07.s04",
+        "title": "Agent 范式的框架化实现",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch07.s04.kp01",
+            "title": "Agent 范式统一封装",
+            "summary": "教材把先前的独立 Agent 范式纳入统一基类、初始化和历史管理机制。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s04.kp01.card01",
+                "title": "Agent 范式统一封装",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "教材把先前的独立 Agent 范式纳入统一基类、初始化和历史管理机制。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "通用接口与可配置提示词让范式可复用，同时保留各自的执行逻辑。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.4 Agent范式的框架化实现"
+                ],
+                "lineStart": 605,
+                "lineEnd": 617,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch07.s04.kp02",
+            "title": "ReAct / Reflection / Plan-and-Solve 框架化差异",
+            "summary": "ReAct 在思考、行动和观察间循环；Reflection 评估并修订输出；Plan-and-Solve 先规划再逐步执行。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s04.kp02.card01",
+                "title": "ReAct / Reflection / Plan-and-Solve 框架化差异",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "ReAct 在思考、行动和观察间循环；Reflection 评估并修订输出；Plan-and-Solve 先规划再逐步执行。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "框架化保持机制差异，同时用一致的配置和历史接口暴露它们。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.4 Agent范式的框架化实现",
+                  "7.4.2 ReActAgent"
+                ],
+                "lineStart": 958,
+                "lineEnd": 970,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.4 Agent范式的框架化实现",
+                  "7.4.3 ReflectionAgent"
+                ],
+                "lineStart": 1092,
+                "lineEnd": 1104,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.4 Agent范式的框架化实现",
+                  "7.4.4 PlanAndSolveAgent"
+                ],
+                "lineStart": 1165,
+                "lineEnd": 1177,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch07.s04.kp03",
+            "title": "Function Calling 与工具调用",
+            "summary": "FunctionCallAgent 把工具描述构造成函数调用 schema，并解析模型返回的参数。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s04.kp03.card01",
+                "title": "Function Calling 与工具调用",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "FunctionCallAgent 把工具描述构造成函数调用 schema，并解析模型返回的参数。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "原生函数调用连接模型决策和工具执行；参数解析与类型转换是调用边界的一部分。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.010"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.4 Agent范式的框架化实现",
+                  "7.4.5 FunctionCallAgent"
+                ],
+                "lineStart": 1284,
+                "lineEnd": 1296,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch07.s05",
+        "title": "工具系统",
+        "order": 5,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch07.s05.kp01",
+            "title": "Tool / ToolParameter / ToolRegistry",
+            "summary": "Tool 规定执行与参数描述接口；ToolParameter 描述名称、类型和默认值；ToolRegistry 管理注册、发现和执行。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s04.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s05.kp01.card01",
+                "title": "Tool / ToolParameter / ToolRegistry",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Tool 规定执行与参数描述接口；ToolParameter 描述名称、类型和默认值；ToolRegistry 管理注册、发现和执行。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "自描述的工具接口让 Agent 能按一致契约查找并调用能力。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.1 工具基类与注册机制设计"
+                ],
+                "lineStart": 1365,
+                "lineEnd": 1377,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.1 工具基类与注册机制设计"
+                ],
+                "lineStart": 1390,
+                "lineEnd": 1402,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.1 工具基类与注册机制设计"
+                ],
+                "lineStart": 1404,
+                "lineEnd": 1416,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch07.s05.kp02",
+            "title": "工具链、异步执行与容错 / 安全",
+            "summary": "工具链按步骤传递结果；异步执行把耗时调用交给执行器以支持并行。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch07.s05.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-07"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch07.s05.kp02.card01",
+                "title": "工具链、异步执行与容错 / 安全",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "工具链按步骤传递结果；异步执行把耗时调用交给执行器以支持并行。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "多源工具还需处理失败、结果合并与输入安全，不能把外部调用视为总会成功。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch07.012",
+                  "ha.q.ch07.014"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.4 工具系统的高级特性"
+                ],
+                "lineStart": 1950,
+                "lineEnd": 1962,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.3 多源搜索工具"
+                ],
+                "lineStart": 1665,
+                "lineEnd": 1677,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.4 工具系统的高级特性"
+                ],
+                "lineStart": 2066,
+                "lineEnd": 2078,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.4 工具系统的高级特性"
+                ],
+                "lineStart": 2142,
+                "lineEnd": 2145,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.3 多源搜索工具"
+                ],
+                "lineStart": 1665,
+                "lineEnd": 1677,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.4 工具系统的高级特性"
+                ],
+                "lineStart": 2066,
+                "lineEnd": 2078,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+                "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+                "headingPath": [
+                  "第七章 构建你的智能体框架",
+                  "7.5 工具系统",
+                  "7.5.4 工具系统的高级特性"
+                ],
+                "lineStart": 2142,
+                "lineEnd": 2145,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch07.001",
+      "ha.qt.ch07.002",
+      "ha.qt.ch07.003",
+      "ha.qt.ch07.004",
+      "ha.qt.ch07.005",
+      "ha.qt.ch07.006",
+      "ha.qt.ch07.007",
+      "ha.qt.ch07.008",
+      "ha.qt.ch07.009",
+      "ha.qt.ch07.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch07.001",
+      "knowledgePointIds": [
+        "ha.ch07.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“自建框架的价值与边界”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "自建可获得定制控制，但也需承担接口、错误处理和维护责任，目标是教学透明与需求适配。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材自建框架是为了看清 Agent 的思考、工具调用与模块关系，并按任务需要定制。获得控制权也意味着要自己维护接口与错误处理，因此目标是理解和适配，而非单纯增加功能。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.1 框架整体架构设计",
+            "7.1.1 为何需要自建Agent框架"
+          ],
+          "lineStart": 24,
+          "lineEnd": 36,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.002",
+      "knowledgePointIds": [
+        "ha.ch07.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“HelloAgents 设计原则与“万物皆工具””时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memory、RAG 等通过工具接口接入，降低学习时的概念层数。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "HelloAgents 保留 Agent 作为核心，再把记忆和检索等能力统一看作可调用工具。这样学习者先掌握同一调用关系，不必为每种能力分别理解一套抽象。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.1 框架整体架构设计",
+            "7.1.2 HelloAgents框架的设计理念"
+          ],
+          "lineStart": 58,
+          "lineEnd": 59,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.003",
+      "knowledgePointIds": [
+        "ha.ch07.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“多提供商统一接口”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "调用方通过共同的模型接口工作，减少切换服务商时改动业务逻辑。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "不同服务商的地址、模型与凭证配置留在 HelloAgentsLLM 内部处理，调用方使用同一模型接口。供应商变化因此主要影响配置层，而不是每个 Agent 的任务逻辑。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.1 支持多提供商"
+          ],
+          "lineStart": 162,
+          "lineEnd": 174,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.004",
+      "knowledgePointIds": [
+        "ha.ch07.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“本地模型与 OpenAI 兼容接口”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "本地部署可用于隐私与资源控制；关键在接口兼容，而非记忆某个端口或模型名。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把本地推理封装成兼容 OpenAI 接口的服务，使原有 LLM 客户端仍能按统一方式调用。学习重点是接口契约如何隔离部署位置，而非固定某个示例端口或模型名。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.2 本地模型调用"
+          ],
+          "lineStart": 270,
+          "lineEnd": 282,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.005",
+      "knowledgePointIds": [
+        "ha.ch07.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“自动检测与凭证解析”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "检测服务商与解析实际凭证是不同职责；模糊线索优先级低，不能代替明确配置。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "自动检测先使用明确的服务商环境变量，再参考服务地址；密钥格式可能含糊，只作较低优先级线索。确定 provider 后还要解析相应凭证和参数，推断类型不能代替配置处理。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 352,
+          "lineEnd": 364,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 404,
+          "lineEnd": 416,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.006",
+      "knowledgePointIds": [
+        "ha.ch07.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“Message / Config 数据与配置契约”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "统一的数据和配置契约让 Agent、LLM 和工具间传递的信息更清晰。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Message 规定对话角色、内容等传递形式，Config 集中管理可调参数。上层 Agent 和模型组件因此能依共同契约交换数据，避免把格式与配置硬编码在各自实现中。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.3 框架接口实现"
+          ],
+          "lineStart": 461,
+          "lineEnd": 473,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.3 框架接口实现",
+            "7.3.2 Config 类"
+          ],
+          "lineStart": 509,
+          "lineEnd": 521,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.007",
+      "knowledgePointIds": [
+        "ha.ch07.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“Agent 抽象基类与统一接口”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "SimpleAgent、ReActAgent 等遵循共同接口，调用方可用一致方式组织不同实现。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "抽象 Agent 只规定所有具体智能体都要提供的共同行为，而不替它们实现同一种推理算法。具体范式各自实现接口，调用方才可以一致地组织不同 Agent。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.3 框架接口实现",
+            "7.3.3 Agent 抽象基类"
+          ],
+          "lineStart": 552,
+          "lineEnd": 564,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.008",
+      "knowledgePointIds": [
+        "ha.ch07.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“Agent 范式统一封装”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "通用接口与可配置提示词让范式可复用，同时保留各自的执行逻辑。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把先前独立的范式收进共同的初始化、运行和历史管理接口。接口统一解决复用问题，ReAct 的行动循环或 Reflection 的修订逻辑仍由具体实现承担。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现"
+          ],
+          "lineStart": 605,
+          "lineEnd": 617,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.009",
+      "knowledgePointIds": [
+        "ha.ch07.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“ReAct / Reflection / Plan-and-Solve 框架化差异”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "框架化保持机制差异，同时用一致的配置和历史接口暴露它们。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "ReAct 依观察决定下一步行动，Reflection 对已有输出做反馈修订，Plan-and-Solve 先列计划再执行。框架让这些范式共享配置和历史入口，但不会抹平各自的控制机制。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.2 ReActAgent"
+          ],
+          "lineStart": 958,
+          "lineEnd": 970,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.3 ReflectionAgent"
+          ],
+          "lineStart": 1092,
+          "lineEnd": 1104,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.4 PlanAndSolveAgent"
+          ],
+          "lineStart": 1165,
+          "lineEnd": 1177,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.010",
+      "knowledgePointIds": [
+        "ha.ch07.s04.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“Function Calling 与工具调用”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "原生函数调用连接模型决策和工具执行；参数解析与类型转换是调用边界的一部分。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "FunctionCallAgent 先把工具描述转换为模型可识别的 schema，再解析模型返回的参数并进行类型处理。这样模型的调用意图才可进入工具执行边界，不能把任意文本直接当成可靠参数。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.5 FunctionCallAgent"
+          ],
+          "lineStart": 1284,
+          "lineEnd": 1296,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.011",
+      "knowledgePointIds": [
+        "ha.ch07.s05.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“Tool / ToolParameter / ToolRegistry”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "自描述的工具接口让 Agent 能按一致契约查找并调用能力。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Tool 规定执行和参数描述接口，ToolParameter 说明参数要求，ToolRegistry 负责注册与发现。工具能自描述后，Agent 才能按统一方式了解并调用不同能力。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.1 工具基类与注册机制设计"
+          ],
+          "lineStart": 1365,
+          "lineEnd": 1377,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.1 工具基类与注册机制设计"
+          ],
+          "lineStart": 1390,
+          "lineEnd": 1402,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.1 工具基类与注册机制设计"
+          ],
+          "lineStart": 1404,
+          "lineEnd": 1416,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.012",
+      "knowledgePointIds": [
+        "ha.ch07.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“工具链、异步执行与容错 / 安全”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "多源工具还需处理失败、结果合并与输入安全，不能把外部调用视为总会成功。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "工具链把前一步结果传给后一步，异步执行让耗时调用不阻塞其他任务。教材还要求异常处理和输入验证，因为外部服务可能失败，不能把每个返回值都当成可信结果。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 1950,
+          "lineEnd": 1962,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.3 多源搜索工具"
+          ],
+          "lineStart": 1665,
+          "lineEnd": 1677,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2066,
+          "lineEnd": 2078,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2142,
+          "lineEnd": 2145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.013",
+      "knowledgePointIds": [
+        "ha.ch07.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "自动检测为何把密钥格式放在较低优先级？",
+      "options": [
+        {
+          "id": "a",
+          "text": "格式可能模糊，应先看明确环境变量和地址"
+        },
+        {
+          "id": "b",
+          "text": "密钥格式永远包含完整模型结果"
+        },
+        {
+          "id": "c",
+          "text": "本地模型必然没有配置"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "环境变量和服务地址是更明确的配置线索，密钥格式可能与多个服务商相似。把后者放在末位，可减少仅凭外形误判 provider 的机会。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 352,
+          "lineEnd": 364,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 404,
+          "lineEnd": 416,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 404,
+          "lineEnd": 416,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch07.014",
+      "knowledgePointIds": [
+        "ha.ch07.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "耗时工具调用怎样避免阻塞其他工作？",
+      "options": [
+        {
+          "id": "a",
+          "text": "通过异步执行器安排调用，并处理失败结果"
+        },
+        {
+          "id": "b",
+          "text": "直接忽略执行结果"
+        },
+        {
+          "id": "c",
+          "text": "把所有工具变成提示词即可"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材的异步执行器把耗时工具调用放入执行器，再汇集并行任务结果。这样等待外部操作时不必阻塞整个流程；返回结果仍需按工具契约处理。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 1950,
+          "lineEnd": 1962,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.3 多源搜索工具"
+          ],
+          "lineStart": 1665,
+          "lineEnd": 1677,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2066,
+          "lineEnd": 2078,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2142,
+          "lineEnd": 2145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.3 多源搜索工具"
+          ],
+          "lineStart": 1665,
+          "lineEnd": 1677,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2066,
+          "lineEnd": 2078,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2142,
+          "lineEnd": 2145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2084,
+          "lineEnd": 2110,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch07.001",
+      "knowledgePointIds": [
+        "ha.ch07.s01.kp01",
+        "ha.ch07.s02.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "要为教学自建框架，同时允许切换模型服务，核心设计是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保留可理解的内部机制，并以统一 provider 接口隔离服务商差异"
+        },
+        {
+          "id": "b",
+          "text": "把所有服务商细节写入每个 Agent"
+        },
+        {
+          "id": "c",
+          "text": "只保留黑盒调用而不暴露接口"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教学场景需要看清 Agent 内部机制，自建轻量框架使模块和调用过程更透明。多服务商配置交给统一 provider 层，Agent 便无需为每个模型服务复制一套逻辑；黑盒封装反而削弱教学目标。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.1 框架整体架构设计",
+            "7.1.1 为何需要自建Agent框架"
+          ],
+          "lineStart": 24,
+          "lineEnd": 36,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.1 支持多提供商"
+          ],
+          "lineStart": 162,
+          "lineEnd": 174,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "课程希望学习者理解实现，也需要连接不同模型。"
+    },
+    {
+      "id": "ha.qt.ch07.002",
+      "knowledgePointIds": [
+        "ha.ch07.s01.kp02",
+        "ha.ch07.s03.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "框架把记忆等能力抽象成工具后，如何保持数据传递清晰？",
+      "options": [
+        {
+          "id": "a",
+          "text": "以统一工具接口接入能力，再用 Message 与 Config 约定信息和参数"
+        },
+        {
+          "id": "b",
+          "text": "让每个工具自己发明不兼容的消息格式"
+        },
+        {
+          "id": "c",
+          "text": "把运行参数藏在提示词中"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "“万物皆工具”让记忆等能力通过同一工具入口接入，降低框架概念负担。Message 规定流转的数据形式，Config 规定运行参数；如果每个工具自定不兼容格式，统一抽象就难以发挥作用。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.1 框架整体架构设计",
+            "7.1.2 HelloAgents框架的设计理念"
+          ],
+          "lineStart": 58,
+          "lineEnd": 59,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.3 框架接口实现"
+          ],
+          "lineStart": 461,
+          "lineEnd": 473,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.3 框架接口实现",
+            "7.3.2 Config 类"
+          ],
+          "lineStart": 509,
+          "lineEnd": 521,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "团队要接入记忆能力，并避免不同组件的数据格式分裂。"
+    },
+    {
+      "id": "ha.qt.ch07.003",
+      "knowledgePointIds": [
+        "ha.ch07.s02.kp01",
+        "ha.ch07.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "多提供商客户端与 Agent 范式统一封装怎样协作？",
+      "options": [
+        {
+          "id": "a",
+          "text": "LLM 层隔离 provider 差异，Agent 层统一初始化和历史接口，同时保留范式逻辑"
+        },
+        {
+          "id": "b",
+          "text": "每个范式必须绑定一个固定云服务商"
+        },
+        {
+          "id": "c",
+          "text": "统一接口要求删除不同范式的执行差异"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "HelloAgentsLLM 负责屏蔽 provider 配置差异，范式层只依赖共同模型调用。Agent 层统一初始化和历史管理，但 ReAct、Reflection 等仍按各自机制执行；统一接口不等于统一算法。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.1 支持多提供商"
+          ],
+          "lineStart": 162,
+          "lineEnd": 174,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现"
+          ],
+          "lineStart": 605,
+          "lineEnd": 617,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "同一应用要运行 ReAct 和 Reflection，并切换模型来源。"
+    },
+    {
+      "id": "ha.qt.ch07.004",
+      "knowledgePointIds": [
+        "ha.ch07.s02.kp02",
+        "ha.ch07.s04.kp03"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "本地模型服务要参与工具调用，首先应明确哪些边界？",
+      "options": [
+        {
+          "id": "a",
+          "text": "通过兼容接口连接本地模型，并把工具能力描述为函数调用 schema 与参数契约"
+        },
+        {
+          "id": "b",
+          "text": "只需记住本地端口即可保证工具安全"
+        },
+        {
+          "id": "c",
+          "text": "把工具参数解析交给未经检查的纯文本"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "本地模型先以兼容接口接入统一客户端，因此部署位置不改变上层调用方式。工具调用还要把描述转成函数 schema，并解析参数；只记住服务地址不能说明工具如何安全地执行。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.2 本地模型调用"
+          ],
+          "lineStart": 270,
+          "lineEnd": 282,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.5 FunctionCallAgent"
+          ],
+          "lineStart": 1284,
+          "lineEnd": 1296,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "服务在本机部署，Agent 仍要按契约调用工具。"
+    },
+    {
+      "id": "ha.qt.ch07.005",
+      "knowledgePointIds": [
+        "ha.ch07.s02.kp03",
+        "ha.ch07.s05.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "自动检测 provider 和工具注册同时存在时，如何避免配置混乱？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先按明确环境配置解析 provider，再通过 ToolRegistry 注册和发现工具"
+        },
+        {
+          "id": "b",
+          "text": "仅凭密钥前缀决定所有配置和工具"
+        },
+        {
+          "id": "c",
+          "text": "让工具注册表承担模型凭证解析"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "provider 检测依据明确环境配置和服务地址，再解析相应凭证；工具能力则由 ToolRegistry 注册和发现。两套机制服务于模型连接与能力调用的不同边界，不能让注册表承担凭证解析。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 352,
+          "lineEnd": 364,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 404,
+          "lineEnd": 416,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 404,
+          "lineEnd": 416,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.1 工具基类与注册机制设计"
+          ],
+          "lineStart": 1365,
+          "lineEnd": 1377,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.1 工具基类与注册机制设计"
+          ],
+          "lineStart": 1390,
+          "lineEnd": 1402,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.1 工具基类与注册机制设计"
+          ],
+          "lineStart": 1404,
+          "lineEnd": 1416,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "一套框架要自动识别模型并动态添加工具。"
+    },
+    {
+      "id": "ha.qt.ch07.006",
+      "knowledgePointIds": [
+        "ha.ch07.s03.kp01",
+        "ha.ch07.s05.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "需要统一配置并异步执行耗时工具，哪些做法符合教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Message 与 Config 规范数据和运行参数"
+        },
+        {
+          "id": "b",
+          "text": "异步执行器安排耗时调用，并对失败结果做处理"
+        },
+        {
+          "id": "c",
+          "text": "将失败当作成功结果继续传递"
+        },
+        {
+          "id": "d",
+          "text": "让每个工具修改全局配置而不声明参数"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "Message 与 Config 分别统一传递的数据和运行参数，使组件之间有明确契约。异步执行器把耗时工具调用交给执行资源，结果返回后仍应检查失败情形；忽略异常会破坏后续步骤。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.3 框架接口实现"
+          ],
+          "lineStart": 461,
+          "lineEnd": 473,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.3 框架接口实现",
+            "7.3.2 Config 类"
+          ],
+          "lineStart": 509,
+          "lineEnd": 521,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 1950,
+          "lineEnd": 1962,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.3 多源搜索工具"
+          ],
+          "lineStart": 1665,
+          "lineEnd": 1677,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2066,
+          "lineEnd": 2078,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2142,
+          "lineEnd": 2145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.3 多源搜索工具"
+          ],
+          "lineStart": 1665,
+          "lineEnd": 1677,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2066,
+          "lineEnd": 2078,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2142,
+          "lineEnd": 2145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch07.007",
+      "knowledgePointIds": [
+        "ha.ch07.s03.kp02",
+        "ha.ch07.s04.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "Agent 基类与不同范式实现之间，哪些关系正确？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agent 抽象基类规定统一运行接口"
+        },
+        {
+          "id": "b",
+          "text": "ReAct、Reflection 与 Plan-and-Solve 保留各自的循环、反思或规划机制"
+        },
+        {
+          "id": "c",
+          "text": "统一接口意味着所有范式算法相同"
+        },
+        {
+          "id": "d",
+          "text": "抽象基类必须包含每个具体提示词"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "Agent 抽象基类规定共同的运行行为，让调用方能一致地使用具体实现。ReAct 的行动观察循环、Reflection 的反馈修订和 Plan-and-Solve 的规划执行仍由各子类负责，基类不应假装它们机制相同。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.3 框架接口实现",
+            "7.3.3 Agent 抽象基类"
+          ],
+          "lineStart": 552,
+          "lineEnd": 564,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.2 ReActAgent"
+          ],
+          "lineStart": 958,
+          "lineEnd": 970,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.3 ReflectionAgent"
+          ],
+          "lineStart": 1092,
+          "lineEnd": 1104,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.4 PlanAndSolveAgent"
+          ],
+          "lineStart": 1165,
+          "lineEnd": 1177,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch07.008",
+      "knowledgePointIds": [
+        "ha.ch07.s04.kp01",
+        "ha.ch07.s02.kp03"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "范式封装和自动检测结合时，哪些职责应保持分离？",
+      "options": [
+        {
+          "id": "a",
+          "text": "范式层统一初始化和历史管理"
+        },
+        {
+          "id": "b",
+          "text": "LLM 层依据环境线索检测 provider 并解析凭证"
+        },
+        {
+          "id": "c",
+          "text": "范式必须解析每个服务商的密钥"
+        },
+        {
+          "id": "d",
+          "text": "provider 检测决定任务是否需要规划"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "范式封装处理共同的初始化、提示词配置和历史接口；LLM 层则根据环境线索检测 provider 并解析凭证。把模型配置放进每个范式会重复劳动，也会混淆任务控制与服务连接。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现"
+          ],
+          "lineStart": 605,
+          "lineEnd": 617,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 352,
+          "lineEnd": 364,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 404,
+          "lineEnd": 416,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.2 HelloAgentsLLM扩展",
+            "7.2.3 自动检测机制"
+          ],
+          "lineStart": 404,
+          "lineEnd": 416,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch07.009",
+      "knowledgePointIds": [
+        "ha.ch07.s04.kp02",
+        "ha.ch07.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Function Calling 与工具系统怎样连接？",
+      "options": [
+        {
+          "id": "a",
+          "text": "根据工具描述构造 schema 并解析返回参数，再由统一工具接口执行"
+        },
+        {
+          "id": "b",
+          "text": "只要模型写出工具名称就无需参数校验"
+        },
+        {
+          "id": "c",
+          "text": "工具链可以忽略失败和安全边界"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Function Calling 依据工具描述建立 schema，再把模型返回的参数解析为工具可用输入。Tool 接口和注册表规定实际能力如何发现与执行；仅有工具名称而无参数契约，无法可靠完成调用。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.2 ReActAgent"
+          ],
+          "lineStart": 958,
+          "lineEnd": 970,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.3 ReflectionAgent"
+          ],
+          "lineStart": 1092,
+          "lineEnd": 1104,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.4 PlanAndSolveAgent"
+          ],
+          "lineStart": 1165,
+          "lineEnd": 1177,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 1950,
+          "lineEnd": 1962,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.3 多源搜索工具"
+          ],
+          "lineStart": 1665,
+          "lineEnd": 1677,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2066,
+          "lineEnd": 2078,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2142,
+          "lineEnd": 2145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.3 多源搜索工具"
+          ],
+          "lineStart": 1665,
+          "lineEnd": 1677,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2066,
+          "lineEnd": 2078,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.5 工具系统",
+            "7.5.4 工具系统的高级特性"
+          ],
+          "lineStart": 2142,
+          "lineEnd": 2145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.5 FunctionCallAgent"
+          ],
+          "lineStart": 1284,
+          "lineEnd": 1292,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch07.010",
+      "knowledgePointIds": [
+        "ha.ch07.s04.kp03",
+        "ha.ch07.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "把工具调用纳入轻量框架，最符合教材的设计是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "以万物皆工具减少抽象层，并通过函数调用契约把模型决策转为可执行的工具请求"
+        },
+        {
+          "id": "b",
+          "text": "为每种能力都新增一个互不兼容的 Agent 基类"
+        },
+        {
+          "id": "c",
+          "text": "模型输出可直接执行而不经过工具描述"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "HelloAgents 用统一工具抽象承载 Agent 之外的能力，减少额外概念层。Function Calling 再把工具描述交给模型并解析调用参数，使模型选择能力的结果能进入受约束的执行流程。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.5 FunctionCallAgent"
+          ],
+          "lineStart": 1284,
+          "lineEnd": 1296,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.1 框架整体架构设计",
+            "7.1.2 HelloAgents框架的设计理念"
+          ],
+          "lineStart": 58,
+          "lineEnd": 59,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    }
+  ]
+}

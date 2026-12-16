@@ -1,0 +1,1813 @@
+{
+  "chapter": {
+    "id": "ha.ch01",
+    "title": "第一章 初识智能体",
+    "order": 1,
+    "summary": "建立智能体定义、类型、运行闭环、PEAS 任务环境以及 Workflow 与 Agent 区别的基础认知。",
+    "sections": [
+      {
+        "id": "ha.ch01.s01",
+        "title": "什么是智能体",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch01.s01.kp01",
+            "title": "智能体的四个基本要素",
+            "summary": "理解环境、传感器、执行器与自主性如何组成从感知到行动的闭环。",
+            "estimatedMinutes": 4,
+            "difficulty": "foundation",
+            "prerequisiteIds": [],
+            "tags": [
+              "agent-basics",
+              "autonomy",
+              "environment"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch01.s01.kp01.card01",
+                "title": "从感知到行动",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "智能体可理解为能感知环境、基于目标做出自主决策，并通过行动影响环境的实体。"
+                  },
+                  {
+                    "type": "bullet_list",
+                    "items": [
+                      "环境：智能体所处的外部世界",
+                      "传感器：获取环境信息的入口",
+                      "执行器：对环境施加影响的方式",
+                      "自主性：根据感知和内部状态独立选择行动"
+                    ]
+                  },
+                  {
+                    "type": "callout",
+                    "text": "判断一个系统是不是智能体时，不应只看“是否使用 AI”，而应看它是否形成感知、决策、行动的目标导向闭环。",
+                    "style": "important"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch01.001",
+                  "ha.q.ch01.002"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter1/第一章 初识智能体.md",
+                "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+                "headingPath": [
+                  "第一章 初识智能体",
+                  "1.1 什么是智能体？"
+                ],
+                "lineStart": 12,
+                "lineEnd": 20,
+                "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch01.s01.kp02",
+            "title": "传统智能体的演进",
+            "summary": "区分简单反射、基于模型、基于目标、基于效用和学习型智能体。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch01.s01.kp01"
+            ],
+            "tags": [
+              "agent-types",
+              "traditional-agent"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch01.s01.kp02.card01",
+                "title": "从规则到学习",
+                "blocks": [
+                  {
+                    "type": "numbered_list",
+                    "items": [
+                      "简单反射：当前感知直接映射到动作",
+                      "基于模型：维护内部世界状态",
+                      "基于目标：选择能达成目标的行动",
+                      "基于效用：在多个目标之间权衡满意度",
+                      "学习型：通过经验改进决策策略"
+                    ]
+                  },
+                  {
+                    "type": "callout",
+                    "text": "这些类型不是简单的“新替代旧”，而是代表不同决策需求与复杂度。",
+                    "style": "tip"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch01.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter1/第一章 初识智能体.md",
+                "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+                "headingPath": [
+                  "第一章 初识智能体",
+                  "1.1 什么是智能体？",
+                  "1.1.1 传统视角下的智能体"
+                ],
+                "lineStart": 23,
+                "lineEnd": 48,
+                "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch01.s01.kp03",
+            "title": "LLM 驱动智能体的新范式",
+            "summary": "理解 LLM 如何将自然语言理解、规划、工具使用和动态修正结合为通用决策能力。",
+            "estimatedMinutes": 5,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch01.s01.kp01"
+            ],
+            "tags": [
+              "llm-agent",
+              "planning",
+              "tools"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch01.s01.kp03.card01",
+                "title": "LLM 作为决策核心",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "LLM 智能体可以把模糊目标拆成子任务，在信息不足时主动调用工具，并根据新的反馈动态调整后续行动。"
+                  },
+                  {
+                    "type": "bullet_list",
+                    "items": [
+                      "规划与推理",
+                      "工具使用",
+                      "基于反馈的动态修正"
+                    ]
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch01.004"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter1/第一章 初识智能体.md",
+                "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+                "headingPath": [
+                  "第一章 初识智能体",
+                  "1.1 什么是智能体？",
+                  "1.1.2 大语言模型驱动的新范式"
+                ],
+                "lineStart": 50,
+                "lineEnd": 69,
+                "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch01.s02",
+        "title": "智能体的构成与运行原理",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch01.s02.kp01",
+            "title": "PEAS 任务环境模型",
+            "summary": "使用 Performance、Environment、Actuators、Sensors 四个维度描述智能体任务环境。",
+            "estimatedMinutes": 4,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch01.s01.kp01"
+            ],
+            "tags": [
+              "peas",
+              "task-environment"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch01.s02.kp01.card01",
+                "title": "用 PEAS 描述任务环境",
+                "blocks": [
+                  {
+                    "type": "bullet_list",
+                    "items": [
+                      "P - Performance：如何衡量做得好不好",
+                      "E - Environment：智能体面对什么外部世界",
+                      "A - Actuators：它如何采取行动",
+                      "S - Sensors：它如何获得信息"
+                    ]
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch01.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter1/第一章 初识智能体.md",
+                "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+                "headingPath": [
+                  "第一章 初识智能体",
+                  "1.2 智能体的构成与运行原理",
+                  "1.2.1 任务环境定义"
+                ],
+                "lineStart": 148,
+                "lineEnd": 167,
+                "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch01.s02.kp02",
+            "title": "感知-思考-行动-观察闭环",
+            "summary": "理解智能体如何通过持续循环推进任务，以及 Planning 与 Tool Selection 在 Thought 阶段的作用。",
+            "estimatedMinutes": 5,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch01.s02.kp01"
+            ],
+            "tags": [
+              "agent-loop",
+              "observation",
+              "action"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch01.s02.kp02.card01",
+                "title": "Agent Loop",
+                "blocks": [
+                  {
+                    "type": "numbered_list",
+                    "items": [
+                      "Perception：接收用户输入或环境反馈",
+                      "Thought：理解当前状态并规划下一步",
+                      "Action：调用工具或执行操作",
+                      "Observation：获取行动结果并进入下一轮"
+                    ]
+                  },
+                  {
+                    "type": "callout",
+                    "text": "Action 不是终点。环境反馈形成新的 Observation，闭环因此持续。",
+                    "style": "important"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch01.006",
+                  "ha.q.ch01.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter1/第一章 初识智能体.md",
+                "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+                "headingPath": [
+                  "第一章 初识智能体",
+                  "1.2 智能体的构成与运行原理",
+                  "1.2.2 智能体的运行机制"
+                ],
+                "lineStart": 168,
+                "lineEnd": 185,
+                "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch01.s02.kp03",
+            "title": "Thought / Action / Observation 交互协议",
+            "summary": "理解结构化输出如何连接 LLM 推理与外部工具，并将工具结果重新包装为 Observation。",
+            "estimatedMinutes": 5,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch01.s02.kp02"
+            ],
+            "tags": [
+              "interaction-protocol",
+              "tool-calling",
+              "parser"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch01.s02.kp03.card01",
+                "title": "让模型与环境说同一种语言",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "工程上需要明确的交互协议：模型产出 Thought 与 Action，解析器执行 Action，工具结果经过整理后作为 Observation 回到下一轮推理。"
+                  },
+                  {
+                    "type": "code",
+                    "language": "text",
+                    "code": "Thought: 需要获取实时天气\nAction: get_weather(\"北京\")\nObservation: 北京当前天气晴朗，25°C"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch01.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter1/第一章 初识智能体.md",
+                "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+                "headingPath": [
+                  "第一章 初识智能体",
+                  "1.2 智能体的构成与运行原理",
+                  "1.2.3 智能体的感知与行动"
+                ],
+                "lineStart": 187,
+                "lineEnd": 217,
+                "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch01.s04",
+        "title": "智能体应用的协作模式",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch01.s04.kp01",
+            "title": "工具型与自主协作者",
+            "summary": "区分“增强人的工作流”和“把高层目标委托给智能体”两种协作方式。",
+            "estimatedMinutes": 4,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch01.s02.kp02"
+            ],
+            "tags": [
+              "collaboration",
+              "autonomous-agent"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch01.s04.kp01.card01",
+                "title": "助手还是协作者",
+                "blocks": [
+                  {
+                    "type": "bullet_list",
+                    "items": [
+                      "工具型：人在流程中保持主导，Agent 处理局部任务",
+                      "自主协作者：人给出目标，Agent 自行规划、执行和迭代"
+                    ]
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch01.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter1/第一章 初识智能体.md",
+                "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+                "headingPath": [
+                  "第一章 初识智能体",
+                  "1.4 智能体应用的协作模式"
+                ],
+                "lineStart": 516,
+                "lineEnd": 543,
+                "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch01.s04.kp02",
+            "title": "Workflow 与 Agent 的差异",
+            "summary": "理解预定义流程与目标导向自主决策的边界，并识别适合二者的任务。",
+            "estimatedMinutes": 5,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch01.s04.kp01"
+            ],
+            "tags": [
+              "workflow-vs-agent",
+              "automation"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch01.s04.kp02.card01",
+                "title": "固定流程 vs 动态决策",
+                "blocks": [
+                  {
+                    "type": "table",
+                    "headers": [
+                      "维度",
+                      "Workflow",
+                      "Agent"
+                    ],
+                    "rows": [
+                      [
+                        "控制方式",
+                        "预定义步骤与条件",
+                        "围绕目标动态选择行动"
+                      ],
+                      [
+                        "可预测性",
+                        "高",
+                        "相对低，需要约束与评估"
+                      ],
+                      [
+                        "适合任务",
+                        "规则稳定、合规要求强",
+                        "信息不完备、需要推理与自适应"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "callout",
+                    "text": "真实系统常采用混合架构：把确定性步骤放进 Workflow，把需要理解和决策的节点交给 Agent。",
+                    "style": "tip"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch01.010",
+                  "ha.q.ch01.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter1/第一章 初识智能体.md",
+                "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+                "headingPath": [
+                  "第一章 初识智能体",
+                  "1.4 智能体应用的协作模式",
+                  "1.4.3 Workflow 和 Agent 的差异"
+                ],
+                "lineStart": 545,
+                "lineEnd": 564,
+                "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch01.001",
+      "ha.qt.ch01.002",
+      "ha.qt.ch01.003",
+      "ha.qt.ch01.004",
+      "ha.qt.ch01.005",
+      "ha.qt.ch01.006",
+      "ha.qt.ch01.007",
+      "ha.qt.ch01.008",
+      "ha.qt.ch01.009",
+      "ha.qt.ch01.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch01.001",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "easy",
+      "stem": "下面哪一项最能体现一个系统的“自主性”？",
+      "options": [
+        {
+          "id": "a",
+          "text": "拥有很高的计算性能"
+        },
+        {
+          "id": "b",
+          "text": "能根据感知和内部状态自行选择行动"
+        },
+        {
+          "id": "c",
+          "text": "能够显示自然语言界面"
+        },
+        {
+          "id": "d",
+          "text": "使用云端 API"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "自主性关注系统是否能围绕目标，根据当前感知与内部状态独立做出行动选择，而不是算力、界面或是否联网。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？"
+          ],
+          "lineStart": 14,
+          "lineEnd": 20,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 45
+    },
+    {
+      "id": "ha.q.ch01.002",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp01"
+      ],
+      "type": "true_false",
+      "difficulty": "easy",
+      "stem": "只要一个程序使用了大语言模型，它就一定可以被称为智能体。",
+      "options": [
+        {
+          "id": "true",
+          "text": "正确"
+        },
+        {
+          "id": "false",
+          "text": "错误"
+        }
+      ],
+      "correctOptionIds": [
+        "false"
+      ],
+      "explanation": "是否属于智能体要看是否具备目标导向的感知、决策与行动闭环；单纯调用 LLM 并不足以构成智能体。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？"
+          ],
+          "lineStart": 14,
+          "lineEnd": 20,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": false,
+      "estimatedSeconds": 35
+    },
+    {
+      "id": "ha.q.ch01.003",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "一个导航系统不仅要“到达目的地”，还要同时权衡时间、油耗和拥堵。按传统智能体分类，它最接近哪一类？",
+      "options": [
+        {
+          "id": "a",
+          "text": "简单反射智能体"
+        },
+        {
+          "id": "b",
+          "text": "基于模型的反射智能体"
+        },
+        {
+          "id": "c",
+          "text": "基于目标的智能体"
+        },
+        {
+          "id": "d",
+          "text": "基于效用的智能体"
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "explanation": "当多个目标需要权衡时，需要用效用函数表达不同结果的满意程度，并选择期望效用更高的行动。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？",
+            "1.1.1 传统视角下的智能体"
+          ],
+          "lineStart": 36,
+          "lineEnd": 44,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 55
+    },
+    {
+      "id": "ha.q.ch01.004",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp03"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "LLM 驱动的旅行助手收到一个模糊目标后，哪些行为体现了 Agent 能力？",
+      "options": [
+        {
+          "id": "a",
+          "text": "把目标拆成若干子任务"
+        },
+        {
+          "id": "b",
+          "text": "缺少实时信息时主动调用外部工具"
+        },
+        {
+          "id": "c",
+          "text": "用户增加约束后调整后续计划"
+        },
+        {
+          "id": "d",
+          "text": "始终严格执行预先写死的固定步骤"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "规划、工具使用和基于反馈动态修正是 LLM Agent 的典型能力；固定执行写死流程更接近 Workflow。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？",
+            "1.1.2 大语言模型驱动的新范式"
+          ],
+          "lineStart": 61,
+          "lineEnd": 69,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 70
+    },
+    {
+      "id": "ha.q.ch01.005",
+      "knowledgePointIds": [
+        "ha.ch01.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "easy",
+      "stem": "在 PEAS 模型中，可穿戴设备采集到的心率数据最适合归入哪个维度？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Performance"
+        },
+        {
+          "id": "b",
+          "text": "Environment"
+        },
+        {
+          "id": "c",
+          "text": "Actuators"
+        },
+        {
+          "id": "d",
+          "text": "Sensors"
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "explanation": "Sensors 描述智能体如何获得环境信息；可穿戴设备采集的心率是感知输入。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.1 任务环境定义"
+          ],
+          "lineStart": 148,
+          "lineEnd": 167,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 40
+    },
+    {
+      "id": "ha.q.ch01.006",
+      "knowledgePointIds": [
+        "ha.ch01.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "easy",
+      "stem": "一次工具调用完成后，为什么还需要把结果转成 Observation？",
+      "options": [
+        {
+          "id": "a",
+          "text": "让结果成为下一轮推理的环境反馈"
+        },
+        {
+          "id": "b",
+          "text": "为了终止智能体循环"
+        },
+        {
+          "id": "c",
+          "text": "为了删除用户原始输入"
+        },
+        {
+          "id": "d",
+          "text": "仅用于日志记录，与决策无关"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "行动导致环境状态变化，新的结果需要作为 Observation 回到下一轮，智能体才能继续判断和调整。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.2 智能体的运行机制"
+          ],
+          "lineStart": 177,
+          "lineEnd": 185,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 45
+    },
+    {
+      "id": "ha.q.ch01.007",
+      "knowledgePointIds": [
+        "ha.ch01.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "scenarioContext": "一个智能体刚通过天气 API 得到“明天有暴雨”的结果，但仍沿用之前的户外行程建议。",
+      "stem": "从 Agent Loop 角度看，最可能缺失或失效的是哪一步？",
+      "options": [
+        {
+          "id": "a",
+          "text": "把工具结果作为新的 Observation 反馈给下一轮推理"
+        },
+        {
+          "id": "b",
+          "text": "增加更多 UI 动画"
+        },
+        {
+          "id": "c",
+          "text": "把模型参数量调大"
+        },
+        {
+          "id": "d",
+          "text": "删除所有历史上下文"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "工具结果如果没有形成新的 Observation 并进入后续 Thought，智能体就无法根据环境变化修正计划。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.2 智能体的运行机制"
+          ],
+          "lineStart": 177,
+          "lineEnd": 185,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 65
+    },
+    {
+      "id": "ha.q.ch01.008",
+      "knowledgePointIds": [
+        "ha.ch01.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "在 Thought / Action / Observation 协议中，Parser 的主要职责是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "训练基础模型"
+        },
+        {
+          "id": "b",
+          "text": "识别结构化 Action 并触发对应工具调用"
+        },
+        {
+          "id": "c",
+          "text": "负责展示课程目录"
+        },
+        {
+          "id": "d",
+          "text": "永久存储所有用户数据"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "Parser 负责读取模型输出中的行动指令，把它转成实际的函数或工具调用。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.3 智能体的感知与行动"
+          ],
+          "lineStart": 189,
+          "lineEnd": 215,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 50
+    },
+    {
+      "id": "ha.q.ch01.009",
+      "knowledgePointIds": [
+        "ha.ch01.s04.kp01"
+      ],
+      "type": "true_false",
+      "difficulty": "easy",
+      "stem": "在“自主协作者”模式下，人通常只需要给出高层目标，智能体会承担更多规划、执行与迭代职责。",
+      "options": [
+        {
+          "id": "true",
+          "text": "正确"
+        },
+        {
+          "id": "false",
+          "text": "错误"
+        }
+      ],
+      "correctOptionIds": [
+        "true"
+      ],
+      "explanation": "自主协作者模式强调从逐步指挥转向目标委托，Agent 的自主程度更高。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.4 智能体应用的协作模式",
+            "1.4.2 作为自主协作者的智能体"
+          ],
+          "lineStart": 533,
+          "lineEnd": 543,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": false,
+      "estimatedSeconds": 35
+    },
+    {
+      "id": "ha.q.ch01.010",
+      "knowledgePointIds": [
+        "ha.ch01.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "scenarioContext": "一家公司的报销审批规则稳定、金额阈值明确，并且审计要求每一步都可预测、可追溯。",
+      "stem": "第一版系统最适合以哪种方式为主？",
+      "options": [
+        {
+          "id": "a",
+          "text": "预定义 Workflow"
+        },
+        {
+          "id": "b",
+          "text": "完全自由的自主 Agent"
+        },
+        {
+          "id": "c",
+          "text": "只使用聊天机器人回答审批结果"
+        },
+        {
+          "id": "d",
+          "text": "让模型随机选择审批路径"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "规则固定且合规可追溯要求高时，Workflow 的确定性更合适；需要理解非结构化材料的局部节点可再引入 Agent。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.4 智能体应用的协作模式",
+            "1.4.3 Workflow 和 Agent 的差异"
+          ],
+          "lineStart": 545,
+          "lineEnd": 564,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 65
+    },
+    {
+      "id": "ha.q.ch01.011",
+      "knowledgePointIds": [
+        "ha.ch01.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "scenarioContext": "售后流程中，金额校验、资格校验有明确规则，但复杂投诉需要综合历史订单、对话和商品状态判断。",
+      "stem": "哪种架构更合理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "所有步骤都交给自主 Agent"
+        },
+        {
+          "id": "b",
+          "text": "所有步骤都写死为 Workflow"
+        },
+        {
+          "id": "c",
+          "text": "确定性校验用 Workflow，复杂判断节点由受约束的 Agent 处理"
+        },
+        {
+          "id": "d",
+          "text": "取消规则，只依赖模型常识"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "explanation": "混合架构能同时利用 Workflow 的确定性和 Agent 的理解、推理能力，并更容易控制风险。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.4 智能体应用的协作模式",
+            "1.4.3 Workflow 和 Agent 的差异"
+          ],
+          "lineStart": 545,
+          "lineEnd": 564,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90
+    },
+    {
+      "id": "ha.qt.ch01.001",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp01",
+        "ha.ch01.s01.kp03"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "一个调度系统控制仓库里的 AGV 小车：它通过传感器感知货架与小车状态，执行器控制小车移动，并能根据订单变化自行调整搬运顺序。从智能体四要素与 LLM 决策能力的角度，哪个判断最准确？",
+      "options": [
+        {
+          "id": "a",
+          "text": "只要它使用了大语言模型，无论是否形成感知—决策—行动闭环，都算智能体"
+        },
+        {
+          "id": "b",
+          "text": "它具备环境、传感器、执行器与自主性四要素，并能基于反馈动态调整，是目标导向的闭环"
+        },
+        {
+          "id": "c",
+          "text": "四要素中缺少“环境”，因为它只处理仓库内部数据"
+        },
+        {
+          "id": "d",
+          "text": "它的自主性等于计算性能，算力越高自主性越强"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "该系统四要素齐全：环境是仓库现场，传感器采集状态，执行器控制小车，自主性体现在根据订单变化自行调整。其动态调整能力正是 LLM 智能体“基于反馈修正”的体现；是否属于智能体看目标导向闭环，而非是否使用 LLM 或算力高低。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？"
+          ],
+          "lineStart": 12,
+          "lineEnd": 20,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？",
+            "1.1.2 大语言模型驱动的新范式"
+          ],
+          "lineStart": 50,
+          "lineEnd": 69,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 70,
+      "scenarioContext": "仓库调度系统通过传感器感知货架与小车状态，控制 AGV 移动，并根据订单变化自行调整搬运顺序。"
+    },
+    {
+      "id": "ha.qt.ch01.002",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp02",
+        "ha.ch01.s01.kp03"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "与传统智能体相比，LLM 驱动智能体在哪些方面带来了新的能力？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "用自然语言理解把模糊目标转化为可执行的子任务"
+        },
+        {
+          "id": "b",
+          "text": "在信息不足时主动调用外部工具获取反馈"
+        },
+        {
+          "id": "c",
+          "text": "根据工具返回结果动态修正后续计划"
+        },
+        {
+          "id": "d",
+          "text": "完全替代了传统智能体所有的决策机制，不再需要任何状态建模"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "LLM 智能体新增了自然语言目标理解、工具使用与基于反馈的动态修正。但传统智能体中的状态建模、目标与效用权衡等机制并非被完全替代，而是以不同形式继续存在——传统类型是决策需求的演进，不是简单的新替代旧。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？",
+            "1.1.1 传统视角下的智能体"
+          ],
+          "lineStart": 23,
+          "lineEnd": 48,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？",
+            "1.1.2 大语言模型驱动的新范式"
+          ],
+          "lineStart": 50,
+          "lineEnd": 69,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 80
+    },
+    {
+      "id": "ha.qt.ch01.003",
+      "knowledgePointIds": [
+        "ha.ch01.s02.kp01",
+        "ha.ch01.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "你要为一个自动客服机器人设计 PEAS 描述，并让它持续处理用户会话。以下哪项组合最能同时反映 PEAS 四个维度与 Agent Loop 的闭环？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Performance=用户问题解决率；Environment=客服工单系统；Actuators=发送回复/提交工单；Sensors=接收用户消息；每轮回复后把新消息作为下一轮输入"
+        },
+        {
+          "id": "b",
+          "text": "Performance=回复速度；Actuators=接收用户消息；Sensors=发送回复；不把回复结果反馈给下一轮"
+        },
+        {
+          "id": "c",
+          "text": "只需要 Sensors 与 Actuators，Performance 与 Environment 不属于 PEAS"
+        },
+        {
+          "id": "d",
+          "text": "Agent Loop 只在对话结束时运行一次，不需要循环"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "PEAS 用 Performance、Environment、Actuators、Sensors 四个维度刻画任务环境；Agent Loop 则要求行动结果形成新的 Observation 进入下一轮推理。只有把“每轮回复后的新消息作为下一轮输入”纳入设计，才同时满足 PEAS 建模与闭环要求。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.1 任务环境定义"
+          ],
+          "lineStart": 148,
+          "lineEnd": 167,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.2 智能体的运行机制"
+          ],
+          "lineStart": 168,
+          "lineEnd": 185,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 70,
+      "scenarioContext": "为持续处理用户会话的自动客服机器人设计 PEAS 描述。"
+    },
+    {
+      "id": "ha.qt.ch01.004",
+      "knowledgePointIds": [
+        "ha.ch01.s02.kp02",
+        "ha.ch01.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "在 Thought / Action / Observation 协议中，工具返回的原始 JSON 被整理成“当前库存不足，请改订 200 件”这样一句话后，属于哪个环节？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thought——模型进行规划推理"
+        },
+        {
+          "id": "b",
+          "text": "Action——模型发出的工具调用指令"
+        },
+        {
+          "id": "c",
+          "text": "Observation——工具结果被重新包装后回到下一轮推理输入"
+        },
+        {
+          "id": "d",
+          "text": "Parser——解析器本身"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "explanation": "Observation 的定义是把工具结果整理成结构化反馈，作为下一轮推理的输入。原始 JSON 未经整理直接塞回不属于规范的 Observation；Thought 是推理与规划，Action 是工具调用指令，Parser 负责执行 Action，都不是反馈环节。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.2 智能体的运行机制"
+          ],
+          "lineStart": 168,
+          "lineEnd": 185,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.3 智能体的感知与行动"
+          ],
+          "lineStart": 187,
+          "lineEnd": 217,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 55
+    },
+    {
+      "id": "ha.qt.ch01.005",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp03",
+        "ha.ch01.s02.kp03",
+        "ha.ch01.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "一家公司希望智能体“帮助客服主管处理升级投诉”：它要理解投诉文本、调用工单与历史订单工具、遵守 Thought/Action/Observation 协议，并在必要时把需要人工判断的案例交还给主管。从 LLM 决策、交互协议与协作者角色三个角度看，最合理的做法是？",
+      "options": [
+        {
+          "id": "a",
+          "text": "完全自主处理所有投诉，从不交还人工"
+        },
+        {
+          "id": "b",
+          "text": "用协议约束模型输出可解析的 Action，工具结果包装成 Observation，对超出权限的案例转交主管"
+        },
+        {
+          "id": "c",
+          "text": "不设计协议，直接把模型输出的整段文字当作 Action 执行"
+        },
+        {
+          "id": "d",
+          "text": "把智能体当纯工具型，主管必须手动输入每一步指令"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "LLM 提供理解与规划，交互协议保证工具调用可解析、结果可回读，协作者角色允许把高层目标委托给智能体同时保留人工兜底。完全自主或纯工具型都忽略了“目标委托+边界约束”的协作者定位，无协议则工具调用不可控。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？",
+            "1.1.2 大语言模型驱动的新范式"
+          ],
+          "lineStart": 50,
+          "lineEnd": 69,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.3 智能体的感知与行动"
+          ],
+          "lineStart": 187,
+          "lineEnd": 217,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.4 智能体应用的协作模式",
+            "1.4.2 作为自主协作者的智能体"
+          ],
+          "lineStart": 533,
+          "lineEnd": 543,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 95,
+      "scenarioContext": "智能体辅助客服主管处理升级投诉：理解投诉文本、调用工具、遵守交互协议，必要时交还人工。"
+    },
+    {
+      "id": "ha.qt.ch01.006",
+      "knowledgePointIds": [
+        "ha.ch01.s04.kp01",
+        "ha.ch01.s04.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于工具型协作者、自主协作者、Workflow 与 Agent，以下哪些说法正确？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "工具型模式下，人保持流程主导，Agent 处理局部任务"
+        },
+        {
+          "id": "b",
+          "text": "自主协作者模式下，人给出高层目标，Agent 自行规划、执行与迭代"
+        },
+        {
+          "id": "c",
+          "text": "Workflow 是预定义步骤与条件，Agent 是围绕目标动态选择行动"
+        },
+        {
+          "id": "d",
+          "text": "只要把步骤写得更详细，Workflow 就等同于 Agent"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "工具型/自主协作者刻画人机分工方式，Workflow/Agent 刻画控制方式：Workflow 是确定性预定义流程，Agent 是目标导向的动态决策。把步骤写得更详细仍然属于 Workflow，并不会变成 Agent。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.4 智能体应用的协作模式"
+          ],
+          "lineStart": 516,
+          "lineEnd": 543,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.4 智能体应用的协作模式",
+            "1.4.3 Workflow 和 Agent 的差异"
+          ],
+          "lineStart": 545,
+          "lineEnd": 564,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 80
+    },
+    {
+      "id": "ha.qt.ch01.007",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp01",
+        "ha.ch01.s02.kp01",
+        "ha.ch01.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "农业监测智能体每天通过卫星图像与地面传感器感知农田，控制灌溉与施肥设备，以“产量与资源节约”为目标持续运行。用智能体四要素、PEAS 与 Agent Loop 描述该系统，以下哪个表述最完整？",
+      "options": [
+        {
+          "id": "a",
+          "text": "环境=农田；传感器=卫星与地面传感；执行器=灌溉/施肥设备；Performance=产量与资源节约；行动结果经 Observation 反馈进入下一轮"
+        },
+        {
+          "id": "b",
+          "text": "环境=卫星图像本身；传感器=产量；执行器=Observation；没有闭环"
+        },
+        {
+          "id": "c",
+          "text": "PEAS 的 Sensors 就是执行器，二者可以互换"
+        },
+        {
+          "id": "d",
+          "text": "该系统没有“自主性”，因为它按固定时间表运行"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "四要素描述构成（环境/传感器/执行器/自主性），PEAS 刻画任务环境的绩效、环境、执行器与传感器，闭环保证“行动结果成为下一轮 Observation”。按目标与反馈决策仍是自主，Sensors 与 Actuators 方向相反不可互换。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？"
+          ],
+          "lineStart": 12,
+          "lineEnd": 20,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.1 任务环境定义"
+          ],
+          "lineStart": 148,
+          "lineEnd": 167,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.2 智能体的运行机制"
+          ],
+          "lineStart": 168,
+          "lineEnd": 185,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 95,
+      "scenarioContext": "农业监测智能体通过卫星图像与地面传感器感知农田，控制灌溉与施肥设备，以产量与资源节约为目标持续运行。"
+    },
+    {
+      "id": "ha.qt.ch01.008",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp03",
+        "ha.ch01.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "一个系统遇到新情况时能自行拆解目标、调用工具并调整策略，而不是走固定步骤。这最符合以下哪种描述？",
+      "options": [
+        {
+          "id": "a",
+          "text": "预定义 Workflow"
+        },
+        {
+          "id": "b",
+          "text": "动态规划式 Agent"
+        },
+        {
+          "id": "c",
+          "text": "简单反射智能体"
+        },
+        {
+          "id": "d",
+          "text": "数据库存储过程"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "围绕目标动态选择行动、信息不足时调用工具、根据反馈调整策略，正是 Agent（尤其 LLM 驱动）的特征；固定步骤与写死流程属于 Workflow，简单反射只做当前感知到动作的映射。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？",
+            "1.1.2 大语言模型驱动的新范式"
+          ],
+          "lineStart": 50,
+          "lineEnd": 69,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.4 智能体应用的协作模式",
+            "1.4.3 Workflow 和 Agent 的差异"
+          ],
+          "lineStart": 545,
+          "lineEnd": 564,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 55
+    },
+    {
+      "id": "ha.qt.ch01.009",
+      "knowledgePointIds": [
+        "ha.ch01.s01.kp02",
+        "ha.ch01.s04.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于传统智能体类型与现代协作形态，以下哪些对应关系正确？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "基于效用的智能体在多目标间权衡，类似现代系统中对多个 KPI 的综合优化"
+        },
+        {
+          "id": "b",
+          "text": "学习型智能体通过经验改进策略，类似现代 Agent 根据反馈修正行为"
+        },
+        {
+          "id": "c",
+          "text": "自主协作者模式必然要求智能体具备学习能力"
+        },
+        {
+          "id": "d",
+          "text": "工具型协作中，人在流程中保持主导"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "传统类型刻画决策机制，现代协作形态刻画人机分工：效用权衡与经验改进都有现代对应；工具型模式正是“人主导、Agent 处理局部任务”。但“自主”只表示目标委托程度高，不必然要求学习能力。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.1 什么是智能体？",
+            "1.1.1 传统视角下的智能体"
+          ],
+          "lineStart": 23,
+          "lineEnd": 48,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.4 智能体应用的协作模式"
+          ],
+          "lineStart": 516,
+          "lineEnd": 543,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 80
+    },
+    {
+      "id": "ha.qt.ch01.010",
+      "knowledgePointIds": [
+        "ha.ch01.s02.kp02",
+        "ha.ch01.s02.kp03",
+        "ha.ch01.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "某系统把“订单校验”等确定性步骤写为固定流程，把“判断客户意图”交给遵循交互协议的智能体，最终结果再回到固定流程归档。从闭环、交互协议与系统架构角度，这个设计最恰当的判断是？",
+      "options": [
+        {
+          "id": "a",
+          "text": "混合架构：确定性步骤用 Workflow，需要理解与决策的节点交给 Agent，通过协议衔接，形成完整闭环"
+        },
+        {
+          "id": "b",
+          "text": "这是错误的，因为 Agent 与 Workflow 不能共存于同一系统"
+        },
+        {
+          "id": "c",
+          "text": "只要交互协议存在，就不需要闭环"
+        },
+        {
+          "id": "d",
+          "text": "判断客户意图不需要协议，直接让模型自由输出即可"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "真实系统常采用混合架构：把确定性步骤放进 Workflow，把需要理解与决策的节点交给受约束的 Agent。交互协议保证模型输出可解析、工具结果可回读，Observation 反馈维持闭环——协议与闭环都需要，二者不冲突。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.2 智能体的运行机制"
+          ],
+          "lineStart": 168,
+          "lineEnd": 185,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.3 智能体的感知与行动"
+          ],
+          "lineStart": 187,
+          "lineEnd": 217,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.4 智能体应用的协作模式",
+            "1.4.3 Workflow 和 Agent 的差异"
+          ],
+          "lineStart": 545,
+          "lineEnd": 564,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-01",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 95,
+      "scenarioContext": "订单校验等确定性步骤写为固定流程，判断客户意图交给遵循交互协议的智能体，结果再回到固定流程归档。"
+    }
+  ]
+}

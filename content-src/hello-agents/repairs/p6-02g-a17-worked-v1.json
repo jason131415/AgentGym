@@ -1,0 +1,42 @@
+{
+  "nature": "AUTHORIZED_INCREMENTAL_AUTHOR_SOURCE",
+  "baseHead": "082ca26be430735a165814a4eefdf0465f966e6f",
+  "baseRawSha256": "5b0ab11dda2cbceadfe89b34aabf92e94e91fc0a6b3371e7860754bd6262dbc6",
+  "oldContentVersion": "3.0+5caceca4e4c9.p6-02f-question2",
+  "newContentVersion": "3.0+5caceca4e4c9.p6-02g-a17-worked1",
+  "knowledgePointId": "ha.ch03.s02.kp01",
+  "cardId": "ha.ch03.s02.kp01.card01",
+  "oldBlockCount": 13,
+  "N": 2,
+  "originKind": "original_teaching",
+  "resultNature": "hypothetical_editorial_expected_result_not_model_run",
+  "supportingRefIndexes": [],
+  "authorNote": "自编A17教学推演；现有KP sourceRefs原样保留，不声称该订单案例存在于锁定教材原文，不新增外源或真实模型/SDK运行声明。",
+  "appendedBlocks": [
+    {
+      "type": "paragraph",
+      "text": "完整worked case：以下输入与结果均为AgentGym自编教学假设，未调用任何模型或服务。输入仍是“订单A17迟到，另一个订单没问题”。本例只提取有延误依据的订单，并沿用前面的order_id、category和evidence_span契约；输出要能逐字段回到同一段输入，不推断订单日期或真实物流状态。"
+    },
+    {
+      "type": "numbered_list",
+      "items": [
+        "第一步按原句分两段。“订单A17迟到”提供对象A17和肯定的问题迟到；“另一个订单没问题”只有未具名对象与否定的问题。中间记录为A17→迟到、未具名另一订单→无问题。先把对象、否定与片段关联，是为了防止将第二段的“没问题”移到A17；输入没有给另一订单号，不能替它生成标识。",
+        "第二步只保留存在延误依据的候选，再映射允许类别并核证据。“迟到”映射为delay；A17来自第一段，evidence_span逐字取“订单A17迟到”，不包含第二段否定。中间校验结果是订单号在输入、类别在约定集合、字段来自同一事实片段。第一步得出的另一订单不是延误候选，故不进入结果；不能因为它是另一个订单就复制A17。"
+      ]
+    },
+    {
+      "type": "code",
+      "language": "json",
+      "code": "{\n  \"order_id\": \"A17\",\n  \"category\": \"delay\",\n  \"evidence_span\": \"订单A17迟到\"\n}"
+    },
+    {
+      "type": "callout",
+      "style": "info",
+      "text": "上面的三字段是本例预期结果，不是某次模型调用成功的记录。结构上可解析仍需前述语义核验。若输出将“另一个订单没问题”附到A17或多写一个输入不存在的日期，应拒绝该候选并重新按两段对齐。变体输入只有“订单迟到”时，order_id应为null，类别仍按有依据的迟到判断；不得补造B99或日期。温度较低不保证字段正确，Prompt不代替验证、权限或业务回执。"
+    }
+  ],
+  "authorizedAt": "2026-10-14",
+  "authority": "User D4 and exact C application; current-date record, not historical",
+  "parentCanonicalSha256": "00faa4c8295069922d2074a881ff9378481a33ce5027ce8c97f25aed90514068",
+  "newEstimatedMinutes": 10
+}

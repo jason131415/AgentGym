@@ -1,0 +1,2321 @@
+{
+  "chapter": {
+    "id": "ha.ch04",
+    "title": "第四章 智能体经典范式构建",
+    "order": 4,
+    "summary": "掌握基础 LLM 调用、ReAct、Plan-and-Solve 与 Reflection 的工作机制。",
+    "sections": [
+      {
+        "id": "ha.ch04.s01",
+        "title": "环境准备与基础工具定义",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch04.s01.kp01",
+            "title": "运行环境与依赖",
+            "summary": "理解教材示例中 Python、模型客户端和环境变量各自承担的职责。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s01.kp01.card01",
+                "title": "运行环境与依赖",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "教材示例先准备 Python 环境以及模型交互和环境变量管理所需的库。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "基础组件让后续不同范式共用模型交互能力，减少重复劳动。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.1 环境准备与基础工具定义"
+                ],
+                "lineStart": 15,
+                "lineEnd": 26,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.1 环境准备与基础工具定义",
+                  "4.1.2 配置 API 密钥"
+                ],
+                "lineStart": 29,
+                "lineEnd": 34,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.1 环境准备与基础工具定义",
+                  "4.1.3 封装基础 LLM 调用函数"
+                ],
+                "lineStart": 46,
+                "lineEnd": 48,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch04.s01.kp02",
+            "title": "基础 LLM 调用封装",
+            "summary": "理解封装如何把模型配置与调用细节从智能体主逻辑分离。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch04.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s01.kp02.card01",
+                "title": "基础 LLM 调用封装",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "HelloAgentsLLM 封装模型标识、服务配置与调用细节，让后续智能体逻辑专注范式本身。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "think 接收消息并汇集流式响应内容；示例先读取显式参数，再回退到环境配置。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.002"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.1 环境准备与基础工具定义",
+                  "4.1.3 封装基础 LLM 调用函数"
+                ],
+                "lineStart": 46,
+                "lineEnd": 105,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch04.s02",
+        "title": "ReAct",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch04.s02.kp01",
+            "title": "ReAct 思考行动观察循环",
+            "summary": "掌握 Thought、Action、Observation 的反馈次序。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch04.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s02.kp01.card01",
+                "title": "ReAct 思考行动观察循环",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "ReAct 将推理与行动结合：Thought 分析当前情况，Action 选择工具，Observation 接收执行结果。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "新的观察写入历史，支持下一轮思考和行动；循环持续到任务完成。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.003",
+                  "ha.q.ch04.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.2 ReAct"
+                ],
+                "lineStart": 136,
+                "lineEnd": 160,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch04.s02.kp02",
+            "title": "ReAct 工具边界",
+            "summary": "理解工具使模型与外部世界交互，以及工具结果如何回到推理。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch04.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s02.kp02.card01",
+                "title": "ReAct 工具边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "工具承担搜索、计算或服务交互等具体执行，模型负责决定何时与如何使用。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "工具执行结果需要作为 Observation 回到模型上下文，才能支撑后续决策。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.004"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.2 ReAct",
+                  "4.2.2 工具的定义与实现"
+                ],
+                "lineStart": 175,
+                "lineEnd": 179,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.2 ReAct",
+                  "4.2.1 ReAct 的工作流程"
+                ],
+                "lineStart": 140,
+                "lineEnd": 150,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.2 ReAct",
+                  "4.2.2 工具的定义与实现"
+                ],
+                "lineStart": 300,
+                "lineEnd": 348,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch04.s02.kp03",
+            "title": "ReAct 实现与调试",
+            "summary": "识别提示模板、输出解析、历史记录与格式失败的检查点。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch04.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s02.kp03.card01",
+                "title": "ReAct 实现与调试",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "ReAct 提示模板加入工具清单、用户问题和中间历史，并要求可解析的 Thought/Action 轨迹。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "调试时检查完整提示、原始模型输出和工具输入输出；步进调用可能增加耗时与成本。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.2 ReAct",
+                  "4.2.3 ReAct 智能体的编码实现"
+                ],
+                "lineStart": 349,
+                "lineEnd": 355,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.2 ReAct",
+                  "4.2.3 ReAct 智能体的编码实现"
+                ],
+                "lineStart": 437,
+                "lineEnd": 558,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.2 ReAct",
+                  "4.2.4 ReAct 的特点、局限性与调试技巧"
+                ],
+                "lineStart": 559,
+                "lineEnd": 583,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch04.s03",
+        "title": "Plan-and-Solve",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch04.s03.kp01",
+            "title": "Plan-and-Solve 两阶段",
+            "summary": "理解先生成分步计划、再按计划逐步求解的结构。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch04.s02.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s03.kp01.card01",
+                "title": "Plan-and-Solve 两阶段",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Plan-and-Solve 先把完整问题拆成有序步骤，再逐项执行，适合可明确分解的复杂任务。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "规划与执行分开，有助于在多步推理中维持目标一致性；它与 ReAct 每步根据观察调整的方式不同。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.006"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.3 Plan-and-Solve"
+                ],
+                "lineStart": 586,
+                "lineEnd": 626,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch04.s03.kp02",
+            "title": "Executor 与状态传递",
+            "summary": "理解执行器为什么需要原始问题、完整计划及先前步骤结果。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch04.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s03.kp02.card01",
+                "title": "Executor 与状态传递",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Executor 只处理当前步骤，但仍需知道原始问题和完整计划。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "它记录历史步骤和结果作为后续输入，确保多步任务中的信息连续传递。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.3 Plan-and-Solve",
+                  "4.3.3 执行器与状态管理"
+                ],
+                "lineStart": 704,
+                "lineEnd": 713,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.3 Plan-and-Solve",
+                  "4.3.4 运行实例与分析"
+                ],
+                "lineStart": 810,
+                "lineEnd": 862,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch04.s04",
+        "title": "Reflection",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch04.s04.kp01",
+            "title": "Reflection 反馈循环",
+            "summary": "掌握执行、反思、优化如何组成事后自我修正。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch04.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s04.kp01.card01",
+                "title": "Reflection 反馈循环",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Reflection 在初稿后引入评审反馈，针对事实、逻辑、效率和遗漏进行检查。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "模型利用初稿与反馈生成修订稿，可继续迭代至问题消失或达到次数上限。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.008",
+                  "ha.q.ch04.012"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.4 Reflection"
+                ],
+                "lineStart": 864,
+                "lineEnd": 901,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch04.s04.kp02",
+            "title": "Reflection 短期记忆",
+            "summary": "理解为何要保存每次执行与反馈轨迹供后续迭代。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch04.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s04.kp02.card01",
+                "title": "Reflection 短期记忆",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "短期记忆保存初次执行、反思意见与后续修订轨迹。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "案例中的 Memory 以记录列表保存 execution/reflection，并把轨迹提供给下一轮提示。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.4 Reflection",
+                  "4.4.2 案例设定与记忆模块设计"
+                ],
+                "lineStart": 904,
+                "lineEnd": 916,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.4 Reflection",
+                  "4.4.2 案例设定与记忆模块设计"
+                ],
+                "lineStart": 918,
+                "lineEnd": 973,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch04.s04.kp03",
+            "title": "Reflection 成本收益",
+            "summary": "判断高质量目标与额外调用、延迟之间的取舍。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch04.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-04"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch04.s04.kp03.card01",
+                "title": "Reflection 成本收益",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "每轮反思与优化带来额外模型调用、串行延迟及提示设计复杂度。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "需要准确性和可靠性且实时性要求较宽松的任务更适合 Reflection；快速响应任务需权衡成本。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch04.010"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+                "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+                "headingPath": [
+                  "第四章 智能体经典范式构建",
+                  "4.4 Reflection",
+                  "4.4.5 Reflection 机制的成本收益分析"
+                ],
+                "lineStart": 1200,
+                "lineEnd": 1224,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch04.001",
+      "ha.qt.ch04.002",
+      "ha.qt.ch04.003",
+      "ha.qt.ch04.004",
+      "ha.qt.ch04.005",
+      "ha.qt.ch04.006",
+      "ha.qt.ch04.007",
+      "ha.qt.ch04.008",
+      "ha.qt.ch04.009",
+      "ha.qt.ch04.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch04.001",
+      "knowledgePointIds": [
+        "ha.ch04.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "教材在不同范式实现前先准备依赖与基础组件，主要目的是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "减少重复劳动，聚焦各范式的核心逻辑"
+        },
+        {
+          "id": "b",
+          "text": "证明某个线上服务一定可用"
+        },
+        {
+          "id": "c",
+          "text": "把所有范式变成同一种算法"
+        },
+        {
+          "id": "d",
+          "text": "替代后续的计划和执行"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "共同的环境与基础组件让后续 ReAct、Plan-and-Solve 等实现集中于各自机制。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.1 环境准备与基础工具定义"
+          ],
+          "lineStart": 15,
+          "lineEnd": 26,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.1 环境准备与基础工具定义",
+            "4.1.2 配置 API 密钥"
+          ],
+          "lineStart": 29,
+          "lineEnd": 34,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.1 环境准备与基础工具定义",
+            "4.1.3 封装基础 LLM 调用函数"
+          ],
+          "lineStart": 46,
+          "lineEnd": 48,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.002",
+      "knowledgePointIds": [
+        "ha.ch04.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "HelloAgentsLLM 封装模型调用后，主逻辑获得什么好处？",
+      "options": [
+        {
+          "id": "a",
+          "text": "可专注智能体构建，复用配置与交互细节"
+        },
+        {
+          "id": "b",
+          "text": "不再需要向模型传递消息"
+        },
+        {
+          "id": "c",
+          "text": "所有模型回复自动成为事实"
+        },
+        {
+          "id": "d",
+          "text": "不再需要处理响应内容"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "客户端统一处理模型标识、服务配置和调用，范式代码可复用这一入口。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.1 环境准备与基础工具定义",
+            "4.1.3 封装基础 LLM 调用函数"
+          ],
+          "lineStart": 46,
+          "lineEnd": 105,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.003",
+      "knowledgePointIds": [
+        "ha.ch04.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "ReAct 中 Action 执行后的工具结果应如何使用？",
+      "options": [
+        {
+          "id": "a",
+          "text": "作为 Observation 写入历史并影响下一轮 Thought"
+        },
+        {
+          "id": "b",
+          "text": "直接丢弃以节省上下文"
+        },
+        {
+          "id": "c",
+          "text": "总是作为最终答案且停止"
+        },
+        {
+          "id": "d",
+          "text": "只存入固定规则库"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "ReAct 的关键是行动反馈进入观察，再指导后续推理。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct"
+          ],
+          "lineStart": 136,
+          "lineEnd": 160,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.004",
+      "knowledgePointIds": [
+        "ha.ch04.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "在 ReAct 中，工具与模型的主要分工是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "模型决定行动，工具执行具体外部操作"
+        },
+        {
+          "id": "b",
+          "text": "工具负责全部推理，模型只保存密钥"
+        },
+        {
+          "id": "c",
+          "text": "模型只生成最终答案，工具从不返回结果"
+        },
+        {
+          "id": "d",
+          "text": "工具负责训练模型参数"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把工具视作外部执行能力，模型负责规划与选择，结果再回到观察。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.2 工具的定义与实现"
+          ],
+          "lineStart": 175,
+          "lineEnd": 179,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.1 ReAct 的工作流程"
+          ],
+          "lineStart": 140,
+          "lineEnd": 150,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.2 工具的定义与实现"
+          ],
+          "lineStart": 300,
+          "lineEnd": 348,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.005",
+      "knowledgePointIds": [
+        "ha.ch04.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Action 解析失败时，首先应检查什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "未经处理的模型原始输出及要求的格式"
+        },
+        {
+          "id": "b",
+          "text": "当前线上服务套餐价格"
+        },
+        {
+          "id": "c",
+          "text": "只看最终用户答案"
+        },
+        {
+          "id": "d",
+          "text": "忽略错误并继续执行"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "原始输出能区分模型未遵循格式与解析逻辑本身有误。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.3 ReAct 智能体的编码实现"
+          ],
+          "lineStart": 349,
+          "lineEnd": 355,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.3 ReAct 智能体的编码实现"
+          ],
+          "lineStart": 437,
+          "lineEnd": 558,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.4 ReAct 的特点、局限性与调试技巧"
+          ],
+          "lineStart": 559,
+          "lineEnd": 583,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.006",
+      "knowledgePointIds": [
+        "ha.ch04.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Plan-and-Solve 的第一阶段应产出什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "清晰有序的子任务计划"
+        },
+        {
+          "id": "b",
+          "text": "直接给出全部工具观察"
+        },
+        {
+          "id": "c",
+          "text": "仅返回一个随机词元"
+        },
+        {
+          "id": "d",
+          "text": "反思初稿的评语"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Planning 先分解完整问题；Solve 随后按计划执行。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.3 Plan-and-Solve"
+          ],
+          "lineStart": 586,
+          "lineEnd": 626,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.007",
+      "knowledgePointIds": [
+        "ha.ch04.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Executor 为什么保存历史步骤与结果？",
+      "options": [
+        {
+          "id": "a",
+          "text": "为后续步骤提供已完成工作的上下文"
+        },
+        {
+          "id": "b",
+          "text": "让规划阶段不再需要问题"
+        },
+        {
+          "id": "c",
+          "text": "只用于计算 API 费用"
+        },
+        {
+          "id": "d",
+          "text": "避免输出任何最终答案"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "后续步骤依赖前面结果，状态传递确保信息连续。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.3 Plan-and-Solve",
+            "4.3.3 执行器与状态管理"
+          ],
+          "lineStart": 704,
+          "lineEnd": 713,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.3 Plan-and-Solve",
+            "4.3.4 运行实例与分析"
+          ],
+          "lineStart": 810,
+          "lineEnd": 862,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.008",
+      "knowledgePointIds": [
+        "ha.ch04.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Reflection 的三步主循环是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "执行、反思、优化"
+        },
+        {
+          "id": "b",
+          "text": "检索、翻译、删除"
+        },
+        {
+          "id": "c",
+          "text": "分词、注意力、解码"
+        },
+        {
+          "id": "d",
+          "text": "训练、部署、收费"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "初稿接受评审反馈后生成修订稿，是该机制的核心。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection"
+          ],
+          "lineStart": 864,
+          "lineEnd": 901,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.009",
+      "knowledgePointIds": [
+        "ha.ch04.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Reflection 的短期记忆应记录什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "每轮执行与反思形成的轨迹"
+        },
+        {
+          "id": "b",
+          "text": "只记录最后一个字"
+        },
+        {
+          "id": "c",
+          "text": "只记录线上模型名称"
+        },
+        {
+          "id": "d",
+          "text": "不保留任何反馈"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "轨迹为下一轮评审和改进提供初稿与历史反馈。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection",
+            "4.4.2 案例设定与记忆模块设计"
+          ],
+          "lineStart": 904,
+          "lineEnd": 916,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection",
+            "4.4.2 案例设定与记忆模块设计"
+          ],
+          "lineStart": 918,
+          "lineEnd": 973,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.010",
+      "knowledgePointIds": [
+        "ha.ch04.s04.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "为什么 Reflection 不适合所有实时任务？",
+      "options": [
+        {
+          "id": "a",
+          "text": "额外反思与优化调用增加串行延迟和成本"
+        },
+        {
+          "id": "b",
+          "text": "它完全没有纠错能力"
+        },
+        {
+          "id": "c",
+          "text": "它不能读取初稿"
+        },
+        {
+          "id": "d",
+          "text": "它只适用于图片输入"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "每轮至少多出反思和优化两次模型调用，质量收益需与耗时、成本权衡。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection",
+            "4.4.5 Reflection 机制的成本收益分析"
+          ],
+          "lineStart": 1200,
+          "lineEnd": 1224,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.011",
+      "knowledgePointIds": [
+        "ha.ch04.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "ReAct 的 Thought 与 Observation 各承担什么角色？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thought 决定下一步，Observation 提供行动反馈"
+        },
+        {
+          "id": "b",
+          "text": "两者都是工具 API 密钥"
+        },
+        {
+          "id": "c",
+          "text": "Thought 只存历史，Observation 只生成计划"
+        },
+        {
+          "id": "d",
+          "text": "两者都与行动无关"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Thought 规划行动，Observation 承载外部执行结果，共同构成闭环。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct"
+          ],
+          "lineStart": 136,
+          "lineEnd": 160,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch04.012",
+      "knowledgePointIds": [
+        "ha.ch04.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Reflection 什么时候可以结束迭代？",
+      "options": [
+        {
+          "id": "a",
+          "text": "评审不再发现新问题或达到预设轮次上限"
+        },
+        {
+          "id": "b",
+          "text": "只有线上 API 无法访问时"
+        },
+        {
+          "id": "c",
+          "text": "第一次执行后必然结束"
+        },
+        {
+          "id": "d",
+          "text": "只要有新的工具就永不结束"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材明确允许根据反馈持续改进，同时以问题消失或轮次上限终止。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection"
+          ],
+          "lineStart": 864,
+          "lineEnd": 901,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch04.001",
+      "knowledgePointIds": [
+        "ha.ch04.s01.kp01",
+        "ha.ch04.s01.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "教材示例怎样组织基础代码更合适？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先准备依赖并封装模型交互，再让各范式专注自身流程"
+        },
+        {
+          "id": "b",
+          "text": "在每个范式中重复所有调用细节"
+        },
+        {
+          "id": "c",
+          "text": "把模型配置直接写成题目答案"
+        },
+        {
+          "id": "d",
+          "text": "跳过模型交互直接宣称 API 成功"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "环境和客户端封装是共同基础，减少范式实现中的重复劳动。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.1 环境准备与基础工具定义"
+          ],
+          "lineStart": 15,
+          "lineEnd": 26,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.1 环境准备与基础工具定义",
+            "4.1.2 配置 API 密钥"
+          ],
+          "lineStart": 29,
+          "lineEnd": 34,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.1 环境准备与基础工具定义",
+            "4.1.3 封装基础 LLM 调用函数"
+          ],
+          "lineStart": 46,
+          "lineEnd": 48,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.1 环境准备与基础工具定义",
+            "4.1.3 封装基础 LLM 调用函数"
+          ],
+          "lineStart": 46,
+          "lineEnd": 105,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "学习者想复用同一模型调用入口来比较三种智能体范式。"
+    },
+    {
+      "id": "ha.qt.ch04.002",
+      "knowledgePointIds": [
+        "ha.ch04.s02.kp01",
+        "ha.ch04.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "下一步应做什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "把结果整理成 Observation 放入历史，供下一轮 Thought 使用"
+        },
+        {
+          "id": "b",
+          "text": "立即丢弃结果并重新选择工具"
+        },
+        {
+          "id": "c",
+          "text": "由工具替代模型完成全部推理"
+        },
+        {
+          "id": "d",
+          "text": "把工具返回当成新的 API 密钥"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "工具执行与反馈回读共同形成 Thought—Action—Observation 闭环。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct"
+          ],
+          "lineStart": 136,
+          "lineEnd": 160,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.2 工具的定义与实现"
+          ],
+          "lineStart": 175,
+          "lineEnd": 179,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.1 ReAct 的工作流程"
+          ],
+          "lineStart": 140,
+          "lineEnd": 150,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.2 工具的定义与实现"
+          ],
+          "lineStart": 300,
+          "lineEnd": 348,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "ReAct 已决定使用搜索工具并得到返回内容。"
+    },
+    {
+      "id": "ha.qt.ch04.003",
+      "knowledgePointIds": [
+        "ha.ch04.s02.kp01",
+        "ha.ch04.s02.kp03"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "应先检查哪些内容？",
+      "options": [
+        {
+          "id": "a",
+          "text": "完整提示与原始输出，并根据 Observation 检查后续决策"
+        },
+        {
+          "id": "b",
+          "text": "只修改线上模型价格"
+        },
+        {
+          "id": "c",
+          "text": "删除全部历史 Observation"
+        },
+        {
+          "id": "d",
+          "text": "直接改成不解析任何输出"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "ReAct 依赖可解析的轨迹和反馈，调试需检查提示、原始输出及工具结果。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct"
+          ],
+          "lineStart": 136,
+          "lineEnd": 160,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.3 ReAct 智能体的编码实现"
+          ],
+          "lineStart": 349,
+          "lineEnd": 355,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.3 ReAct 智能体的编码实现"
+          ],
+          "lineStart": 437,
+          "lineEnd": 558,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.4 ReAct 的特点、局限性与调试技巧"
+          ],
+          "lineStart": 559,
+          "lineEnd": 583,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "某 ReAct 运行出现 Action 解析失败，还连续选择无效步骤。"
+    },
+    {
+      "id": "ha.qt.ch04.004",
+      "knowledgePointIds": [
+        "ha.ch04.s03.kp01",
+        "ha.ch04.s03.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "哪里出了问题？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Executor 未把历史步骤及结果作为当前步骤上下文"
+        },
+        {
+          "id": "b",
+          "text": "规划阶段不应分解问题"
+        },
+        {
+          "id": "c",
+          "text": "应把每个步骤都当作无关联请求"
+        },
+        {
+          "id": "d",
+          "text": "应只保留最终答案而删除计划"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Plan-and-Solve 的执行器需要原题、计划、历史结果和当前步骤。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.3 Plan-and-Solve"
+          ],
+          "lineStart": 586,
+          "lineEnd": 626,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.3 Plan-and-Solve",
+            "4.3.3 执行器与状态管理"
+          ],
+          "lineStart": 704,
+          "lineEnd": 713,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.3 Plan-and-Solve",
+            "4.3.4 运行实例与分析"
+          ],
+          "lineStart": 810,
+          "lineEnd": 862,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "一个多步应用题已经有完整计划，但执行第三步时忘记第二步结果。"
+    },
+    {
+      "id": "ha.qt.ch04.005",
+      "knowledgePointIds": [
+        "ha.ch04.s04.kp01",
+        "ha.ch04.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "哪种设计改进最贴合 Reflection？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保存初稿与反馈轨迹，并将其提供给优化轮次"
+        },
+        {
+          "id": "b",
+          "text": "只保存最后一个词元"
+        },
+        {
+          "id": "c",
+          "text": "删除评审意见以减少上下文"
+        },
+        {
+          "id": "d",
+          "text": "把评审完全换成关键词匹配"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Reflection 的优化依赖初稿和反馈，短期记忆用于保留可供下一轮使用的轨迹。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection"
+          ],
+          "lineStart": 864,
+          "lineEnd": 901,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection",
+            "4.4.2 案例设定与记忆模块设计"
+          ],
+          "lineStart": 904,
+          "lineEnd": 916,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection",
+            "4.4.2 案例设定与记忆模块设计"
+          ],
+          "lineStart": 918,
+          "lineEnd": 973,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "代码初稿经评审指出逻辑漏洞，下一轮仍重复同一错误。"
+    },
+    {
+      "id": "ha.qt.ch04.006",
+      "knowledgePointIds": [
+        "ha.ch04.s02.kp02",
+        "ha.ch04.s03.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "比较 ReAct 和 Plan-and-Solve，哪些说法成立？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "ReAct 用工具执行结果作为后续 Observation"
+        },
+        {
+          "id": "b",
+          "text": "Plan-and-Solve 先生成分步计划再执行"
+        },
+        {
+          "id": "c",
+          "text": "ReAct 在每一步可依据新反馈调整"
+        },
+        {
+          "id": "d",
+          "text": "Plan-and-Solve 必须在每一步调用搜索 API"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "两种范式的主要差别是反馈驱动的步进决策与先计划后求解；教材的 Plan-and-Solve 案例不依赖工具。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.2 工具的定义与实现"
+          ],
+          "lineStart": 175,
+          "lineEnd": 179,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.1 ReAct 的工作流程"
+          ],
+          "lineStart": 140,
+          "lineEnd": 150,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.2 工具的定义与实现"
+          ],
+          "lineStart": 300,
+          "lineEnd": 348,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.3 Plan-and-Solve"
+          ],
+          "lineStart": 586,
+          "lineEnd": 626,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch04.007",
+      "knowledgePointIds": [
+        "ha.ch04.s02.kp03",
+        "ha.ch04.s03.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "调试多步智能体时，哪些检查符合教材？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "ReAct 解析失败时看原始输出"
+        },
+        {
+          "id": "b",
+          "text": "Plan-and-Solve 执行器应接收先前步骤结果"
+        },
+        {
+          "id": "c",
+          "text": "ReAct 可检查工具输入与输出"
+        },
+        {
+          "id": "d",
+          "text": "Executor 只需当前步骤，无需原问题和计划"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "ReAct 的格式与工具反馈、Plan-and-Solve 的状态传递都影响正确性。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.3 ReAct 智能体的编码实现"
+          ],
+          "lineStart": 349,
+          "lineEnd": 355,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.3 ReAct 智能体的编码实现"
+          ],
+          "lineStart": 437,
+          "lineEnd": 558,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct",
+            "4.2.4 ReAct 的特点、局限性与调试技巧"
+          ],
+          "lineStart": 559,
+          "lineEnd": 583,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.3 Plan-and-Solve",
+            "4.3.3 执行器与状态管理"
+          ],
+          "lineStart": 704,
+          "lineEnd": 713,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.3 Plan-and-Solve",
+            "4.3.4 运行实例与分析"
+          ],
+          "lineStart": 810,
+          "lineEnd": 862,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch04.008",
+      "knowledgePointIds": [
+        "ha.ch04.s04.kp01",
+        "ha.ch04.s04.kp03"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于 Reflection 的收益与成本，哪些判断正确？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "可通过反馈修正初稿的逻辑或事实问题"
+        },
+        {
+          "id": "b",
+          "text": "每轮额外调用会增加成本与延迟"
+        },
+        {
+          "id": "c",
+          "text": "高准确性且实时性要求较低的任务更适合"
+        },
+        {
+          "id": "d",
+          "text": "引入 Reflection 后无需检查结果"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Reflection 用额外迭代换质量，但不能保证无误，也会增加调用与串行等待。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection"
+          ],
+          "lineStart": 864,
+          "lineEnd": 901,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection",
+            "4.4.5 Reflection 机制的成本收益分析"
+          ],
+          "lineStart": 1200,
+          "lineEnd": 1224,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch04.009",
+      "knowledgePointIds": [
+        "ha.ch04.s01.kp02",
+        "ha.ch04.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "基础 LLM 客户端与 Reflection 记忆模块在架构上的分工是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "前者封装模型交互，后者保存执行与反馈轨迹"
+        },
+        {
+          "id": "b",
+          "text": "两者都只负责管理 API 密钥"
+        },
+        {
+          "id": "c",
+          "text": "记忆模块替代模型生成回复"
+        },
+        {
+          "id": "d",
+          "text": "客户端自动删除所有历史步骤"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "客户端统一调用细节；记忆模块提供后续反思所需的过程上下文。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.1 环境准备与基础工具定义",
+            "4.1.3 封装基础 LLM 调用函数"
+          ],
+          "lineStart": 46,
+          "lineEnd": 105,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection",
+            "4.4.2 案例设定与记忆模块设计"
+          ],
+          "lineStart": 904,
+          "lineEnd": 916,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection",
+            "4.4.2 案例设定与记忆模块设计"
+          ],
+          "lineStart": 918,
+          "lineEnd": 973,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch04.010",
+      "knowledgePointIds": [
+        "ha.ch04.s02.kp01",
+        "ha.ch04.s04.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "需要逐步根据外部反馈调整且响应时间紧张的任务，选择范式时应关注什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "ReAct 的反馈循环及其调用成本，并谨慎权衡 Reflection 的额外延迟"
+        },
+        {
+          "id": "b",
+          "text": "Reflection 永远比所有方案更快"
+        },
+        {
+          "id": "c",
+          "text": "ReAct 从不使用 Observation"
+        },
+        {
+          "id": "d",
+          "text": "只要工具存在就无需模型推理"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "ReAct 适合外部反馈驱动，但步进调用也有成本；Reflection 再添反思与优化延迟。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.2 ReAct"
+          ],
+          "lineStart": 136,
+          "lineEnd": 160,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "headingPath": [
+            "第四章 智能体经典范式构建",
+            "4.4 Reflection",
+            "4.4.5 Reflection 机制的成本收益分析"
+          ],
+          "lineStart": 1200,
+          "lineEnd": 1224,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    }
+  ]
+}

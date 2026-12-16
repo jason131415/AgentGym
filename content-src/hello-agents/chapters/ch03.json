@@ -1,0 +1,1946 @@
+{
+  "chapter": {
+    "id": "ha.ch03",
+    "title": "第三章 大语言模型基础",
+    "order": 3,
+    "summary": "理解语言模型架构、与模型交互的方式及缩放和幻觉边界。",
+    "sections": [
+      {
+        "id": "ha.ch03.s01",
+        "title": "语言模型与 Transformer 架构",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch03.s01.kp01",
+            "title": "从 N-gram 到循环模型",
+            "summary": "理解统计近邻假设、词向量和 RNN 处理序列的动机与限制。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-03"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch03.s01.kp01.card01",
+                "title": "从 N-gram 到循环模型",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "N-gram 用有限前文估计下一个词的概率，以缓解完整长前文难以统计的问题。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "神经网络用连续词向量表达语义；RNN 处理序列，但长序列训练会受到长期依赖与梯度问题影响。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch03.001",
+                  "ha.q.ch03.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.1 语言模型与 Transformer 架构",
+                  "3.1.1 从 N-gram 到 RNN"
+                ],
+                "lineStart": 7,
+                "lineEnd": 18,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.1 语言模型与 Transformer 架构",
+                  "3.1.1 从 N-gram 到 RNN"
+                ],
+                "lineStart": 107,
+                "lineEnd": 114,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.1 语言模型与 Transformer 架构",
+                  "3.1.1 从 N-gram 到 RNN"
+                ],
+                "lineStart": 178,
+                "lineEnd": 184,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch03.s01.kp02",
+            "title": "Transformer 的注意力架构",
+            "summary": "区分编码器理解输入、解码器生成输出及注意力带来的并行处理。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch03.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-03"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch03.s01.kp02.card01",
+                "title": "Transformer 的注意力架构",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Transformer 抛弃循环结构，依靠注意力捕捉序列内依赖，使大规模并行计算成为可能。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "原始编码器—解码器架构中，编码器形成输入的上下文表示，解码器参考已生成文本与编码结果逐步生成。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch03.002"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.1 语言模型与 Transformer 架构",
+                  "3.1.2 Transformer 架构解析"
+                ],
+                "lineStart": 186,
+                "lineEnd": 203,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch03.s01.kp03",
+            "title": "Decoder-Only 自回归生成",
+            "summary": "理解只保留解码器、逐词预测与因果掩码的关系。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch03.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-03"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch03.s01.kp03.card01",
+                "title": "Decoder-Only 自回归生成",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Decoder-Only 去掉编码器，以已有文本为前缀反复预测下一个词，形成自回归生成。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "因果掩码在训练时阻止当前位置看到未来词元，使训练与生成都仅依赖已有前文。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch03.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.1 语言模型与 Transformer 架构",
+                  "3.1.3 Decoder-Only 架构"
+                ],
+                "lineStart": 476,
+                "lineEnd": 500,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch03.s02",
+        "title": "与大语言模型交互",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch03.s02.kp01",
+            "title": "提示工程与采样",
+            "summary": "用明确提示和采样参数引导模型输出，理解温度对确定性与多样性的影响。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch03.s01.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-03"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch03.s02.kp01.card01",
+                "title": "提示工程与采样",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "提示工程通过设计输入来引导模型产生符合任务的回复。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "温度较低时高概率词更占优势、输出较确定；较高时分布更平坦、输出更具多样性。Top-k 限制候选数，Top-p 按累计概率选候选集。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch03.004"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.2 与大语言模型交互",
+                  "3.2.1 提示工程"
+                ],
+                "lineStart": 514,
+                "lineEnd": 545,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch03.s02.kp02",
+            "title": "Tokenization 与子词",
+            "summary": "理解文本到词元 ID 的转换，以及子词方案对未登录词的折中。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch03.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-03"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch03.s02.kp02.card01",
+                "title": "Tokenization 与子词",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "分词器把自然语言切为词元并转成模型可处理的数字序列。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "按词切分易遇到词表过大和未登录词；按字符切分缺少独立语义。子词保留常见词并拆分罕见词，BPE 通过高频相邻对迭代合并。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch03.005",
+                  "ha.q.ch03.010"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.2 与大语言模型交互",
+                  "3.2.2 文本分词"
+                ],
+                "lineStart": 666,
+                "lineEnd": 687,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch03.s02.kp03",
+            "title": "开源模型调用与选型",
+            "summary": "区分本地加载流程与模型能力、成本、延迟和部署方式的权衡。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch03.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-03"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch03.s02.kp03.card01",
+                "title": "开源模型调用与选型",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "教材以 Transformers 展示本地加载分词器与因果语言模型、编码输入、生成并解码输出的流程。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "模型选型要结合任务能力、成本、延迟、上下文窗口、部署方式及安全性，而不是只追求参数规模。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch03.006"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.2 与大语言模型交互",
+                  "3.2.3 调用开源大语言模型"
+                ],
+                "lineStart": 766,
+                "lineEnd": 780,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.2 与大语言模型交互",
+                  "3.2.3 调用开源大语言模型"
+                ],
+                "lineStart": 786,
+                "lineEnd": 850,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.2 与大语言模型交互",
+                  "3.2.4 模型的选择"
+                ],
+                "lineStart": 860,
+                "lineEnd": 879,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch03.s03",
+        "title": "大语言模型的缩放法则与局限性",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch03.s03.kp01",
+            "title": "缩放法则与资源配比",
+            "summary": "理解参数、数据、计算量与损失的关系及给定预算下的配比。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch03.s02.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-03"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch03.s03.kp01.card01",
+                "title": "缩放法则与资源配比",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "缩放法则描述模型损失与参数量、数据量、计算资源之间的可预测关系。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "给定计算预算时，Chinchilla 的结论强调参数量与训练数据量的配比，不能只增加参数。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch03.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.3 大语言模型的缩放法则与局限性",
+                  "3.3.1 缩放法则"
+                ],
+                "lineStart": 904,
+                "lineEnd": 912,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch03.s03.kp02",
+            "title": "模型幻觉与缓解",
+            "summary": "识别不符合事实或输入的生成内容，以及检索与验证的作用。",
+            "estimatedMinutes": 6,
+            "difficulty": "foundation",
+            "prerequisiteIds": [
+              "ha.ch03.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-03"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch03.s03.kp02.card01",
+                "title": "模型幻觉与缓解",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "幻觉包括与客观事实不符、与源文本含义不忠实或与输入直接矛盾的输出。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "模型仅预测可能的下一个词，没有内置事实核查；检索增强、分步验证和外部工具可以降低幻觉影响，但不能保证完全消除。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch03.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter3/第三章 大语言模型基础.md",
+                "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+                "headingPath": [
+                  "第三章 大语言模型基础",
+                  "3.3 大语言模型的缩放法则与局限性",
+                  "3.3.2 模型幻觉"
+                ],
+                "lineStart": 914,
+                "lineEnd": 935,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch03.001",
+      "ha.qt.ch03.002",
+      "ha.qt.ch03.003",
+      "ha.qt.ch03.004",
+      "ha.qt.ch03.005",
+      "ha.qt.ch03.006",
+      "ha.qt.ch03.007",
+      "ha.qt.ch03.008",
+      "ha.qt.ch03.009",
+      "ha.qt.ch03.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch03.001",
+      "knowledgePointIds": [
+        "ha.ch03.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "N-gram 为什么只考虑有限长度的前文？",
+      "options": [
+        {
+          "id": "a",
+          "text": "完整长前文的条件概率难以从语料估计"
+        },
+        {
+          "id": "b",
+          "text": "模型不能处理任何标点"
+        },
+        {
+          "id": "c",
+          "text": "它必须调用外部搜索"
+        },
+        {
+          "id": "d",
+          "text": "编码器禁止读取输入"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "完整前文组合稀疏，有限上下文使统计估计可操作。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 7,
+          "lineEnd": 18,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 107,
+          "lineEnd": 114,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 178,
+          "lineEnd": 184,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch03.002",
+      "knowledgePointIds": [
+        "ha.ch03.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Transformer 相对循环模型的重要计算变化是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "完全依赖串行状态更新"
+        },
+        {
+          "id": "b",
+          "text": "用注意力捕捉依赖并支持并行处理"
+        },
+        {
+          "id": "c",
+          "text": "不再处理序列依赖"
+        },
+        {
+          "id": "d",
+          "text": "仅使用人工规则"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "RNN 逐步等待前一状态；Transformer 的注意力架构摆脱了这一串行瓶颈。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.2 Transformer 架构解析"
+          ],
+          "lineStart": 186,
+          "lineEnd": 203,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch03.003",
+      "knowledgePointIds": [
+        "ha.ch03.s01.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Decoder-Only 如何生成长文本？",
+      "options": [
+        {
+          "id": "a",
+          "text": "一次预测所有未来词且可偷看答案"
+        },
+        {
+          "id": "b",
+          "text": "反复把已生成内容加入前缀并预测下一词"
+        },
+        {
+          "id": "c",
+          "text": "先由编码器生成完整译文"
+        },
+        {
+          "id": "d",
+          "text": "只检索固定答案表"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "自回归过程一次预测下一词，再将其作为下一轮前缀的一部分。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.3 Decoder-Only 架构"
+          ],
+          "lineStart": 476,
+          "lineEnd": 500,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch03.004",
+      "knowledgePointIds": [
+        "ha.ch03.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "降低 Temperature 通常会怎样影响采样？",
+      "options": [
+        {
+          "id": "a",
+          "text": "高概率词权重更突出，输出更确定"
+        },
+        {
+          "id": "b",
+          "text": "所有候选词概率完全相同"
+        },
+        {
+          "id": "c",
+          "text": "强制扩大候选词数量"
+        },
+        {
+          "id": "d",
+          "text": "使模型自动核查事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "低温度使概率分布更陡，高概率词更占优势。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.1 提示工程"
+          ],
+          "lineStart": 514,
+          "lineEnd": 545,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch03.005",
+      "knowledgePointIds": [
+        "ha.ch03.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "子词分词为什么能缓和按词切分的未登录词问题？",
+      "options": [
+        {
+          "id": "a",
+          "text": "把罕见词拆成可组合的较小片段"
+        },
+        {
+          "id": "b",
+          "text": "不再需要词表"
+        },
+        {
+          "id": "c",
+          "text": "完全按整句作为一个词元"
+        },
+        {
+          "id": "d",
+          "text": "让模型跳过数字编码"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "常见词可保留整体，罕见词可由已有子词组合表示。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.2 文本分词"
+          ],
+          "lineStart": 666,
+          "lineEnd": 687,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch03.006",
+      "knowledgePointIds": [
+        "ha.ch03.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "选模型时只追求最大参数量有什么问题？",
+      "options": [
+        {
+          "id": "a",
+          "text": "还需权衡能力、成本、延迟和部署方式"
+        },
+        {
+          "id": "b",
+          "text": "参数量与任何任务无关"
+        },
+        {
+          "id": "c",
+          "text": "本地部署一定比 API 更快"
+        },
+        {
+          "id": "d",
+          "text": "所有模型的上下文窗口相同"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把模型选型定义为多维权衡，而非单一规模比较。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.3 调用开源大语言模型"
+          ],
+          "lineStart": 766,
+          "lineEnd": 780,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.3 调用开源大语言模型"
+          ],
+          "lineStart": 786,
+          "lineEnd": 850,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.4 模型的选择"
+          ],
+          "lineStart": 860,
+          "lineEnd": 879,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch03.007",
+      "knowledgePointIds": [
+        "ha.ch03.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "给定计算预算时，Chinchilla 的核心提醒是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "只加参数，不加数据"
+        },
+        {
+          "id": "b",
+          "text": "参数量与训练数据量需要合理配比"
+        },
+        {
+          "id": "c",
+          "text": "损失与资源完全无关"
+        },
+        {
+          "id": "d",
+          "text": "所有任务都用同一模型"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "最优效果取决于参数和数据的配合，盲目扩大模型并非唯一途径。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.3 大语言模型的缩放法则与局限性",
+            "3.3.1 缩放法则"
+          ],
+          "lineStart": 904,
+          "lineEnd": 912,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch03.008",
+      "knowledgePointIds": [
+        "ha.ch03.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "模型说出与用户提供文本直接矛盾的内容，属于哪类幻觉表现？",
+      "options": [
+        {
+          "id": "a",
+          "text": "内在幻觉"
+        },
+        {
+          "id": "b",
+          "text": "无幻觉的正常输出"
+        },
+        {
+          "id": "c",
+          "text": "仅知识时效问题"
+        },
+        {
+          "id": "d",
+          "text": "正确的检索结果"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把与输入直接矛盾的生成归为内在幻觉。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.3 大语言模型的缩放法则与局限性",
+            "3.3.2 模型幻觉"
+          ],
+          "lineStart": 914,
+          "lineEnd": 935,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch03.009",
+      "knowledgePointIds": [
+        "ha.ch03.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "RNN 处理很长序列时可能遇到什么训练问题？",
+      "options": [
+        {
+          "id": "a",
+          "text": "梯度消失或爆炸，难以学习长期依赖"
+        },
+        {
+          "id": "b",
+          "text": "词元永远不能编码为数字"
+        },
+        {
+          "id": "c",
+          "text": "必须使用因果掩码才能读取前文"
+        },
+        {
+          "id": "d",
+          "text": "只能处理图片"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "反向传播穿过很多时间步时梯度连乘，可能趋零或增大。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 7,
+          "lineEnd": 18,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 107,
+          "lineEnd": 114,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 178,
+          "lineEnd": 184,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch03.010",
+      "knowledgePointIds": [
+        "ha.ch03.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "BPE 训练时反复执行的关键操作是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "合并语料中频率最高的相邻词元对"
+        },
+        {
+          "id": "b",
+          "text": "随机删除所有低频字符"
+        },
+        {
+          "id": "c",
+          "text": "按句子长度排序并丢弃词表"
+        },
+        {
+          "id": "d",
+          "text": "直接把每个词当固定 ID"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "BPE 从基本字符开始，迭代统计并合并高频相邻对。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.2 文本分词"
+          ],
+          "lineStart": 666,
+          "lineEnd": 687,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch03.001",
+      "knowledgePointIds": [
+        "ha.ch03.s01.kp01",
+        "ha.ch03.s01.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "教材中的架构转向是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用注意力替代循环处理，采用 Transformer 的并行架构"
+        },
+        {
+          "id": "b",
+          "text": "扩大 N-gram 直到覆盖所有句子"
+        },
+        {
+          "id": "c",
+          "text": "删除所有上下文信息"
+        },
+        {
+          "id": "d",
+          "text": "把词都改成人工规则"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "RNN 的串行瓶颈与 Transformer 注意力的并行处理是这一转向的两端。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 7,
+          "lineEnd": 18,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 107,
+          "lineEnd": 114,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 178,
+          "lineEnd": 184,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.2 Transformer 架构解析"
+          ],
+          "lineStart": 186,
+          "lineEnd": 203,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "团队发现循环模型处理长序列训练慢且难并行，想保留序列内依赖建模。"
+    },
+    {
+      "id": "ha.qt.ch03.002",
+      "knowledgePointIds": [
+        "ha.ch03.s01.kp02",
+        "ha.ch03.s01.kp03"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "关键机制是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "根据已生成前文自回归预测下一词，并用因果掩码避免训练时偷看未来"
+        },
+        {
+          "id": "b",
+          "text": "先让编码器一次输出完整故事"
+        },
+        {
+          "id": "c",
+          "text": "每一步都读取未来词作为输入"
+        },
+        {
+          "id": "d",
+          "text": "仅靠词频表随机抽词"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "原始架构分理解与生成；Decoder-Only 保留生成侧，以前缀预测和掩码实现自回归。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.2 Transformer 架构解析"
+          ],
+          "lineStart": 186,
+          "lineEnd": 203,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.3 Decoder-Only 架构"
+          ],
+          "lineStart": 476,
+          "lineEnd": 500,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "要让模型持续写故事，团队从原始编码器—解码器设计转向只保留解码器。"
+    },
+    {
+      "id": "ha.qt.ch03.003",
+      "knowledgePointIds": [
+        "ha.ch03.s02.kp01",
+        "ha.ch03.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "哪种组合更符合教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "明确提示并采用较低温度，同时用子词切分处理罕见词"
+        },
+        {
+          "id": "b",
+          "text": "提高温度以保证答案唯一，并禁用分词"
+        },
+        {
+          "id": "c",
+          "text": "把整篇文档视作一个词元"
+        },
+        {
+          "id": "d",
+          "text": "只选 Top-k 就能消除未登录词"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "提示与温度控制输出倾向；子词切分解决罕见词的表示问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.1 提示工程"
+          ],
+          "lineStart": 514,
+          "lineEnd": 545,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.2 文本分词"
+          ],
+          "lineStart": 666,
+          "lineEnd": 687,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "任务要求稳定地抽取术语，输入中又有罕见复合词。"
+    },
+    {
+      "id": "ha.qt.ch03.004",
+      "knowledgePointIds": [
+        "ha.ch03.s02.kp02",
+        "ha.ch03.s02.kp03"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "完整流程应如何理解？",
+      "options": [
+        {
+          "id": "a",
+          "text": "分词器将输入编码成词元，模型生成后再解码；选型还需看硬件与成本"
+        },
+        {
+          "id": "b",
+          "text": "模型直接读取文字，无需分词器"
+        },
+        {
+          "id": "c",
+          "text": "只看模型参数量即可决定部署"
+        },
+        {
+          "id": "d",
+          "text": "本地部署意味着无需考虑资源"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材本地调用示例包含分词、编码、生成和解码，选型还涉及部署代价。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.2 文本分词"
+          ],
+          "lineStart": 666,
+          "lineEnd": 687,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.3 调用开源大语言模型"
+          ],
+          "lineStart": 766,
+          "lineEnd": 780,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.3 调用开源大语言模型"
+          ],
+          "lineStart": 786,
+          "lineEnd": 850,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.4 模型的选择"
+          ],
+          "lineStart": 860,
+          "lineEnd": 879,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "团队需要在本地使用开源语言模型处理含新词的输入。"
+    },
+    {
+      "id": "ha.qt.ch03.005",
+      "knowledgePointIds": [
+        "ha.ch03.s03.kp01",
+        "ha.ch03.s03.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "hard",
+      "stem": "应该同时考虑什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "平衡参数、数据与计算资源，并用检索或验证缓解幻觉"
+        },
+        {
+          "id": "b",
+          "text": "继续只增加参数，幻觉必然消失"
+        },
+        {
+          "id": "c",
+          "text": "停止使用训练数据即可"
+        },
+        {
+          "id": "d",
+          "text": "把编造内容视为缩放法则的证明"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "资源配比决定训练效率；幻觉是另一类可靠性问题，需要事实支持与验证。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.3 大语言模型的缩放法则与局限性",
+            "3.3.1 缩放法则"
+          ],
+          "lineStart": 904,
+          "lineEnd": 912,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.3 大语言模型的缩放法则与局限性",
+            "3.3.2 模型幻觉"
+          ],
+          "lineStart": 914,
+          "lineEnd": 935,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 90,
+      "scenarioContext": "团队增加模型参数后仍希望提高可靠性，并发现回答会编造不存在的地点。"
+    },
+    {
+      "id": "ha.qt.ch03.006",
+      "knowledgePointIds": [
+        "ha.ch03.s01.kp01",
+        "ha.ch03.s01.kp03"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "从早期语言模型到 Decoder-Only，哪些说法成立？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "N-gram 以有限前文近似条件概率"
+        },
+        {
+          "id": "b",
+          "text": "RNN 长序列训练可能受梯度问题影响"
+        },
+        {
+          "id": "c",
+          "text": "Decoder-Only 自回归逐步预测后续词"
+        },
+        {
+          "id": "d",
+          "text": "因果掩码使模型在训练时读取未来答案"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "前三项对应统计、循环与自回归模型的关键机制；因果掩码恰恰阻止偷看未来。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 7,
+          "lineEnd": 18,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 107,
+          "lineEnd": 114,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.1 从 N-gram 到 RNN"
+          ],
+          "lineStart": 178,
+          "lineEnd": 184,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.3 Decoder-Only 架构"
+          ],
+          "lineStart": 476,
+          "lineEnd": 500,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch03.007",
+      "knowledgePointIds": [
+        "ha.ch03.s01.kp02",
+        "ha.ch03.s02.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于 Transformer 与提示采样，哪些配对正确？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transformer 的注意力可建模序列依赖并支持并行"
+        },
+        {
+          "id": "b",
+          "text": "低温度通常使高概率词更占优势"
+        },
+        {
+          "id": "c",
+          "text": "编码器负责读取输入的上下文信息"
+        },
+        {
+          "id": "d",
+          "text": "提高温度等于自动修正事实错误"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "架构决定序列表示方式，采样参数改变输出概率分布，不能充当事实核查。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.2 Transformer 架构解析"
+          ],
+          "lineStart": 186,
+          "lineEnd": 203,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.1 提示工程"
+          ],
+          "lineStart": 514,
+          "lineEnd": 545,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch03.008",
+      "knowledgePointIds": [
+        "ha.ch03.s02.kp03",
+        "ha.ch03.s03.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "为需要可靠回答的应用选择模型时，哪些判断正确？（多选）",
+      "options": [
+        {
+          "id": "a",
+          "text": "考虑能力、延迟、成本和部署方式"
+        },
+        {
+          "id": "b",
+          "text": "评估模型的偏见与幻觉表现"
+        },
+        {
+          "id": "c",
+          "text": "可借助检索和外部验证降低幻觉影响"
+        },
+        {
+          "id": "d",
+          "text": "只看当下某个模型的线上价格就能决定长期方案"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "选型与可靠性都需综合考虑；教材不支持单凭会变化的价格作稳定判断。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.3 调用开源大语言模型"
+          ],
+          "lineStart": 766,
+          "lineEnd": 780,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.3 调用开源大语言模型"
+          ],
+          "lineStart": 786,
+          "lineEnd": 850,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.4 模型的选择"
+          ],
+          "lineStart": 860,
+          "lineEnd": 879,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.3 大语言模型的缩放法则与局限性",
+            "3.3.2 模型幻觉"
+          ],
+          "lineStart": 914,
+          "lineEnd": 935,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch03.009",
+      "knowledgePointIds": [
+        "ha.ch03.s01.kp03",
+        "ha.ch03.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "为什么“更大模型”与“Decoder-Only”不能被当成同一个概念？",
+      "options": [
+        {
+          "id": "a",
+          "text": "前者涉及资源规模与配比，后者描述自回归生成架构"
+        },
+        {
+          "id": "b",
+          "text": "两者都是同一种分词算法"
+        },
+        {
+          "id": "c",
+          "text": "Decoder-Only 专门指参数量越大越好"
+        },
+        {
+          "id": "d",
+          "text": "缩放法则规定必须有编码器"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Decoder-Only 说明结构和生成方式；缩放法则讨论参数、数据及计算投入。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.1 语言模型与 Transformer 架构",
+            "3.1.3 Decoder-Only 架构"
+          ],
+          "lineStart": 476,
+          "lineEnd": 500,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.3 大语言模型的缩放法则与局限性",
+            "3.3.1 缩放法则"
+          ],
+          "lineStart": 904,
+          "lineEnd": 912,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch03.010",
+      "knowledgePointIds": [
+        "ha.ch03.s02.kp01",
+        "ha.ch03.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "一个提示写得很清楚，但模型仍生成与源文矛盾的摘要。最恰当的判断是？",
+      "options": [
+        {
+          "id": "a",
+          "text": "清晰提示仍需事实核查，矛盾输出属于幻觉表现"
+        },
+        {
+          "id": "b",
+          "text": "只要降低温度就绝不再有幻觉"
+        },
+        {
+          "id": "c",
+          "text": "这证明分词器未安装"
+        },
+        {
+          "id": "d",
+          "text": "所有摘要中的矛盾都是真实新事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "提示设计和采样影响输出，不能替代对忠实性或与输入矛盾的核查。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.2 与大语言模型交互",
+            "3.2.1 提示工程"
+          ],
+          "lineStart": 514,
+          "lineEnd": 545,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter3/第三章 大语言模型基础.md",
+          "sourceSha": "833925875759027be64a175188e42d1eda3ecd59",
+          "headingPath": [
+            "第三章 大语言模型基础",
+            "3.3 大语言模型的缩放法则与局限性",
+            "3.3.2 模型幻觉"
+          ],
+          "lineStart": 914,
+          "lineEnd": 935,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    }
+  ]
+}

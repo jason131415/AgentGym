@@ -1,0 +1,884 @@
+{
+  "rows": [
+    {
+      "id": "ha.ch01.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch01.s01.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch01.s01.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch01.s02.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch01.s02.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch01.s02.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch01.s04.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch01.s04.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch02.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch02.s01.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch02.s02.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch02.s02.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch02.s03.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch02.s04.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch02.s04.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch02.s04.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch03.s01.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch03.s01.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch03.s01.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch03.s02.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch03.s02.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch03.s02.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch03.s03.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch03.s03.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch04.s01.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch04.s01.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch04.s02.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch04.s02.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch04.s02.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch04.s03.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch04.s03.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch04.s04.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch04.s04.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch04.s04.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch05.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch05.s01.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch05.s02.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch05.s02.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch05.s03.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch05.s03.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch05.s04.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch05.s04.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch05.s05.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch05.s05.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch06.s01.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch06.s01.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch06.s02.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch06.s02.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch06.s03.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch06.s03.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch06.s04.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch06.s04.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch06.s05.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch06.s05.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch07.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch07.s01.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch07.s02.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch07.s02.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch07.s02.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch07.s03.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch07.s03.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch07.s04.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch07.s04.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch07.s04.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch07.s05.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch07.s05.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch08.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch08.s01.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch08.s02.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch08.s02.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch08.s02.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch08.s03.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch08.s03.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch08.s03.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch08.s04.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch08.s04.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch09.s01.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch09.s02.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch09.s02.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch09.s02.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch09.s03.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch09.s03.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch09.s03.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch09.s04.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch09.s04.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch09.s05.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch09.s05.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch09.s06.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch10.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch10.s01.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch10.s01.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch10.s02.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch10.s02.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch10.s02.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch10.s03.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch10.s03.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch10.s04.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch10.s04.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch10.s05.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch10.s05.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch11.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch11.s01.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch11.s01.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch11.s02.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch11.s02.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch11.s03.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch11.s03.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch11.s04.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch11.s04.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch11.s05.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch11.s05.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch11.s06.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch11.s06.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch11.s06.kp03",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch12.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch12.s01.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch12.s02.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch12.s02.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch12.s02.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch12.s03.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch12.s03.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch12.s04.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch12.s04.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch12.s04.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch12.s04.kp04",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch13.s01.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch13.s01.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch13.s02.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch13.s02.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch13.s03.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch13.s03.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch13.s03.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch13.s04.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch13.s04.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch13.s05.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch13.s05.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch13.s06.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch13.s06.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch14.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch14.s01.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch14.s02.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch14.s02.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch14.s03.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch14.s03.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch14.s03.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch14.s04.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch14.s04.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch14.s05.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch14.s05.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch14.s06.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch14.s06.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch15.s01.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch15.s01.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch15.s02.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch15.s02.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch15.s02.kp03",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch15.s03.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch15.s03.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch15.s04.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch15.s04.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch15.s05.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch15.s05.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch15.s06.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch15.s06.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch16.s01.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch16.s01.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch16.s02.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch16.s02.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch16.s03.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch16.s03.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch16.s04.kp01",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch16.s04.kp02",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch16.s05.kp01",
+      "mustCode": true,
+      "status": "QUALIFIED"
+    },
+    {
+      "id": "ha.ch16.s05.kp02",
+      "mustCode": true,
+      "status": "MISSING_REQUIRED_FRAGMENT"
+    },
+    {
+      "id": "ha.ch16.s06.kp01",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    },
+    {
+      "id": "ha.ch16.s06.kp02",
+      "mustCode": false,
+      "status": "NOT_REQUIRED_BY_GOAL"
+    }
+  ]
+}

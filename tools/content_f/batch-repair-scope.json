@@ -1,0 +1,3283 @@
+{
+  "base": "9bc4514d182198145d2ae2f93fbb3a42d1bc327a",
+  "baselineRawSha256": "31ea94ebe9a532ea2f634ec3f7429da55948ca4f76b83d52aa97a2ffc519310d",
+  "status": "batch repair implementation; not independent acceptance",
+  "questions": [
+    {
+      "questionId": "ha.q.ch04.001.f2",
+      "candidateOrigin": "original_9",
+      "type": "MEASURE_VS_BENEFIT",
+      "reason": "正确项只列复用收益，没有准备措施",
+      "before": {
+        "id": "ha.q.ch04.001.f2",
+        "knowledgePointIds": [
+          "ha.ch04.s01.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "团队用同一模型配置比较三种范式，重复调用代码让配置经常漂移。应怎样准备基础组件？",
+        "options": [
+          {
+            "id": "b",
+            "text": "继续每个范式独立维护配置，以名称相同代表可比"
+          },
+          {
+            "id": "c",
+            "text": "依赖导入成功足以证明三种范式轨迹与任务效果已经可比"
+          },
+          {
+            "id": "d",
+            "text": "用一个固定决策循环覆盖三种范式以省复用工作"
+          },
+          {
+            "id": "a",
+            "text": "减少重复劳动，聚焦各范式的核心逻辑"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "共同的环境与基础组件让后续 ReAct、Plan-and-Solve 等实现集中于各自机制。 共用环境和调用组件减少非目标差异，具体范式仍独立实现和验证。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+            "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+            "headingPath": [
+              "第四章 智能体经典范式构建",
+              "4.1 环境准备与基础工具定义"
+            ],
+            "lineStart": 15,
+            "lineEnd": 26,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+            "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+            "headingPath": [
+              "第四章 智能体经典范式构建",
+              "4.1 环境准备与基础工具定义",
+              "4.1.2 配置 API 密钥"
+            ],
+            "lineStart": 29,
+            "lineEnd": 34,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+            "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+            "headingPath": [
+              "第四章 智能体经典范式构建",
+              "4.1 环境准备与基础工具定义",
+              "4.1.3 封装基础 LLM 调用函数"
+            ],
+            "lineStart": 46,
+            "lineEnd": 48,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch04.001"
+      },
+      "after": {
+        "id": "ha.q.ch04.001.f2",
+        "knowledgePointIds": [
+          "ha.ch04.s01.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "团队用同一模型配置比较三种范式，重复调用代码让配置经常漂移。应怎样准备基础组件？",
+        "options": [
+          {
+            "id": "b",
+            "text": "继续每个范式独立维护配置，以名称相同代表可比"
+          },
+          {
+            "id": "c",
+            "text": "依赖导入成功足以证明三种范式轨迹与任务效果已经可比"
+          },
+          {
+            "id": "d",
+            "text": "用一个固定决策循环覆盖三种范式以省复用工作"
+          },
+          {
+            "id": "a",
+            "text": "统一依赖与模型配置，封装共用调用接口，各范式保留独立控制逻辑"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "共同的环境与基础组件让后续 ReAct、Plan-and-Solve 等实现集中于各自机制。 共用环境和调用组件减少非目标差异，具体范式仍独立实现和验证。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+            "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+            "headingPath": [
+              "第四章 智能体经典范式构建",
+              "4.1 环境准备与基础工具定义"
+            ],
+            "lineStart": 15,
+            "lineEnd": 26,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+            "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+            "headingPath": [
+              "第四章 智能体经典范式构建",
+              "4.1 环境准备与基础工具定义",
+              "4.1.2 配置 API 密钥"
+            ],
+            "lineStart": 29,
+            "lineEnd": 34,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+            "sourceSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+            "headingPath": [
+              "第四章 智能体经典范式构建",
+              "4.1 环境准备与基础工具定义",
+              "4.1.3 封装基础 LLM 调用函数"
+            ],
+            "lineStart": 46,
+            "lineEnd": 48,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch04.001"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+          "blobSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046",
+          "lineStart": 17,
+          "lineEnd": 48,
+          "lines": {
+            "17": "在开始构建之前，我们需要先搭建好开发环境并定义一些基础组件。这能帮助我们在后续实现不同范式时，避免重复劳动，更专注于核心逻辑。",
+            "18": "",
+            "19": "### 4.1.1 安装依赖库",
+            "20": "",
+            "21": "本书的实战部分将主要使用 Python 语言，建议使用 Python 3.10 或更高版本。首先，请确保你已经安装了 `openai` 库用于与大语言模型交互，以及 `python-dotenv` 库用于安全地管理我们的 API 密钥。",
+            "22": "",
+            "23": "在你的终端中运行以下命令：",
+            "24": "",
+            "25": "```bash",
+            "26": "pip install openai python-dotenv",
+            "27": "```",
+            "28": "",
+            "29": "### 4.1.2 配置 API 密钥",
+            "30": "",
+            "31": "为了让我们的代码更通用，我们将模型服务的相关信息（模型ID、API密钥、服务地址）统一配置在环境变量中。",
+            "32": "",
+            "33": "1. 在你的项目根目录下，创建一个名为 `.env` 的文件。",
+            "34": "2. 在该文件中，添加以下内容。你可以根据自己的需要，将其指向 OpenAI 官方服务，或任何兼容 OpenAI 接口的本地/第三方服务。",
+            "35": "3. 如果实在不知道如何获取，可以参考 [环境配置](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra07-环境配置.md)",
+            "36": "",
+            "37": "```bash",
+            "38": "# .env file",
+            "39": "LLM_API_KEY=\"YOUR-API-KEY\"",
+            "40": "LLM_MODEL_ID=\"YOUR-MODEL\"",
+            "41": "LLM_BASE_URL=\"YOUR-URL\"",
+            "42": "```",
+            "43": "",
+            "44": "我们的代码将从此文件自动加载这些配置。",
+            "45": "",
+            "46": "### 4.1.3 封装基础 LLM 调用函数",
+            "47": "",
+            "48": "为了让代码结构更清晰、更易于复用，我们来定义一个专属的LLM客户端类。这个类将封装所有与模型服务交互的细节，让我们的主逻辑可以更专注于智能体的构建。"
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch05.003.f2",
+      "candidateOrigin": "original_9",
+      "type": "MISSING_DATA_CHAIN",
+      "reason": "角色已定义但采集到生成未连接，旧a转谈快照",
+      "before": {
+        "id": "ha.q.ch05.003.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s02.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "每日简报 Agent 已有角色定义，信息源与生成步骤仍未连接。模块化构建应关注什么？",
+        "options": [
+          {
+            "id": "d",
+            "text": "将一个生成节点当所有外部信息获取步骤"
+          },
+          {
+            "id": "a",
+            "text": "模块让构建者围绕任务组织能力；同一示例的在线界面和插件清单只是教材快照。"
+          },
+          {
+            "id": "b",
+            "text": "角色措辞足够具体时，模型可自行补出尚未连接的信息源"
+          },
+          {
+            "id": "c",
+            "text": "照搬示例按钮位置，视作已完成数据链"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "每日简报案例先定义角色和输出目标，再把外部信息与处理步骤组合起来。可迁移的学习点是模块如何共同完成任务，而非示例界面的具体呈现。 任务角色、外部信息与处理模块须衔接；界面快照和模型文本不能代替数据接入。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+              "5.2.2 构建“每日AI简报”助手"
+            ],
+            "lineStart": 103,
+            "lineEnd": 115,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch05.003"
+      },
+      "after": {
+        "id": "ha.q.ch05.003.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s02.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "每日简报 Agent 已有角色定义，信息源与生成步骤仍未连接。模块化构建应关注什么？",
+        "options": [
+          {
+            "id": "d",
+            "text": "将一个生成节点当所有外部信息获取步骤"
+          },
+          {
+            "id": "a",
+            "text": "串联采集、筛选与生成，约定各模块传递的来源、时间和内容字段"
+          },
+          {
+            "id": "b",
+            "text": "角色措辞足够具体时，模型可自行补出尚未连接的信息源"
+          },
+          {
+            "id": "c",
+            "text": "照搬示例按钮位置，视作已完成数据链"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "每日简报案例先定义角色和输出目标，再把外部信息与处理步骤组合起来。可迁移的学习点是模块如何共同完成任务，而非示例界面的具体呈现。 任务角色、外部信息与处理模块须衔接；界面快照和模型文本不能代替数据接入。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+              "5.2.2 构建“每日AI简报”助手"
+            ],
+            "lineStart": 103,
+            "lineEnd": 115,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch05.003"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "blobSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "lineStart": 103,
+          "lineEnd": 115,
+          "lines": {
+            "103": "### 5.2.2 构建“每日AI简报”助手",
+            "104": "",
+            "105": "<strong>案例说明:</strong> 本实践案例旨在深入剖析 Coze 平台的插件集成能力，指导读者从零开始构建一个功能强大的“每日AI简报”智能体。该智能体能够自动化地从多个信息源（包括36氪、虎嗅、it之家、infoq、GitHub、arXiv）抓取当日最新的AI领域头条新闻、学术论文及开源项目动态，并将其结构化、专业化地整合成一份生动、精炼的简报。",
+            "106": "",
+            "107": "通过本案例，您将系统性地掌握以下核心技能：",
+            "108": "",
+            "109": "* <strong>多源信息聚合:</strong> 利用 Coze 的插件生态，实现跨平台、跨类型的数据流无缝集成。",
+            "110": "* <strong>智能体行为定义:</strong> 通过角色设定和提示词（Prompt）工程，精准控制智能体的任务执行与内容生成，确保输出符合预设的专业标准。",
+            "111": "* <strong>自动化工作流构建:</strong> 学习如何将数据获取、内容处理与格式化输出等多个步骤串联成一个高效、自动化的工作流。",
+            "112": "",
+            "113": "<strong>说明：Coze 平台入口更新</strong>",
+            "114": "",
+            "115": "由于 Coze 平台持续更新，当前版本的页面入口与教程编写时相比已有变化。"
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch05.009.f2",
+      "candidateOrigin": "original_9",
+      "type": "DIAGNOSIS_TOO_GENERIC",
+      "reason": "已有摘要但输出读原始请求，旧a未定位消费关系",
+      "before": {
+        "id": "ha.q.ch05.009.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s05.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "触发器取得请求，处理节点产出摘要，输出节点却收到原始请求。应检查工作流什么？",
+        "options": [
+          {
+            "id": "b",
+            "text": "更换摘要模型后，原先指向请求的输出连接也会自动变为摘要"
+          },
+          {
+            "id": "c",
+            "text": "增加并行节点，暂不规定输出传递"
+          },
+          {
+            "id": "d",
+            "text": "把触发成功作为整条业务完成回执"
+          },
+          {
+            "id": "a",
+            "text": "节点可承担数据读取、处理或输出；连接关系表达业务自动化的执行顺序。"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "n8n 的触发节点负责启动流程，后续节点各自读取输入并产生输出。节点之间的连接决定处理顺序，所以业务自动化必须同时设计操作和数据流向。 连接决定哪个产物传到下一步，触发不等于处理与输出成功。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.1 n8n 的节点与工作流"
+            ],
+            "lineStart": 907,
+            "lineEnd": 917,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch05.009"
+      },
+      "after": {
+        "id": "ha.q.ch05.009.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s05.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "触发器取得请求，处理节点产出摘要，输出节点却收到原始请求。应检查工作流什么？",
+        "options": [
+          {
+            "id": "b",
+            "text": "更换摘要模型后，原先指向请求的输出连接也会自动变为摘要"
+          },
+          {
+            "id": "c",
+            "text": "增加并行节点，暂不规定输出传递"
+          },
+          {
+            "id": "d",
+            "text": "把触发成功作为整条业务完成回执"
+          },
+          {
+            "id": "a",
+            "text": "核输出节点的字段映射与连接，确保读取处理节点的摘要产物"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "n8n 的触发节点负责启动流程，后续节点各自读取输入并产生输出。节点之间的连接决定处理顺序，所以业务自动化必须同时设计操作和数据流向。 连接决定哪个产物传到下一步，触发不等于处理与输出成功。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.1 n8n 的节点与工作流"
+            ],
+            "lineStart": 907,
+            "lineEnd": 917,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch05.009"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "blobSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "lineStart": 907,
+          "lineEnd": 917,
+          "lines": {
+            "907": "### 5.5.1 n8n 的节点与工作流",
+            "908": "",
+            "909": "n8n 的世界由两个最基本的概念构成：<strong>节点 (Node)</strong> 和 <strong>工作流 (Workflow)</strong>。",
+            "910": "",
+            "911": "- <strong>节点 (Node)</strong>：节点是工作流中执行具体操作的最小单元。你可以把它想象成一个具有特定功能的“积木块”。n8n 提供了数百种预置节点，涵盖了从发送邮件、读写数据库、调用 API 到处理文件等各种常见操作。每个节点都有输入和输出，并提供图形化的配置界面。节点大致可以分为两类：",
+            "912": "  - <strong>触发节点 (Trigger Node)</strong>：它是整个工作流的起点，负责启动流程。例如，“当收到一封新的 Gmail 邮件时”、“每小时定时触发一次”或“当接收到一个 Webhook 请求时”。一个工作流必须有且仅有一个触发节点。",
+            "913": "  - <strong>常规节点 (Regular Node)</strong>：负责处理具体的数据和逻辑。例如，“读取 Google Sheets 表格”、“调用 OpenAI 模型”或“在数据库中插入一条记录”。",
+            "914": "- <strong>工作流 (Workflow)</strong>：工作流是由多个节点连接而成的自动化流程图。它定义了数据从触发节点开始，如何一步步地在不同节点之间传递、被处理，并最终完成预设任务的完整路径。数据在节点之间以结构化的 JSON 格式进行传递，这使得我们可以精确地控制每一个环节的输入和输出。",
+            "915": "",
+            "916": "n8n 的真正威力在于其强大的“连接”能力。它可以将原本孤立的应用程序和服务（如企业内部的 CRM、外部的社交媒体平台、你的数据库以及大语言模型）串联起来，实现过去需要复杂编码才能完成的端到端业务流程自动化。在接下来的实战中，我们将亲手体验如何利用这套节点和工作流系统，构建一个集成了 AI 能力的自动化应用。",
+            "917": ""
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch06.004.f2",
+      "candidateOrigin": "original_9",
+      "type": "COMPOUND_OMISSION",
+      "reason": "漏Team顺序及具体人工决定边界",
+      "before": {
+        "id": "ha.q.ch06.004.f2",
+        "knowledgePointIds": [
+          "ha.ch06.s02.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "团队按顺序产出方案，需要用户检查越权工具请求。应怎样安排团队与人的参与入口？",
+        "options": [
+          {
+            "id": "a",
+            "text": "用户代理可发起任务、传达人的意图和执行工具，从而把人工参与接入协作。"
+          },
+          {
+            "id": "b",
+            "text": "以团队完成标志替代用户对具体请求的判断"
+          },
+          {
+            "id": "c",
+            "text": "把用户代理当所有外部工具的永久授权"
+          },
+          {
+            "id": "d",
+            "text": "增加审查角色后，可以把 AI 赞同视为用户已批准当前动作"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Team 用成员顺序与终止条件管理多 Agent 发言；UserProxyAgent 则代表用户发起任务，并可把执行结果反馈给团队。两者分别解决协作次序和人的参与入口。 顺序与终止组织协作，人的意图与执行回执还需入口。审批对应具体范围，并非代理存在即授权。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter6/第六章 框架开发实践.md",
+            "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+            "headingPath": [
+              "第六章 框架开发实践",
+              "6.2 框架一：AutoGen",
+              "6.2.1 AutoGen 的核心机制"
+            ],
+            "lineStart": 77,
+            "lineEnd": 89,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter6/第六章 框架开发实践.md",
+            "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+            "headingPath": [
+              "第六章 框架开发实践",
+              "6.2 框架一：AutoGen",
+              "6.2.1 AutoGen 的核心机制"
+            ],
+            "lineStart": 72,
+            "lineEnd": 84,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch06.004"
+      },
+      "after": {
+        "id": "ha.q.ch06.004.f2",
+        "knowledgePointIds": [
+          "ha.ch06.s02.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "团队按顺序产出方案，需要用户检查越权工具请求。应怎样安排团队与人的参与入口？",
+        "options": [
+          {
+            "id": "a",
+            "text": "Team 管交接次序与终止，用户代理接人工决定；越权时暂停核具体授权"
+          },
+          {
+            "id": "b",
+            "text": "以团队完成标志替代用户对具体请求的判断"
+          },
+          {
+            "id": "c",
+            "text": "把用户代理当所有外部工具的永久授权"
+          },
+          {
+            "id": "d",
+            "text": "增加审查角色后，可以把 AI 赞同视为用户已批准当前动作"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Team 用成员顺序与终止条件管理多 Agent 发言；UserProxyAgent 则代表用户发起任务，并可把执行结果反馈给团队。两者分别解决协作次序和人的参与入口。 顺序与终止组织协作，人的意图与执行回执还需入口。审批对应具体范围，并非代理存在即授权。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter6/第六章 框架开发实践.md",
+            "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+            "headingPath": [
+              "第六章 框架开发实践",
+              "6.2 框架一：AutoGen",
+              "6.2.1 AutoGen 的核心机制"
+            ],
+            "lineStart": 77,
+            "lineEnd": 89,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter6/第六章 框架开发实践.md",
+            "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+            "headingPath": [
+              "第六章 框架开发实践",
+              "6.2 框架一：AutoGen",
+              "6.2.1 AutoGen 的核心机制"
+            ],
+            "lineStart": 72,
+            "lineEnd": 84,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch06.004"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "blobSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "lineStart": 72,
+          "lineEnd": 89,
+          "lines": {
+            "72": "- <strong>AssistantAgent (助理智能体)：</strong> 这是任务的主要解决者，其核心是封装了一个大型语言模型（LLM）。它的职责是根据对话历史生成富有逻辑和知识的回复，例如提出计划、撰写文章或编写代码。通过不同的系统消息（System Message），我们可以为其赋予不同的“专家”角色。",
+            "73": "- <strong>UserProxyAgent (用户代理智能体)：</strong> 这是 AutoGen 中功能独特的组件。它扮演着双重角色：既是人类用户的“代言人”，负责发起任务和传达意图；又是一个可靠的“执行器”，可以配置为执行代码或调用工具，并将结果反馈给其他智能体。这种设计清晰地区分了“思考”（由 `AssistantAgent` 完成）与“行动”。",
+            "74": "",
+            "75": "（3）从 GroupChatManager 到 Team",
+            "76": "",
+            "77": "当任务需要多个智能体协作时，就需要一个机制来协调对话流程。在早期版本中，`GroupChatManager` 承担了这一职责。而在新架构中，引入了更灵活的 `Team` 或群聊概念，例如 `RoundRobinGroupChat`。",
+            "78": "",
+            "79": "- <strong>轮询群聊 (RoundRobinGroupChat)：</strong> 这是一种明确的、顺序化的对话协调机制。它会让参与的智能体按照预定义的顺序依次发言。这种模式非常适用于流程固定的任务，例如一个典型的软件开发流程：产品经理先提出需求，然后工程师编写代码，最后由代码审查员进行检查。",
+            "80": "- <strong>工作流：</strong>",
+            "81": "  1. 首先，创建一个 `RoundRobinGroupChat` 实例，并将所有参与协作的智能体（如产品经理、工程师等）加入其中。",
+            "82": "  2. 当一个任务开始时，群聊会按照预设的顺序，依次激活相应的智能体。",
+            "83": "  3. 被选中的智能体根据当前的对话上下文进行响应。",
+            "84": "  4. 群聊将新的回复加入对话历史，并激活下一个智能体。",
+            "85": "  5. 这个过程会持续进行，直到达到最大对话轮次或满足预设的终止条件。",
+            "86": "",
+            "87": "通过这种方式，AutoGen 将复杂的协作关系，简化为一个流程清晰、易于管理的自动化“圆桌会议”。开发者只需定义好每个团队成员的角色和发言顺序，剩下的协作流程便可由群聊机制自主驱动。",
+            "88": "",
+            "89": "在下一节中，我们将通过构建一个模拟软件开发团队的实例，来亲身体验如何在新架构下定义不同角色的智能体，并将它们组织在一个由 `RoundRobinGroupChat` 协调的群聊中，以协作完成一个真实的编程任务。"
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch06.006.f2",
+      "candidateOrigin": "original_9",
+      "type": "RESPONSIBILITY_OMISSION",
+      "reason": "只列架构层级，没有路由编排资源和阶段观察分工",
+      "before": {
+        "id": "ha.q.ch06.006.f2",
+        "knowledgePointIds": [
+          "ha.ch06.s03.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "消息路由可用，服务重启却留下旧运行资源；团队还要追踪协作阶段。哪种职责分工适合？",
+        "options": [
+          {
+            "id": "c",
+            "text": "让角色提示自行宣称进程和资源已销毁"
+          },
+          {
+            "id": "d",
+            "text": "最终对话文本完整，就可认定运行资源与阶段已经正常回收"
+          },
+          {
+            "id": "a",
+            "text": "基础组件、协作层及运行时共同支持可观测、部署和生命周期管理。"
+          },
+          {
+            "id": "b",
+            "text": "把消息已送达当作生命周期清理也完成"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "MsgHub 在协作层负责消息路由和状态，Pipeline 负责顺序或并发编排。基础组件与运行时各有职责，所以消息协作能接入部署、观察和生命周期管理，而不只是一串对话文本。 协作层管理路由和编排，运行时负责资源与生命周期，可观测事件检验实际状态。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter6/第六章 框架开发实践.md",
+            "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+            "headingPath": [
+              "第六章 框架开发实践",
+              "6.3 框架二：AgentScope",
+              "6.3.1 AgentScope 的设计"
+            ],
+            "lineStart": 419,
+            "lineEnd": 431,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter6/第六章 框架开发实践.md",
+            "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+            "headingPath": [
+              "第六章 框架开发实践",
+              "6.3 框架二：AgentScope"
+            ],
+            "lineStart": 400,
+            "lineEnd": 412,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch06.006"
+      },
+      "after": {
+        "id": "ha.q.ch06.006.f2",
+        "knowledgePointIds": [
+          "ha.ch06.s03.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "消息路由可用，服务重启却留下旧运行资源；团队还要追踪协作阶段。哪种职责分工适合？",
+        "options": [
+          {
+            "id": "c",
+            "text": "MsgHub 传消息、Pipeline 编排角色，资源释放由角色提示声明，Runtime 据声明记完成"
+          },
+          {
+            "id": "d",
+            "text": "MsgHub 管路由、Pipeline 编排步骤，Runtime 只核最终对话完整性，据此确认资源回收"
+          },
+          {
+            "id": "a",
+            "text": "MsgHub 管路由与状态，Pipeline 管编排，Runtime 管资源生命周期，以事件追踪阶段"
+          },
+          {
+            "id": "b",
+            "text": "把 MsgHub 消息送达当资源已清理，Pipeline 仅保存对话，Runtime 无需维护结束状态"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "MsgHub 在协作层负责消息路由和状态，Pipeline 负责顺序或并发编排。基础组件与运行时各有职责，所以消息协作能接入部署、观察和生命周期管理，而不只是一串对话文本。 协作层管理路由和编排，运行时负责资源与生命周期，可观测事件检验实际状态。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter6/第六章 框架开发实践.md",
+            "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+            "headingPath": [
+              "第六章 框架开发实践",
+              "6.3 框架二：AgentScope",
+              "6.3.1 AgentScope 的设计"
+            ],
+            "lineStart": 419,
+            "lineEnd": 431,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter6/第六章 框架开发实践.md",
+            "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+            "headingPath": [
+              "第六章 框架开发实践",
+              "6.3 框架二：AgentScope"
+            ],
+            "lineStart": 400,
+            "lineEnd": 412,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch06.006"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "blobSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "lineStart": 400,
+          "lineEnd": 425,
+          "lines": {
+            "400": "如果说 AutoGen 的设计哲学是\"以对话驱动协作\"，那么 AgentScope 则代表了另一种技术路径：<strong>工程化优先的多智能体平台</strong>。AgentScope 由阿里巴巴达摩院开发，专门为构建大规模、高可靠性的多智能体应用而设计。它不仅提供了直观易用的编程接口，更重要的是内置了分布式部署、容错恢复、可观测性等企业级特性，使其特别适合构建需要长期稳定运行的生产环境应用。",
+            "401": "",
+            "402": "### 6.3.1 AgentScope 的设计",
+            "403": "",
+            "404": "与 AutoGen 相比，AgentScope 的核心差异在于其<strong>消息驱动的架构设计</strong>和<strong>工业级的工程实践</strong>。如果说 AutoGen 更像是一个灵活的\"对话工作室\"，那么 AgentScope 就是一个完整的\"智能体操作系统\"，为开发者提供了从开发、测试到部署的全生命周期支持。与许多框架采用的继承式设计不同，AgentScope 选择了<strong>组合式架构</strong>和<strong>消息驱动模式</strong>。这种设计不仅增强了系统的模块化程度，也为其出色的并发性能和分布式能力奠定了基础。",
+            "405": "",
+            "406": "（1）分层架构体系",
+            "407": "",
+            "408": "如图6.2所示，AgentScope 采用了清晰的分层模块化设计，从底层的基础组件到上层的应用编排，形成了一个完整的智能体开发生态。",
+            "409": "",
+            "410": "<div align=\"center\">",
+            "411": "  <img src=\"https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/images/6-figures/03.png\" alt=\"\" width=\"90%\"/>",
+            "412": "  <p>图 6.2 AgentScope架构图</p>",
+            "413": "</div>",
+            "414": "",
+            "415": "在这个架构中，最底层是<strong>基础组件层 (Foundational Components)</strong>，它为整个框架提供了核心的构建块。`Message` 组件定义了统一的消息格式，支持从简单的文本交互到复杂的多模态内容；`Memory` 组件提供了短期和长期记忆管理；`Model API` 层抽象了对不同大语言模型的调用；而 `Tool` 组件则封装了智能体与外部世界交互的能力。",
+            "416": "",
+            "417": "在基础组件之上，<strong>智能体基础设施层 (Agent-level Infrastructure)</strong> 提供了更高级的抽象。这一层不仅包含了各种预构建的智能体（如浏览器使用智能体、深度研究智能体），还实现了经典的 ReAct 范式，支持智能体钩子、并行工具调用、状态管理等高级特性。特别值得注意的是，这一层原生支持<strong>异步执行与实时控制</strong>，这是 AgentScope 相比其他框架的一个重要优势。",
+            "418": "",
+            "419": "<strong>多智能体协作层 (Multi-Agent Cooperation)</strong> 是 AgentScope 的核心创新所在。`MsgHub` 作为消息中心，负责智能体间的消息路由和状态管理；而 `Pipeline` 系统则提供了灵活的工作流编排能力，支持顺序、并发等多种执行模式。这种设计使得开发者可以轻松构建复杂的多智能体协作场景。",
+            "420": "",
+            "421": "最上层的<strong>开发与部署层 (Deployment & Development)</strong>则体现了 AgentScope 对工程化的重视。`AgentScope Runtime` 提供了生产级的运行时环境，而 `AgentScope Studio` 则为开发者提供了完整的可视化开发工具链。",
+            "422": "",
+            "423": "（2）消息驱动",
+            "424": "",
+            "425": "AgentScope 的核心创新在于其<strong>消息驱动架构</strong>。在这个架构中，所有的智能体交互都被抽象为<strong>消息</strong>的发送和接收，而不是传统的函数调用。"
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch07.011.f2",
+      "candidateOrigin": "original_9",
+      "type": "INTERFACE_OMISSION",
+      "reason": "没有回答检查哪组接口及各自职责",
+      "before": {
+        "id": "ha.q.ch07.011.f2",
+        "knowledgePointIds": [
+          "ha.ch07.s05.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "新工具已实现 execute，但 Agent 无法发现它或了解必填参数。应检查哪组接口？",
+        "options": [
+          {
+            "id": "d",
+            "text": "把发现问题归为模型参数规模不足"
+          },
+          {
+            "id": "a",
+            "text": "自描述的工具接口让 Agent 能按一致契约查找并调用能力。"
+          },
+          {
+            "id": "b",
+            "text": "工具昵称写进任务提示，就等价于注册和公开参数描述"
+          },
+          {
+            "id": "c",
+            "text": "让模型猜参数后直接调用匿名函数"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Tool 规定执行和参数描述接口，ToolParameter 说明参数要求，ToolRegistry 负责注册与发现。工具能自描述后，Agent 才能按统一方式了解并调用不同能力。 注册与自描述使能力可发现，猜参数或改模型不修复缺失的工具契约。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.1 工具基类与注册机制设计"
+            ],
+            "lineStart": 1365,
+            "lineEnd": 1377,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.1 工具基类与注册机制设计"
+            ],
+            "lineStart": 1390,
+            "lineEnd": 1402,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.1 工具基类与注册机制设计"
+            ],
+            "lineStart": 1404,
+            "lineEnd": 1416,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch07.011"
+      },
+      "after": {
+        "id": "ha.q.ch07.011.f2",
+        "knowledgePointIds": [
+          "ha.ch07.s05.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "新工具已实现 execute，但 Agent 无法发现它或了解必填参数。应检查哪组接口？",
+        "options": [
+          {
+            "id": "d",
+            "text": "Tool 已实现执行，发现和参数描述缺口靠扩大模型规模弥补，ToolRegistry 不必检查注册"
+          },
+          {
+            "id": "a",
+            "text": "核 Tool 的执行与描述、ToolParameter 的必填类型、ToolRegistry 的注册发现"
+          },
+          {
+            "id": "b",
+            "text": "把 Tool 名称写进提示替代注册发现，ToolParameter 的必填说明交给模型临时推断"
+          },
+          {
+            "id": "c",
+            "text": "ToolRegistry 找到名称就调用 Tool，缺失的 ToolParameter 类型与必填值由模型补全"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Tool 规定执行和参数描述接口，ToolParameter 说明参数要求，ToolRegistry 负责注册与发现。工具能自描述后，Agent 才能按统一方式了解并调用不同能力。 注册与自描述使能力可发现，猜参数或改模型不修复缺失的工具契约。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.1 工具基类与注册机制设计"
+            ],
+            "lineStart": 1365,
+            "lineEnd": 1377,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.1 工具基类与注册机制设计"
+            ],
+            "lineStart": 1390,
+            "lineEnd": 1402,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.1 工具基类与注册机制设计"
+            ],
+            "lineStart": 1404,
+            "lineEnd": 1416,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch07.011"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "blobSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "lineStart": 1365,
+          "lineEnd": 1404,
+          "lines": {
+            "1365": "Tool基类是整个工具系统的核心抽象，它定义了所有工具必须遵循的接口规范：",
+            "1366": "",
+            "1367": "````python",
+            "1368": "class Tool(ABC):",
+            "1369": "    \"\"\"工具基类\"\"\"",
+            "1370": "",
+            "1371": "    def __init__(self, name: str, description: str):",
+            "1372": "        self.name = name",
+            "1373": "        self.description = description",
+            "1374": "",
+            "1375": "    @abstractmethod",
+            "1376": "    def run(self, parameters: Dict[str, Any]) -> str:",
+            "1377": "        \"\"\"执行工具\"\"\"",
+            "1378": "        pass",
+            "1379": "",
+            "1380": "    @abstractmethod",
+            "1381": "    def get_parameters(self) -> List[ToolParameter]:",
+            "1382": "        \"\"\"获取工具参数定义\"\"\"",
+            "1383": "        pass",
+            "1384": "````",
+            "1385": "这个设计体现了面向对象设计的核心思想：通过统一的`run`方法接口，所有工具都能以一致的方式执行，接受字典参数并返回字符串结果，确保了框架的一致性。同时，工具具备了自描述能力，通过`get_parameters`方法能够清晰地告诉调用者自己需要什么参数，这种内省机制为自动化文档生成和参数验证提供了基础。而name和description等元数据的设计，则让工具系统具备了良好的可发现性和可理解性。",
+            "1386": "",
+            "1387": "（2）ToolParameter参数定义系统",
+            "1388": "",
+            "1389": "为了支持复杂的参数验证和文档生成，我们设计了ToolParameter类：",
+            "1390": "",
+            "1391": "````python",
+            "1392": "class ToolParameter(BaseModel):",
+            "1393": "    \"\"\"工具参数定义\"\"\"",
+            "1394": "    name: str",
+            "1395": "    type: str",
+            "1396": "    description: str",
+            "1397": "    required: bool = True",
+            "1398": "    default: Any = None",
+            "1399": "````",
+            "1400": "这种设计让工具能够精确描述自己的参数需求，支持类型检查、默认值设置和文档自动生成。",
+            "1401": "",
+            "1402": "（3）ToolRegistry注册表的实现",
+            "1403": "",
+            "1404": "ToolRegistry是工具系统的管理中枢，它提供了工具的注册、发现、执行等核心功能，在这一节我们主要用到以下功能："
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.qt.ch07.009.f2",
+      "candidateOrigin": "original_9",
+      "type": "COMPOUND_OMISSION",
+      "reason": "参数错误及失败当成功合并，旧a只处理参数",
+      "before": {
+        "id": "ha.qt.ch07.009.f2",
+        "knowledgePointIds": [
+          "ha.ch07.s04.kp02",
+          "ha.ch07.s05.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "模型输出了正确工具名，但参数错误，工具链又把失败当成功合并。怎样修复调用与容错？",
+        "options": [
+          {
+            "id": "c",
+            "text": "更换 ReAct 提示即可修复参数与合并错误，原成功标记可以保留"
+          },
+          {
+            "id": "a",
+            "text": "根据工具描述构造 schema 并解析返回参数，再由统一工具接口执行"
+          },
+          {
+            "id": "b",
+            "text": "保留工具名匹配，跳过参数校验以先推进"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Function Calling 依据工具描述建立 schema，再把模型返回的参数解析为工具可用输入。Tool 接口和注册表规定实际能力如何发现与执行；仅有工具名称而无参数契约，无法可靠完成调用。 需修参数执行边界和失败结果传播，单改提示不构成正确执行证明。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.4 Agent范式的框架化实现",
+              "7.4.2 ReActAgent"
+            ],
+            "lineStart": 958,
+            "lineEnd": 970,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.4 Agent范式的框架化实现",
+              "7.4.3 ReflectionAgent"
+            ],
+            "lineStart": 1092,
+            "lineEnd": 1104,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.4 Agent范式的框架化实现",
+              "7.4.4 PlanAndSolveAgent"
+            ],
+            "lineStart": 1165,
+            "lineEnd": 1177,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 1950,
+            "lineEnd": 1962,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.3 多源搜索工具"
+            ],
+            "lineStart": 1665,
+            "lineEnd": 1677,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 2066,
+            "lineEnd": 2078,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 2142,
+            "lineEnd": 2145,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.3 多源搜索工具"
+            ],
+            "lineStart": 1665,
+            "lineEnd": 1677,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 2066,
+            "lineEnd": 2078,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 2142,
+            "lineEnd": 2145,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.4 Agent范式的框架化实现",
+              "7.4.5 FunctionCallAgent"
+            ],
+            "lineStart": 1284,
+            "lineEnd": 1292,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.qt.ch07.009"
+      },
+      "after": {
+        "id": "ha.qt.ch07.009.f2",
+        "knowledgePointIds": [
+          "ha.ch07.s04.kp02",
+          "ha.ch07.s05.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "模型输出了正确工具名，但参数错误，工具链又把失败当成功合并。怎样修复调用与容错？",
+        "options": [
+          {
+            "id": "c",
+            "text": "更换 ReAct 提示即可修复参数与合并错误，原成功标记可以保留"
+          },
+          {
+            "id": "a",
+            "text": "按 schema 解析校验参数，执行后核结果状态，传播失败并阻止无效依赖合并"
+          },
+          {
+            "id": "b",
+            "text": "保留工具名匹配，跳过参数校验以先推进"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Function Calling 的 schema、参数解析与类型校验约束执行输入；执行结果还要检查状态与数据是否有效。工具链应保留并传播失败，使依赖无效结果的合并或后继步骤暂停。只改提示或只匹配工具名无法同时修复参数边界和失败传播，不能把失败记录包装成成功产物。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.4 Agent范式的框架化实现",
+              "7.4.2 ReActAgent"
+            ],
+            "lineStart": 958,
+            "lineEnd": 970,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.4 Agent范式的框架化实现",
+              "7.4.3 ReflectionAgent"
+            ],
+            "lineStart": 1092,
+            "lineEnd": 1104,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.4 Agent范式的框架化实现",
+              "7.4.4 PlanAndSolveAgent"
+            ],
+            "lineStart": 1165,
+            "lineEnd": 1177,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 1950,
+            "lineEnd": 1962,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.3 多源搜索工具"
+            ],
+            "lineStart": 1665,
+            "lineEnd": 1677,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 2066,
+            "lineEnd": 2078,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 2142,
+            "lineEnd": 2145,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.3 多源搜索工具"
+            ],
+            "lineStart": 1665,
+            "lineEnd": 1677,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 2066,
+            "lineEnd": 2078,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.5 工具系统",
+              "7.5.4 工具系统的高级特性"
+            ],
+            "lineStart": 2142,
+            "lineEnd": 2145,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+            "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+            "headingPath": [
+              "第七章 构建你的智能体框架",
+              "7.4 Agent范式的框架化实现",
+              "7.4.5 FunctionCallAgent"
+            ],
+            "lineStart": 1284,
+            "lineEnd": 1292,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.qt.ch07.009"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "blobSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "lineStart": 1284,
+          "lineEnd": 1292,
+          "lines": {
+            "1284": "FunctionCallAgent是hello-agents在0.2.8之后引入的Agent，它基于OpenAI原生函数调用机制的Agent，展示了如何使用OpenAI的函数调用机制来构建Agent。",
+            "1285": "它支持以下功能：",
+            "1286": "",
+            "1287": "- _build_tool_schemas:通过工具的description构建OpenAI的function calling schema",
+            "1288": "- _extract_message_content:从OpenAI的响应中提取文本",
+            "1289": "- _parse_function_call_arguments:解析模型返回的JSON字符串参数",
+            "1290": "- _convert_parameter_types:转换参数类型",
+            "1291": "",
+            "1292": "这些功能可以使其具备原生的OpenAI Function Calling的能力，对比使用prompt约束的方式，具备更强的鲁棒性。"
+          }
+        },
+        {
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "blobSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "lineStart": 2142,
+          "lineEnd": 2145,
+          "lines": {
+            "2142": "基于以上的设计和实现经验，我们可以总结出工具系统开发的核心理念：在设计层面，每个工具都应该遵循单一职责原则，专注于特定功能的同时保持接口的统一性，并将完善的异常处理和安全优先的输入验证作为基本要求。在性能优化方面，利用异步执行提高并发处理能力，同时合理管理外部连接和系统资源。",
+            "2143": "",
+            "2144": "",
+            "2145": ""
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch10.014.f2",
+      "candidateOrigin": "original_9",
+      "type": "CAUSAL_TAUTOLOGY",
+      "reason": "继续处理只是复述题干，未说明工具结果与目标满足的区别",
+      "before": {
+        "id": "ha.q.ch10.014.f2",
+        "knowledgePointIds": [
+          "ha.ch10.s02.kp03"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "MCP 工具返回查询结果后，为什么 Agent 仍需结合任务处理？",
+        "options": [
+          {
+            "id": "a",
+            "text": "Agent 需结合结果继续推理并回答"
+          },
+          {
+            "id": "b",
+            "text": "非空响应已经证明满足全部业务目标"
+          },
+          {
+            "id": "c",
+            "text": "能力发现列表足以替代当前结果分析"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Server 返回的是操作结果；Agent 还需把结果与任务上下文结合，发现工具不能替代推理。 结果要核对象、范围与充分性；发现成功和响应存在均不是业务成功。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter10/第十章 智能体通信协议.md",
+            "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+            "headingPath": [
+              "第十章 智能体通信协议",
+              "10.2 MCP 协议实战",
+              "10.2.1 MCP 协议概念介绍"
+            ],
+            "lineStart": 276,
+            "lineEnd": 293,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch10.014"
+      },
+      "after": {
+        "id": "ha.q.ch10.014.f2",
+        "knowledgePointIds": [
+          "ha.ch10.s02.kp03"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "MCP 工具返回查询结果后，为什么 Agent 仍需结合任务处理？",
+        "options": [
+          {
+            "id": "a",
+            "text": "工具回执只证明操作返回，仍需核对象、适用范围与充分性才能判定任务完成"
+          },
+          {
+            "id": "b",
+            "text": "工具返回非空内容就证明全部业务目标已满足，Agent 可直接据此结束任务并交付"
+          },
+          {
+            "id": "c",
+            "text": "发现列表已说明工具能力，可替代本次查询对象与结果分析，Agent 据列表直接交付"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Server 返回的是操作结果；Agent 还需把结果与任务上下文结合，发现工具不能替代推理。 结果要核对象、范围与充分性；发现成功和响应存在均不是业务成功。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter10/第十章 智能体通信协议.md",
+            "sourceSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+            "headingPath": [
+              "第十章 智能体通信协议",
+              "10.2 MCP 协议实战",
+              "10.2.1 MCP 协议概念介绍"
+            ],
+            "lineStart": 276,
+            "lineEnd": 293,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch10.014"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter10/第十章 智能体通信协议.md",
+          "blobSha": "9a398efbd92acdb18f94ad5b940a7636600a5722",
+          "lineStart": 276,
+          "lineEnd": 293,
+          "lines": {
+            "276": "一个关键问题是：<strong>Claude（或其他 LLM）是如何决定使用哪些工具的？</strong> ",
+            "277": "",
+            "278": "当用户提出问题时，完整的工具选择流程如下：",
+            "279": "",
+            "280": "1. <strong>工具发现阶段</strong>：MCP Client 连接到 Server 后，首先调用`list_tools()`获取所有可用工具的描述信息（包括工具名称、功能说明、参数定义）",
+            "281": "",
+            "282": "2. <strong>上下文构建</strong>：Client 将工具列表转换为 LLM 能理解的格式，添加到系统提示词中。例如：",
+            "283": "   ```",
+            "284": "   你可以使用以下工具：",
+            "285": "   - read_file(path: str): 读取指定路径的文件内容",
+            "286": "   - search_code(query: str, language: str): 在代码库中搜索",
+            "287": "   ```",
+            "288": "",
+            "289": "3. <strong>模型推理</strong>：LLM 分析用户问题和可用工具，决定是否需要调用工具以及调用哪个工具。这个决策基于工具的描述和当前对话上下文",
+            "290": "",
+            "291": "4. <strong>工具执行</strong>：如果 LLM 决定使用工具，Client 通过 MCP Server 执行所选工具，获取结果",
+            "292": "",
+            "293": "5. <strong>结果整合</strong>：工具执行结果被送回给 LLM，LLM 结合结果生成最终回答"
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch12.010.f2",
+      "candidateOrigin": "original_9",
+      "type": "CAUSAL_TAUTOLOGY",
+      "reason": "说明标准重复题干，未解释相对比较依赖参照",
+      "before": {
+        "id": "ha.q.ch12.010.f2",
+        "knowledgePointIds": [
+          "ha.ch12.s04.kp03"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "为何 Win Rate 必须说明参考样本与比较标准？",
+        "options": [
+          {
+            "id": "b",
+            "text": "胜出说明所有题型和难度都绝对正确"
+          },
+          {
+            "id": "c",
+            "text": "参考生成器弱时仍可把胜率当事实可靠性"
+          },
+          {
+            "id": "a",
+            "text": "说明参考样本与标准，再分析相对优势"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "成对结果依赖所选参考与标准；局部胜出不能外推所有题型，也不能替代严格正确性验证。 相对结论受参照范围影响，不等于严格正确性或无限外推。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter12/第十二章 智能体性能评估.md",
+            "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+            "headingPath": [
+              "第十二章 智能体性能评估",
+              "12.4 数据生成质量评估",
+              "12.4.1 评估方法概述"
+            ],
+            "lineStart": 1887,
+            "lineEnd": 1890,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter12/第十二章 智能体性能评估.md",
+            "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+            "headingPath": [
+              "第十二章 智能体性能评估",
+              "12.4 数据生成质量评估",
+              "12.4.5 Win Rate 评估工具"
+            ],
+            "lineStart": 2176,
+            "lineEnd": 2178,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch12.010"
+      },
+      "after": {
+        "id": "ha.q.ch12.010.f2",
+        "knowledgePointIds": [
+          "ha.ch12.s04.kp03"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "为何 Win Rate 必须说明参考样本与比较标准？",
+        "options": [
+          {
+            "id": "b",
+            "text": "胜出说明所有题型和难度都绝对正确"
+          },
+          {
+            "id": "c",
+            "text": "参考生成器弱时仍可把胜率当事实可靠性"
+          },
+          {
+            "id": "a",
+            "text": "胜率随参照样本和比较量表变化，只表示相对优势"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "成对结果依赖所选参考与标准；局部胜出不能外推所有题型，也不能替代严格正确性验证。 相对结论受参照范围影响，不等于严格正确性或无限外推。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter12/第十二章 智能体性能评估.md",
+            "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+            "headingPath": [
+              "第十二章 智能体性能评估",
+              "12.4 数据生成质量评估",
+              "12.4.1 评估方法概述"
+            ],
+            "lineStart": 1887,
+            "lineEnd": 1890,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter12/第十二章 智能体性能评估.md",
+            "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+            "headingPath": [
+              "第十二章 智能体性能评估",
+              "12.4 数据生成质量评估",
+              "12.4.5 Win Rate 评估工具"
+            ],
+            "lineStart": 2176,
+            "lineEnd": 2178,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch12.010"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "blobSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "lineStart": 1887,
+          "lineEnd": 1890,
+          "lines": {
+            "1887": "<strong>（2）Win Rate 评估</strong>",
+            "1888": "",
+            "1889": "<strong>设计动机</strong>：虽然 LLM Judge 可以提供多维度的绝对评分，但我们还需要一个相对评估指标来衡量生成题目与真题的质量差距。Win Rate 评估通过成对对比的方式，让 LLM 直接判断生成题目和真题哪个更好，这种相对比较比绝对评分更符合人类的判断习惯，也更容易发现生成题目的相对优势和劣势。理想情况下，如果生成题目的质量接近真题，Win Rate 应该在 50%左右（即生成题目和真题各有 50%的胜率）。这个指标简单直观，可以快速判断生成系统的整体质量水平。",
+            "1890": ""
+          }
+        },
+        {
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "blobSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "lineStart": 2176,
+          "lineEnd": 2178,
+          "lines": {
+            "2176": "### 12.4.5 Win Rate 评估工具",
+            "2177": "",
+            "2178": "Win Rate 工具通过成对对比评估生成数据相对于真题的质量。"
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch05.007.f2",
+      "candidateOrigin": "additional_D1_confirmed_D2",
+      "type": "MECHANISM_VS_ACTION",
+      "reason": "机制解释问句得到检查步骤",
+      "before": {
+        "id": "ha.q.ch05.007.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s04.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "知识库已导入，正确资料存在，但检索返回的片段缺少答案所在段落。哪项机制解释当前故障？",
+        "options": [
+          {
+            "id": "d",
+            "text": "流畅答案可以充当未召回段落的可靠替代"
+          },
+          {
+            "id": "a",
+            "text": "检查分块和召回，再用资料支持生成"
+          },
+          {
+            "id": "b",
+            "text": "生成温度决定导入阶段是否保存该段落"
+          },
+          {
+            "id": "c",
+            "text": "知识库文件数量足以证明召回正确"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "FastGPT 的链路先导入和分块资料，再检索相关片段供模型生成回答。若切分或召回不到相关内容，生成环节就缺少所需的领域依据。 先检查分块与召回，流畅输出不能补足未进入上下文的证据。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.4 平台三：FastGPT",
+              "5.4.1 FastGPT 介绍与核心功能"
+            ],
+            "lineStart": 714,
+            "lineEnd": 726,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch05.007"
+      },
+      "after": {
+        "id": "ha.q.ch05.007.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s04.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "知识库已导入，正确资料存在，但检索返回的片段缺少答案所在段落。哪项机制解释当前故障？",
+        "options": [
+          {
+            "id": "d",
+            "text": "流畅答案可以充当未召回段落的可靠替代"
+          },
+          {
+            "id": "a",
+            "text": "答案段落未被召回，生成因而缺少所需依据"
+          },
+          {
+            "id": "b",
+            "text": "生成温度决定导入阶段是否保存该段落"
+          },
+          {
+            "id": "c",
+            "text": "知识库文件数量足以证明召回正确"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "FastGPT 的链路先导入和分块资料，再检索相关片段供模型生成回答。若切分或召回不到相关内容，生成环节就缺少所需的领域依据。 先检查分块与召回，流畅输出不能补足未进入上下文的证据。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.4 平台三：FastGPT",
+              "5.4.1 FastGPT 介绍与核心功能"
+            ],
+            "lineStart": 714,
+            "lineEnd": 726,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.q.ch05.007"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "blobSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "lineStart": 714,
+          "lineEnd": 726,
+          "lines": {
+            "714": "### 5.4.1 FastGPT 介绍与核心功能",
+            "715": "",
+            "716": "FastGPT 是一个开源的、基于大语言模型的知识库问答平台与 Agent 构建工具，其核心定位是\"企业级 AI 生产力引擎\"，专注于提供简单易用的 RAG（检索增强生成）解决方案和可视化工作流编排能力。与 Coze 的零代码体验和 Dify 的全栈开发能力不同，FastGPT 将知识库问答作为第一等公民，围绕\"数据导入—智能分块—向量检索—对话生成\"这一完整链路进行了深度优化。",
+            "717": "",
+            "718": "进入 FastGPT 官网，首先映入眼帘的是其简洁有力的产品宣言——\"企业级 AI 生产力引擎\"，强调构建安全、可控的企业级 AI Agent，如图5.41所示。",
+            "719": "",
+            "720": "<div align=\"center\">",
+            "721": "  <img src=\"https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/images/5-figures/fastgpt-01.png\" alt=\"图片描述\" width=\"90%\"/>",
+            "722": "  <p>图 5.41 FastGPT 官网首页</p>",
+            "723": "</div>",
+            "724": "",
+            "725": "登录平台后，可以看到其清晰的工作台布局。左侧导航栏将核心功能划分为 对话门户、工作台、知识库和账号四大模块。其中 Agent 模块又细分为工作流、对话 Agent 和对话 Agent V2(Beta) 三种类型，方便用户根据业务场景选择合适的构建模式。主区域则提供了\"从模板新建\"的快捷入口，内置了销售陪练大师、文档翻译助手、行业趋势洞察简报等官方模板；下方是用户自己创建的 Agent 列表，如图5.42所示。",
+            "726": ""
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.qt.ch05.009.f2",
+      "candidateOrigin": "additional_D1_confirmed_D2",
+      "type": "COMPOUND_OMISSION",
+      "reason": "保留流程和换模型已答，受控部署未答",
+      "before": {
+        "id": "ha.qt.ch05.009.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s05.kp01",
+          "ha.ch05.s03.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "邮件业务保留触发与回复流程，未来换模型，还需受控部署。应如何划定边界？",
+        "options": [
+          {
+            "id": "b",
+            "text": "每换模型就把触发与发送一并改成模型自由判断"
+          },
+          {
+            "id": "c",
+            "text": "按界面截图决定模型请求和资料实际流向"
+          },
+          {
+            "id": "a",
+            "text": "业务节点分工，模型以统一入口接入"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "n8n 的邮件案例把到达事件、AI 决策和回复分给不同节点，说明 AI 只是流程中的处理环节。Dify 的统一模型接入说明模型服务可以与应用编排分离；换模型不意味着重写触发和发送流程。 统一接入可隔离部分模型差异，触发与输出仍属业务流程，部署路径仍须检查。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.1 n8n 的节点与工作流"
+            ],
+            "lineStart": 907,
+            "lineEnd": 917,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.3 平台二：Dify",
+              "5.3.3 Dify 的优势与局限性分析"
+            ],
+            "lineStart": 692,
+            "lineEnd": 704,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.3 平台二：Dify",
+              "5.3.1 Dify 的介绍与生态"
+            ],
+            "lineStart": 321,
+            "lineEnd": 333,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.qt.ch05.009"
+      },
+      "after": {
+        "id": "ha.qt.ch05.009.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s05.kp01",
+          "ha.ch05.s03.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "邮件业务保留触发与回复流程，未来换模型，还需受控部署。应如何划定边界？",
+        "options": [
+          {
+            "id": "b",
+            "text": "每换模型就把触发与发送一并改成模型自由判断"
+          },
+          {
+            "id": "c",
+            "text": "按界面截图决定模型请求和资料实际流向"
+          },
+          {
+            "id": "a",
+            "text": "业务分工、模型统一接入，部署核数据流与控制"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "n8n 的邮件案例把到达事件、AI 决策和回复分给不同节点，说明 AI 只是流程中的处理环节。Dify 的统一模型接入说明模型服务可以与应用编排分离；换模型不意味着重写触发和发送流程。 统一接入可隔离部分模型差异，触发与输出仍属业务流程，部署路径仍须检查。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.1 n8n 的节点与工作流"
+            ],
+            "lineStart": 907,
+            "lineEnd": 917,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.3 平台二：Dify",
+              "5.3.3 Dify 的优势与局限性分析"
+            ],
+            "lineStart": 692,
+            "lineEnd": 704,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.3 平台二：Dify",
+              "5.3.1 Dify 的介绍与生态"
+            ],
+            "lineStart": 321,
+            "lineEnd": 333,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.qt.ch05.009"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "blobSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "lineStart": 321,
+          "lineEnd": 333,
+          "lines": {
+            "321": "### 5.3.1 Dify 的介绍与生态",
+            "322": "",
+            "323": "Dify 是一个开源的大语言模型（LLM）应用开发平台，融合了后端即服务（BaaS） 和 LLMOps 理念，为从原型设计到生产部署提供全流程支持，如图5.18所示。它采用分层模块化架构，分为数据层、开发层、编排层和基础层，各层解耦便于扩展。",
+            "324": "",
+            "325": "Dify 对模型高度中立且兼容性强：无论开源或商业模型，用户都可通过简单配置将其接入，并通过统一接口调用其推理能力。其内置支持对数百种开源或专有 LLM 的集成，涵盖 GPT、Deepseek、Llama等模型，以及任何兼容 OpenAI API 的模型。",
+            "326": "",
+            "327": "同时，Dify 支持本地部署（官方提供 Docker Compose 一键启动）和云端部署。用户可以选择将 Dify 自建部署在本地/私有环境（保障数据隐私），也可以使用官方 SaaS 云服务（下述商业模式部分详述）。这种部署灵活性使其适用于对安全性有要求的企业内网环境或对运维便利性有要求的开发者群体。",
+            "328": "",
+            "329": "<div align=\"center\">",
+            "330": "  <img src=\"https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/images/5-figures/dify-01.png\" alt=\"图片描述\" width=\"90%\"/>",
+            "331": "  <p>图 5.18 Dify官网</p>",
+            "332": "</div>",
+            "333": ""
+          }
+        },
+        {
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "blobSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "lineStart": 907,
+          "lineEnd": 917,
+          "lines": {
+            "907": "### 5.5.1 n8n 的节点与工作流",
+            "908": "",
+            "909": "n8n 的世界由两个最基本的概念构成：<strong>节点 (Node)</strong> 和 <strong>工作流 (Workflow)</strong>。",
+            "910": "",
+            "911": "- <strong>节点 (Node)</strong>：节点是工作流中执行具体操作的最小单元。你可以把它想象成一个具有特定功能的“积木块”。n8n 提供了数百种预置节点，涵盖了从发送邮件、读写数据库、调用 API 到处理文件等各种常见操作。每个节点都有输入和输出，并提供图形化的配置界面。节点大致可以分为两类：",
+            "912": "  - <strong>触发节点 (Trigger Node)</strong>：它是整个工作流的起点，负责启动流程。例如，“当收到一封新的 Gmail 邮件时”、“每小时定时触发一次”或“当接收到一个 Webhook 请求时”。一个工作流必须有且仅有一个触发节点。",
+            "913": "  - <strong>常规节点 (Regular Node)</strong>：负责处理具体的数据和逻辑。例如，“读取 Google Sheets 表格”、“调用 OpenAI 模型”或“在数据库中插入一条记录”。",
+            "914": "- <strong>工作流 (Workflow)</strong>：工作流是由多个节点连接而成的自动化流程图。它定义了数据从触发节点开始，如何一步步地在不同节点之间传递、被处理，并最终完成预设任务的完整路径。数据在节点之间以结构化的 JSON 格式进行传递，这使得我们可以精确地控制每一个环节的输入和输出。",
+            "915": "",
+            "916": "n8n 的真正威力在于其强大的“连接”能力。它可以将原本孤立的应用程序和服务（如企业内部的 CRM、外部的社交媒体平台、你的数据库以及大语言模型）串联起来，实现过去需要复杂编码才能完成的端到端业务流程自动化。在接下来的实战中，我们将亲手体验如何利用这套节点和工作流系统，构建一个集成了 AI 能力的自动化应用。",
+            "917": ""
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.qt.ch05.010.f2",
+      "candidateOrigin": "additional_D1_confirmed_D2",
+      "type": "CAUSAL_TAUTOLOGY",
+      "reason": "连接业务操作未解释为什么连接必要",
+      "before": {
+        "id": "ha.qt.ch05.010.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s05.kp02",
+          "ha.ch05.s01.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "为什么低代码抽象仍需要明确触发、处理和输出之间的连接？",
+        "options": [
+          {
+            "id": "a",
+            "text": "模块减少重复，节点连接业务操作"
+          },
+          {
+            "id": "b",
+            "text": "模块的存在足以证明正确产物已传到下一步"
+          },
+          {
+            "id": "c",
+            "text": "生成节点文字正确就可免去业务回执检查"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "低代码平台先把 API、状态等共性工作封装成模块，减少重复底层开发。n8n 再用有输入输出的节点连接触发、处理和回复，因此业务流程可以按步骤组织与调整。 封装减少实现重复，但连接和执行回执分别证明数据传递与业务操作。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.2 搭建智能邮件助手"
+            ],
+            "lineStart": 918,
+            "lineEnd": 930,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.3 构建 Agent 的私有知识库"
+            ],
+            "lineStart": 936,
+            "lineEnd": 948,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.3 构建 Agent 的私有知识库"
+            ],
+            "lineStart": 936,
+            "lineEnd": 948,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.1 平台化构建的兴起",
+              "5.1.1 为何需要低代码平台"
+            ],
+            "lineStart": 14,
+            "lineEnd": 21,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.qt.ch05.010"
+      },
+      "after": {
+        "id": "ha.qt.ch05.010.f2",
+        "knowledgePointIds": [
+          "ha.ch05.s05.kp02",
+          "ha.ch05.s01.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "为什么低代码抽象仍需要明确触发、处理和输出之间的连接？",
+        "options": [
+          {
+            "id": "a",
+            "text": "抽象只封装单步能力，连接才将上步产物作为下步输入"
+          },
+          {
+            "id": "b",
+            "text": "模块的存在足以证明正确产物已传到下一步"
+          },
+          {
+            "id": "c",
+            "text": "生成节点文字正确就可免去业务回执检查"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "低代码平台先把 API、状态等共性工作封装成模块，减少重复底层开发。n8n 再用有输入输出的节点连接触发、处理和回复，因此业务流程可以按步骤组织与调整。 封装减少实现重复，但连接和执行回执分别证明数据传递与业务操作。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.2 搭建智能邮件助手"
+            ],
+            "lineStart": 918,
+            "lineEnd": 930,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.3 构建 Agent 的私有知识库"
+            ],
+            "lineStart": 936,
+            "lineEnd": 948,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.5 平台四：n8n",
+              "5.5.3 构建 Agent 的私有知识库"
+            ],
+            "lineStart": 936,
+            "lineEnd": 948,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+            "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+            "headingPath": [
+              "第五章 基于低代码平台的智能体搭建",
+              "5.1 平台化构建的兴起",
+              "5.1.1 为何需要低代码平台"
+            ],
+            "lineStart": 14,
+            "lineEnd": 21,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.qt.ch05.010"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "blobSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "lineStart": 14,
+          "lineEnd": 21,
+          "lines": {
+            "14": "",
+            "15": "1. <strong>降低技术门槛</strong>：低代码平台将复杂的技术细节（如 API 调用、状态管理、并发控制）封装成一个个易于理解的“节点”或“模块”。用户无需精通编程，只需通过拖拽、连接这些节点，就能构建出功能强大的工作流。这使得产品经理、设计师、业务专家等非技术人员也能参与到智能体的设计与创造中来，极大地拓宽了创新的边界。",
+            "16": "2. <strong>提升开发效率</strong>：对于专业开发者而言，平台同样能带来巨大的效率提升。在项目初期，当需要快速验证一个想法或搭建一个原型 (Prototype) 时，使用低代码平台可以在数小时甚至数分钟内完成原本需要数天编码的工作。开发者可以将精力更多地投入到业务逻辑梳理和提示工程优化上，而非底层的工程实现。",
+            "17": "3. <strong>提供更优的可视化与可观测性</strong>：相比于在终端中打印日志，图形化的平台天然提供了对智能体运行轨迹的端到端可视化。你可以清晰地看到数据在每一个节点之间如何流动，哪一个环节耗时最长，哪一个工具调用失败。这种直观的调试体验，是纯代码开发难以比拟的。",
+            "18": "4. <strong>标准化与最佳实践沉淀</strong>：优秀的低代码平台通常会内置许多行业内的最佳实践。例如，它会提供预设的 ReAct 模板、优化的知识库检索引擎、标准化的工具接入规范等。这不仅避免了开发者“踩坑”，也使得团队协作更加顺畅，因为所有人都基于同一套标准和组件进行开发。",
+            "19": "",
+            "20": "简而言之，低代码平台并非要取代代码，而是提供了一种更高层次的抽象。它让我们可以从繁琐的底层实现中解放出来，更专注于智能体“思考”与“行动”的逻辑本身，从而更快、更好地将创意变为现实。",
+            "21": ""
+          }
+        },
+        {
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "blobSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "lineStart": 918,
+          "lineEnd": 930,
+          "lines": {
+            "918": "### 5.5.2 搭建智能邮件助手",
+            "919": "",
+            "920": "关于n8n的环境配置和最基础的使用，在项目的`Additional-Chapter`文件夹下制作了文档，这里就不过多介绍。在上一节中，我们了解了 n8n 的基本概念。这个案例将清晰地展示现代 AI Agent 与传统自动化工作流的核心区别。传统流程是线性的，而我们即将构建的 Agent 将能够接收用户邮件，通过一个核心的 <strong>AI Agent 节点</strong> 进行“思考”，自主理解用户意图，并在多个可用“工具”中进行决策和选择，最终自动生成并发送高度相关的回复。",
+            "921": "",
+            "922": "整个过程模拟了一个更高级的决策逻辑：`接收 -> AI Agent (思考 -> 决策 -> 工具调用) -> 回复`，如图5.55所示。",
+            "923": "",
+            "924": "<div align=\"center\">",
+            "925": "  <img src=\"https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/images/5-figures/n8n-01.png\" alt=\"图片描述\" width=\"90%\"/>",
+            "926": "  <p>图 5.55 一体化智能邮件 Agent 架构示意图</p>",
+            "927": "</div>",
+            "928": "",
+            "929": "与将工具拆分为多个子工作流的传统方法不同，n8n 的 `AI Agent` 节点允许我们将组件，例如大语言模型（LLM）、记忆（Memory）、工具（Tools）都整合在一个统一的界面中，极大地简化了构建过程。",
+            "930": ""
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.qt.ch09.005.f2",
+      "candidateOrigin": "additional_D1_confirmed_D2",
+      "type": "COMPOUND_OMISSION",
+      "reason": "组合完整要求漏工作区读取授权",
+      "before": {
+        "id": "ha.qt.ch09.005.f2",
+        "knowledgePointIds": [
+          "ha.ch09.s03.kp03",
+          "ha.ch09.s05.kp02",
+          "ha.ch09.s06.kp01"
+        ],
+        "type": "scenario",
+        "difficulty": "medium",
+        "stem": "下一阶段需当前文件、跨天阻塞和有限窗口，读取又受工作区授权。哪种组合完整？",
+        "options": [
+          {
+            "id": "b",
+            "text": "用摘要压缩替代全部当前取证与路径检查"
+          },
+          {
+            "id": "c",
+            "text": "允许跨工作区读任意文件以减少探索次数"
+          },
+          {
+            "id": "a",
+            "text": "即时取证、笔记接力、预算筛选"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "教材案例把即时文件探索、长期状态记录和本轮上下文选择分开。安全限制仍需保留，压缩也无法替代新证据获取。 三层职责和安全边界共同保留，压缩不产生新事实，也不扩大读取授权。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+              "9.3.3 GSSC 流水线详解"
+            ],
+            "lineStart": 306,
+            "lineEnd": 314,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+              "9.3.3 GSSC 流水线详解"
+            ],
+            "lineStart": 333,
+            "lineEnd": 343,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+              "9.3.3 GSSC 流水线详解"
+            ],
+            "lineStart": 450,
+            "lineEnd": 499,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.5 TerminalTool：即时文件系统访问",
+              "9.5.1 设计理念与安全机制"
+            ],
+            "lineStart": 1648,
+            "lineEnd": 1670,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.5 TerminalTool：即时文件系统访问",
+              "9.5.1 设计理念与安全机制"
+            ],
+            "lineStart": 1678,
+            "lineEnd": 1696,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.5 TerminalTool：即时文件系统访问",
+              "9.5.1 设计理念与安全机制"
+            ],
+            "lineStart": 1698,
+            "lineEnd": 1729,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.6 长程智能体实战：代码库维护助手"
+            ],
+            "lineStart": 2030,
+            "lineEnd": 2047,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.qt.ch09.005"
+      },
+      "after": {
+        "id": "ha.qt.ch09.005.f2",
+        "knowledgePointIds": [
+          "ha.ch09.s03.kp03",
+          "ha.ch09.s05.kp02",
+          "ha.ch09.s06.kp01"
+        ],
+        "type": "scenario",
+        "difficulty": "medium",
+        "stem": "下一阶段需当前文件、跨天阻塞和有限窗口，读取又受工作区授权。哪种组合完整？",
+        "options": [
+          {
+            "id": "b",
+            "text": "用摘要压缩替代全部当前取证与路径检查"
+          },
+          {
+            "id": "c",
+            "text": "允许跨工作区读任意文件以减少探索次数"
+          },
+          {
+            "id": "a",
+            "text": "工作区授权内即时取证，笔记接力并按预算筛选"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "教材案例把即时文件探索、长期状态记录和本轮上下文选择分开。安全限制仍需保留，压缩也无法替代新证据获取。 三层职责和安全边界共同保留，压缩不产生新事实，也不扩大读取授权。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+              "9.3.3 GSSC 流水线详解"
+            ],
+            "lineStart": 306,
+            "lineEnd": 314,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+              "9.3.3 GSSC 流水线详解"
+            ],
+            "lineStart": 333,
+            "lineEnd": 343,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+              "9.3.3 GSSC 流水线详解"
+            ],
+            "lineStart": 450,
+            "lineEnd": 499,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.5 TerminalTool：即时文件系统访问",
+              "9.5.1 设计理念与安全机制"
+            ],
+            "lineStart": 1648,
+            "lineEnd": 1670,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.5 TerminalTool：即时文件系统访问",
+              "9.5.1 设计理念与安全机制"
+            ],
+            "lineStart": 1678,
+            "lineEnd": 1696,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.5 TerminalTool：即时文件系统访问",
+              "9.5.1 设计理念与安全机制"
+            ],
+            "lineStart": 1698,
+            "lineEnd": 1729,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter9/第九章 上下文工程.md",
+            "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+            "headingPath": [
+              "第九章 上下文工程",
+              "9.6 长程智能体实战：代码库维护助手"
+            ],
+            "lineStart": 2030,
+            "lineEnd": 2047,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 75,
+        "assessmentKey": "ha.qt.ch09.005"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "blobSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "lineStart": 1678,
+          "lineEnd": 1696,
+          "lines": {
+            "1678": "<strong>第二层：工作目录限制(沙箱)</strong>",
+            "1679": "",
+            "1680": "TerminalTool 只能访问指定的工作目录及其子目录，无法访问系统其他部分：",
+            "1681": "",
+            "1682": "```python",
+            "1683": "# 初始化时指定工作目录",
+            "1684": "terminal = TerminalTool(workspace=\"./project\")",
+            "1685": "",
+            "1686": "# 允许:访问工作目录内的文件",
+            "1687": "terminal.run({\"command\": \"cat ./src/main.py\"})  # ✅",
+            "1688": "",
+            "1689": "# 禁止:访问工作目录外的文件",
+            "1690": "terminal.run({\"command\": \"cat /etc/passwd\"})  # ❌ 不允许访问工作目录外的路径",
+            "1691": "",
+            "1692": "# 禁止:通过 .. 逃逸",
+            "1693": "terminal.run({\"command\": \"cd ../../../etc\"})  # ❌ 不允许访问工作目录外的路径",
+            "1694": "```",
+            "1695": "",
+            "1696": "这种沙箱机制确保了即使智能体的行为出现异常，也无法影响系统其他部分。"
+          }
+        },
+        {
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "blobSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "lineStart": 2030,
+          "lineEnd": 2047,
+          "lines": {
+            "2030": "## 9.6 长程智能体实战：代码库维护助手",
+            "2031": "",
+            "2032": "现在，让我们将 ContextBuilder、NoteTool 和 TerminalTool 整合起来，构建一个完整的长程智能体——<strong>代码库维护助手</strong>。这个助手能够：",
+            "2033": "",
+            "2034": "1. 探索和理解代码库结构",
+            "2035": "2. 记录发现的问题和改进点",
+            "2036": "3. 追踪长期的重构任务",
+            "2037": "4. 在上下文窗口限制下保持连贯性",
+            "2038": "",
+            "2039": "### 9.6.1 场景设定与需求分析",
+            "2040": "",
+            "2041": "<strong>业务场景</strong>",
+            "2042": "",
+            "2043": "假设我们正在维护一个中型 Python Web 应用，这个代码库包含约 50 个 Python 文件，使用 Flask 框架构建，涵盖数据模型、业务逻辑、API 接口等多个模块，同时存在一些技术债务需要逐步清理。在这样的场景下，我们需要一个智能助手来帮助我们探索代码库，理解项目结构、依赖关系和代码风格；识别代码中的问题，比如代码重复、复杂度过高、缺少测试等；追踪任务进度，记录待办事项、已完成工作和遇到的阻塞；并基于历史上下文提供连贯的重构建议。",
+            "2044": "",
+            "2045": "<strong>挑战与解决方案</strong>",
+            "2046": "",
+            "2047": "这个场景面临几个典型的长程任务挑战。首先是信息量超出上下文窗口的问题，整个代码库可能包含数万行代码，无法一次性放入上下文窗口，我们通过使用 TerminalTool 进行即时、按需的代码探索来解决这个问题，只在需要时查看具体文件。其次是跨会话的状态管理挑战，重构任务可能持续数天，需要跨多个会话保持进度，我们使用 NoteTool 记录阶段性进展、待办事项和关键决策来应对。最后是上下文质量与相关性的问题，每次对话需要回顾相关的历史信息，但不能被无关信息淹没，我们通过 ContextBuilder 智能筛选和组织上下文，确保高信号密度。"
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch11.006.f2",
+      "candidateOrigin": "additional_D1_confirmed_D2",
+      "type": "COMPOUND_OMISSION",
+      "reason": "怎样起步并评估只答SFT与LoRA",
+      "before": {
+        "id": "ha.q.ch11.006.f2",
+        "knowledgePointIds": [
+          "ha.ch11.s03.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "模型缺目标任务格式，有限资源下需要适配。怎样起步并评估？",
+        "options": [
+          {
+            "id": "a",
+            "text": "用高质量示范做 SFT，并考虑 LoRA"
+          },
+          {
+            "id": "b",
+            "text": "生成字数增加可作为目标任务格式适配的训练方法"
+          },
+          {
+            "id": "c",
+            "text": "先上线服务，把部署成功当格式适配已完成"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "SFT 提供任务示范，LoRA 减少需更新的参数；回答长度和部署都不解决适配问题。 示范和参数高效适配对应训练需求，但 LoRA 不免去任务验证。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter11/第十一章 Agentic-RL.md",
+            "sourceSha": "abf9e74acf802fb87316051775422db9ff21568a",
+            "headingPath": [
+              "第十一章 Agentic-RL",
+              "11.3 SFT 训练",
+              "11.3.1 为什么需要 SFT"
+            ],
+            "lineStart": 840,
+            "lineEnd": 844,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter11/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%20Agentic-RL.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter11/第十一章 Agentic-RL.md",
+            "sourceSha": "abf9e74acf802fb87316051775422db9ff21568a",
+            "headingPath": [
+              "第十一章 Agentic-RL",
+              "11.3 SFT 训练",
+              "11.3.2 LoRA:参数高效微调"
+            ],
+            "lineStart": 924,
+            "lineEnd": 944,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter11/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%20Agentic-RL.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch11.006"
+      },
+      "after": {
+        "id": "ha.q.ch11.006.f2",
+        "knowledgePointIds": [
+          "ha.ch11.s03.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "模型缺目标任务格式，有限资源下需要适配。怎样起步并评估？",
+        "options": [
+          {
+            "id": "a",
+            "text": "用优质示范做 SFT、按资源考虑 LoRA，再以独立任务比较适配前后"
+          },
+          {
+            "id": "b",
+            "text": "以生成字数增加作为适配训练方法，再用同一字数指标认定目标任务格式已改善"
+          },
+          {
+            "id": "c",
+            "text": "先部署服务取得上线回执，再将部署成功当格式适配完成，无需比较独立任务"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "SFT 提供任务示范，LoRA 减少需更新的参数；回答长度和部署都不解决适配问题。 示范和参数高效适配对应训练需求，但 LoRA 不免去任务验证。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter11/第十一章 Agentic-RL.md",
+            "sourceSha": "abf9e74acf802fb87316051775422db9ff21568a",
+            "headingPath": [
+              "第十一章 Agentic-RL",
+              "11.3 SFT 训练",
+              "11.3.1 为什么需要 SFT"
+            ],
+            "lineStart": 840,
+            "lineEnd": 844,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter11/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%20Agentic-RL.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter11/第十一章 Agentic-RL.md",
+            "sourceSha": "abf9e74acf802fb87316051775422db9ff21568a",
+            "headingPath": [
+              "第十一章 Agentic-RL",
+              "11.3 SFT 训练",
+              "11.3.2 LoRA:参数高效微调"
+            ],
+            "lineStart": 924,
+            "lineEnd": 944,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter11/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%20Agentic-RL.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch11.006"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter11/第十一章 Agentic-RL.md",
+          "blobSha": "abf9e74acf802fb87316051775422db9ff21568a",
+          "lineStart": 840,
+          "lineEnd": 844,
+          "lines": {
+            "840": "### 11.3.1 为什么需要 SFT",
+            "841": "",
+            "842": "在开始强化学习之前，我们需要先进行 SFT 训练。这是因为预训练模型虽然具备强大的语言能力，但它并不知道如何完成特定任务。预训练模型的训练目标是预测下一个词，而不是解决数学问题或使用工具。预训练模型的输出格式是自由文本，而我们需要结构化的输出(如\"Step 1: ...， Step 2: ...， Final Answer: ...\")。预训练模型没有见过任务相关的数据，不知道什么是\"好的\"推理过程。",
+            "843": "",
+            "844": "SFT 的作用是教会模型任务的基本规则。首先，学习输出格式，让模型知道如何组织答案(如使用\"Step 1\"， \"Final Answer\"等标记)。其次，学习推理模式，通过示例学习如何分解问题、逐步推导。再次，建立基线能力，为后续的强化学习提供一个合理的起点。最后，减少探索空间，强化学习不需要从零开始，可以在 SFT 的基础上优化。"
+          }
+        },
+        {
+          "path": "docs/chapter11/第十一章 Agentic-RL.md",
+          "blobSha": "abf9e74acf802fb87316051775422db9ff21568a",
+          "lineStart": 924,
+          "lineEnd": 944,
+          "lines": {
+            "924": "### 11.3.2 LoRA:参数高效微调",
+            "925": "",
+            "926": "直接微调整个模型需要大量的计算资源和显存。对于 Qwen3-0.6B(0.6B 参数)，全量微调需要约 12GB 显存(FP16)或 24GB 显存(FP32)。对于更大的模型(如 7B、13B)，全量微调几乎不可能在消费级 GPU 上进行。",
+            "927": "",
+            "928": "LoRA(Low-Rank Adaptation)<sup>[3]</sup>是一种参数高效微调方法，它只训练少量的额外参数，而保持原模型参数冻结。LoRA 的核心思想是:模型微调时的参数变化可以用低秩矩阵表示。",
+            "929": "",
+            "930": "假设原模型的权重矩阵为 $W \\in \\mathbb{R}^{d \\times k}$，微调后的权重为 $W' = W + \\Delta W$。LoRA 假设 $\\Delta W$ 可以分解为两个低秩矩阵的乘积:",
+            "931": "",
+            "932": "$$",
+            "933": "\\Delta W = BA",
+            "934": "$$",
+            "935": "",
+            "936": "其中 $B \\in \\mathbb{R}^{d \\times r}$, $A \\in \\mathbb{R}^{r \\times k}$, $r \\ll \\min(d, k)$ 是秩(rank)。",
+            "937": "",
+            "938": "前向传播时，输出为:",
+            "939": "",
+            "940": "$$",
+            "941": "h = Wx + \\Delta Wx = Wx + BAx",
+            "942": "$$",
+            "943": "",
+            "944": "原模型参数 $W$ 保持冻结，只训练 $B$ 和 $A$。"
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch13.002.f2",
+      "candidateOrigin": "additional_D1_confirmed_D2",
+      "type": "RESPONSIBILITY_OMISSION",
+      "reason": "问前端后端Agent三者，只明示前两者",
+      "before": {
+        "id": "ha.q.ch13.002.f2",
+        "knowledgePointIds": [
+          "ha.ch13.s01.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "页面要最新天气和结构化行程，前端、后端与 Agent 怎样分工？",
+        "options": [
+          {
+            "id": "c",
+            "text": "天气服务直接决定最终页面和业务预算"
+          },
+          {
+            "id": "a",
+            "text": "前端交互，后端编排并返回计划"
+          },
+          {
+            "id": "b",
+            "text": "前端直接解析模型轨迹并承担全部规划逻辑"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "前端负责交互和展示，Agent 组织任务，服务提供数据；把推理交给 UI 或让天气服务渲染都越界。 交互、编排、数据和展示分层，外部服务不等于整体业务规划者。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter13/第十三章 智能旅行助手.md",
+            "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+            "headingPath": [
+              "第十三章 智能旅行助手",
+              "13.1 项目概述与架构设计",
+              "13.1.2 技术架构概览"
+            ],
+            "lineStart": 31,
+            "lineEnd": 47,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter13/第十三章 智能旅行助手.md",
+            "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+            "headingPath": [
+              "第十三章 智能旅行助手",
+              "13.2 数据模型设计",
+              "13.2.1 Web 应用中的数据流转"
+            ],
+            "lineStart": 159,
+            "lineEnd": 167,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch13.002"
+      },
+      "after": {
+        "id": "ha.q.ch13.002.f2",
+        "knowledgePointIds": [
+          "ha.ch13.s01.kp02"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "页面要最新天气和结构化行程，前端、后端与 Agent 怎样分工？",
+        "options": [
+          {
+            "id": "c",
+            "text": "天气服务提供数据后直接决定页面布局和业务预算，前后端只照该结果展示"
+          },
+          {
+            "id": "a",
+            "text": "前端交互展示，后端校验编排，Agent 调工具并整合行程"
+          },
+          {
+            "id": "b",
+            "text": "前端直接解析模型轨迹并承担全部规划，后端只转发请求，Agent 无需整合结果"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "前端收集输入并展示结构化行程；后端处理 API、校验与业务编排；Agent 分解任务、调用天气等工具并整合结果。天气服务提供数据，不能决定页面与预算；前端也不承担全部规划推理。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter13/第十三章 智能旅行助手.md",
+            "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+            "headingPath": [
+              "第十三章 智能旅行助手",
+              "13.1 项目概述与架构设计",
+              "13.1.2 技术架构概览"
+            ],
+            "lineStart": 31,
+            "lineEnd": 47,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          },
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter13/第十三章 智能旅行助手.md",
+            "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+            "headingPath": [
+              "第十三章 智能旅行助手",
+              "13.2 数据模型设计",
+              "13.2.1 Web 应用中的数据流转"
+            ],
+            "lineStart": 159,
+            "lineEnd": 167,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch13.002"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "blobSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "lineStart": 31,
+          "lineEnd": 47,
+          "lines": {
+            "31": "### 13.1.2 技术架构概览",
+            "32": "",
+            "33": "系统采用经典的<strong>前后端分离架构</strong>，分为四个层次，如图 13.1 所示：",
+            "34": "",
+            "35": "<div align=\"center\">",
+            "36": "  <img src=\"https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/images/13-figures/13-1.png\" alt=\"\" width=\"85%\"/>",
+            "37": "  <p>图 13.1 智能旅行助手技术架构</p>",
+            "38": "</div>",
+            "39": "",
+            "40": "<strong>（1）前端层 (Vue3+TypeScript)</strong>：负责用户交互和数据展示，包括表单输入、结果展示、地图可视化。",
+            "41": "",
+            "42": "<strong>（2）后端层 (FastAPI)</strong>：负责 API 路由、数据验证、业务逻辑。",
+            "43": "",
+            "44": "<strong>（3）智能体层 (HelloAgents)</strong>：负责任务分解、工具调用、结果整合。包含 4 个专门的 Agent。",
+            "45": "",
+            "46": "<strong>（4）外部服务层</strong>：提供数据和能力，包括高德地图 API、Unsplash API、LLM API。",
+            "47": ""
+          }
+        },
+        {
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "blobSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "lineStart": 159,
+          "lineEnd": 167,
+          "lines": {
+            "159": "### 13.2.1 Web 应用中的数据流转",
+            "160": "",
+            "161": "在构建智能旅行助手时，我们需要解决一个核心问题：<strong>如何表示和传递旅行计划数据?</strong> ",
+            "162": "",
+            "163": "我们需要理解一个完整的 Web 应用中数据是如何流转的。想象一下，当用户在浏览器中点击\"开始规划\"按钮时，会发生什么？",
+            "164": "",
+            "165": "用户在前端填写的表单数据(目的地、日期、预算等)需要通过 HTTP 请求发送到后端服务器。后端接收到数据后，会调用智能体系统进行处理。智能体又会调用高德地图 API、Unsplash API 等外部服务获取数据。这些外部 API 返回的数据格式各不相同，有的用`lng`，有的用`lon`，有的用`longitude`。最后，后端需要将处理好的数据返回给前端，前端再渲染成用户看到的页面。",
+            "166": "",
+            "167": "在这个过程中，数据经历了多次转换：前端表单 → HTTP 请求 → 后端 Python 对象 → 外部 API 响应 → 后端 Python 对象 → HTTP 响应 → 前端 TypeScript 对象 → 页面展示。如果没有统一的数据格式，每一步转换都可能出错。这就是为什么我们需要<strong>数据模型</strong>。"
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ha.q.ch16.007.f2",
+      "candidateOrigin": "additional_D1_confirmed_D2",
+      "type": "CAUSAL_TAUTOLOGY",
+      "reason": "为什么名称不足只列契约内容，未说明读者后果",
+      "before": {
+        "id": "ha.q.ch16.007.f2",
+        "knowledgePointIds": [
+          "ha.ch16.s04.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "为什么 README 只有名称仍不足以成为使用契约？",
+        "options": [
+          {
+            "id": "a",
+            "text": "目标、安装配置、运行与验证契约"
+          },
+          {
+            "id": "b",
+            "text": "装饰标题可替代实际运行步骤"
+          },
+          {
+            "id": "c",
+            "text": "作者身份足以证明他人机器能运行"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "README 是使用契约；新用户需要可执行步骤和判断结果的方法。 用户需知道目标、环境、操作和验证结果，名称与身份不提供这些信息。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter16/第十六章 毕业设计.md",
+            "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+            "headingPath": [
+              "第十六章 毕业设计：构建属于你的多智能体应用",
+              "16.4 项目开发指南",
+              "16.4.1 编写 README 文档"
+            ],
+            "lineStart": 223,
+            "lineEnd": 323,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch16.007"
+      },
+      "after": {
+        "id": "ha.q.ch16.007.f2",
+        "knowledgePointIds": [
+          "ha.ch16.s04.kp01"
+        ],
+        "type": "single_choice",
+        "difficulty": "medium",
+        "stem": "为什么 README 只有名称仍不足以成为使用契约？",
+        "options": [
+          {
+            "id": "a",
+            "text": "名称未交代环境、操作与预期结果，读者无法据此运行和验证"
+          },
+          {
+            "id": "b",
+            "text": "标题装饰充分就已说明实际运行步骤，读者按项目名称即可恢复所需环境"
+          },
+          {
+            "id": "c",
+            "text": "作者身份可信就能证明他人机器可运行，读者无需再获得配置与验证方法"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "README 是使用契约；新用户需要可执行步骤和判断结果的方法。 用户需知道目标、环境、操作和验证结果，名称与身份不提供这些信息。",
+        "sourceRefs": [
+          {
+            "repository": "jason131415/hello-agents",
+            "path": "docs/chapter16/第十六章 毕业设计.md",
+            "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+            "headingPath": [
+              "第十六章 毕业设计：构建属于你的多智能体应用",
+              "16.4 项目开发指南",
+              "16.4.1 编写 README 文档"
+            ],
+            "lineStart": 223,
+            "lineEnd": 323,
+            "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+            "attribution": "Based on Hello-Agents by Datawhale contributors",
+            "license": "CC BY-NC-SA 4.0"
+          }
+        ],
+        "reviewStatus": "reviewed",
+        "reviewedBy": "Codex P6-02F editorial review; independent acceptance pending",
+        "version": 2,
+        "shuffleOptions": true,
+        "estimatedSeconds": 60,
+        "assessmentKey": "ha.q.ch16.007"
+      },
+      "sourceCommit": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+      "lockedSourceEvidence": [
+        {
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "blobSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "lineStart": 223,
+          "lineEnd": 285,
+          "lines": {
+            "223": "### 16.4.1 编写 README 文档",
+            "224": "",
+            "225": "README 是项目的门面，一个好的 README 应该包含以下内容：",
+            "226": "",
+            "227": "```markdown",
+            "228": "# 项目名称",
+            "229": "",
+            "230": "> 一句话描述你的项目",
+            "231": "",
+            "232": "## 📝 项目简介",
+            "233": "",
+            "234": "详细介绍你的项目:",
+            "235": "- 解决什么问题？",
+            "236": "- 有什么特色功能？",
+            "237": "- 适用于什么场景？",
+            "238": "",
+            "239": "## ✨ 核心功能",
+            "240": "",
+            "241": "- [ ] 功能1:描述",
+            "242": "- [ ] 功能2:描述",
+            "243": "- [ ] 功能3:描述",
+            "244": "",
+            "245": "## 🛠️ 技术栈",
+            "246": "",
+            "247": "- HelloAgents框架",
+            "248": "- 使用的智能体范式（如ReAct、Plan-and-Solve等）",
+            "249": "- 使用的工具和API",
+            "250": "- 其他依赖库",
+            "251": "",
+            "252": "## 🚀 快速开始",
+            "253": "",
+            "254": "### 环境要求",
+            "255": "",
+            "256": "- Python 3.10+",
+            "257": "- 其他要求",
+            "258": "",
+            "259": "### 安装依赖",
+            "260": "",
+            "261": "",
+            "262": "pip install -r requirements.txt",
+            "263": "",
+            "264": "",
+            "265": "### 配置API密钥",
+            "266": "",
+            "267": "",
+            "268": "# 创建.env文件",
+            "269": "cp .env.example .env",
+            "270": "",
+            "271": "# 编辑.env文件，填入你的API密钥",
+            "272": "",
+            "273": "",
+            "274": "### 运行项目",
+            "275": "",
+            "276": "",
+            "277": "# 启动Jupyter Notebook",
+            "278": "jupyter lab",
+            "279": "",
+            "280": "# 打开main.ipynb并运行",
+            "281": "",
+            "282": "",
+            "283": "## 📖 使用示例",
+            "284": "",
+            "285": "展示如何使用你的项目，最好包含代码示例和运行结果。"
+          }
+        }
+      ]
+    }
+  ]
+}

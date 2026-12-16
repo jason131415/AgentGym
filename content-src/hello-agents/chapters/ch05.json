@@ -1,0 +1,2172 @@
+{
+  "chapter": {
+    "id": "ha.ch05",
+    "title": "第五章 基于低代码平台的智能体搭建",
+    "order": 5,
+    "summary": "用平台化抽象、知识库和工作流理解四类低代码 Agent 实践。",
+    "sections": [
+      {
+        "id": "ha.ch05.s01",
+        "title": "平台化构建的兴起",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch05.s01.kp01",
+            "title": "低代码平台的抽象价值",
+            "summary": "低代码平台将 API 调用、状态管理和并发等细节封装为节点或模块，让业务人员也能参与工作流设计。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s01.kp01.card01",
+                "title": "低代码平台的抽象价值",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "低代码平台将 API 调用、状态管理和并发等细节封装为节点或模块，让业务人员也能参与工作流设计。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "它减少重复底层实现，便于可视化搭建、调试和迭代；复杂需求仍需评估平台边界。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.1 平台化构建的兴起",
+                  "5.1.1 为何需要低代码平台"
+                ],
+                "lineStart": 14,
+                "lineEnd": 21,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch05.s01.kp02",
+            "title": "平台选型维度与适配场景",
+            "summary": "教材按核心需求、技术背景和项目目标比较平台，而不是凭界面或热度决定。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch05.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s01.kp02.card01",
+                "title": "平台选型维度与适配场景",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "教材按核心需求、技术背景和项目目标比较平台，而不是凭界面或热度决定。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "需要快速搭建 Agent、管理模型与部署、知识库问答或跨系统自动化时，应分别比较平台定位和约束。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.002",
+                  "ha.q.ch05.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.1 平台化构建的兴起",
+                  "5.1.2 低代码平台的选择"
+                ],
+                "lineStart": 25,
+                "lineEnd": 37,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch05.s02",
+        "title": "Coze",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch05.s02.kp01",
+            "title": "模块化 Agent 构建",
+            "summary": "Coze 案例用角色设定、提示词和可视化模块组合一个每日简报 Agent。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch05.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s02.kp01.card01",
+                "title": "模块化 Agent 构建",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Coze 案例用角色设定、提示词和可视化模块组合一个每日简报 Agent。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "模块让构建者围绕任务组织能力；同一示例的在线界面和插件清单只是教材快照。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+                  "5.2.2 构建“每日AI简报”助手"
+                ],
+                "lineStart": 103,
+                "lineEnd": 115,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch05.s02.kp02",
+            "title": "工作流 / 插件 / 知识库协同",
+            "summary": "插件连接外部数据与服务，工作流编排处理步骤，知识库为回答提供私有上下文。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch05.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s02.kp02.card01",
+                "title": "工作流 / 插件 / 知识库协同",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "插件连接外部数据与服务，工作流编排处理步骤，知识库为回答提供私有上下文。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "每日简报案例将多源信息聚合、行为约束和自动化步骤配合，而非只靠一次提示词。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.004"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+                  "5.2.2 构建“每日AI简报”助手"
+                ],
+                "lineStart": 103,
+                "lineEnd": 115,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+                  "5.2.1 Coze 的功能模块"
+                ],
+                "lineStart": 56,
+                "lineEnd": 68,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+                  "5.2.3 Coze 的优势与局限性分析"
+                ],
+                "lineStart": 304,
+                "lineEnd": 316,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch05.s03",
+        "title": "Dify",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch05.s03.kp01",
+            "title": "分层架构与模型中立",
+            "summary": "Dify 在教材中以数据、开发、编排和基础层组织能力，并以统一接口连接不同模型。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch05.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s03.kp01.card01",
+                "title": "分层架构与模型中立",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Dify 在教材中以数据、开发、编排和基础层组织能力，并以统一接口连接不同模型。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "分层降低组件耦合；模型中立让应用逻辑与某个模型供应商解耦。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.3 平台二：Dify",
+                  "5.3.1 Dify 的介绍与生态"
+                ],
+                "lineStart": 321,
+                "lineEnd": 333,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch05.s03.kp02",
+            "title": "工作流 / RAG / 部署扩展",
+            "summary": "Dify 将 RAG 管道、工作流和模型管理放在同一应用开发链路。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch05.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s03.kp02.card01",
+                "title": "工作流 / RAG / 部署扩展",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Dify 将 RAG 管道、工作流和模型管理放在同一应用开发链路。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "教材比较本地或私有环境部署与云端使用，并提示按隐私、控制和扩展需求选用。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.006"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.3 平台二：Dify",
+                  "5.3.3 Dify 的优势与局限性分析"
+                ],
+                "lineStart": 692,
+                "lineEnd": 704,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.3 平台二：Dify",
+                  "5.3.1 Dify 的介绍与生态"
+                ],
+                "lineStart": 321,
+                "lineEnd": 333,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch05.s04",
+        "title": "FastGPT",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch05.s04.kp01",
+            "title": "知识库 RAG 链路",
+            "summary": "FastGPT 的知识问答围绕数据导入、分块、检索和对话生成展开。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch05.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s04.kp01.card01",
+                "title": "知识库 RAG 链路",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "FastGPT 的知识问答围绕数据导入、分块、检索和对话生成展开。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "检索把相关资料送入生成环节，使答案可利用领域知识；分块与召回质量会影响效果。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.4 平台三：FastGPT",
+                  "5.4.1 FastGPT 介绍与核心功能"
+                ],
+                "lineStart": 714,
+                "lineEnd": 726,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch05.s04.kp02",
+            "title": "Flow 与知识助手构建",
+            "summary": "FastGPT 结合知识库与可视化 Flow 编排领域问答和后续处理步骤。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch05.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s04.kp02.card01",
+                "title": "Flow 与知识助手构建",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "FastGPT 结合知识库与可视化 Flow 编排领域问答和后续处理步骤。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "构建知识助手应先明确知识来源，再设计检索、对话及必要的业务步骤。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.4 平台三：FastGPT",
+                  "5.4.2 构建\"智能投顾助手\""
+                ],
+                "lineStart": 767,
+                "lineEnd": 779,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch05.s05",
+        "title": "n8n",
+        "order": 5,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch05.s05.kp01",
+            "title": "节点与工作流模型",
+            "summary": "n8n 把单个操作表示为有输入输出的节点，由触发节点启动并连接成工作流。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch05.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s05.kp01.card01",
+                "title": "节点与工作流模型",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "n8n 把单个操作表示为有输入输出的节点，由触发节点启动并连接成工作流。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "节点可承担数据读取、处理或输出；连接关系表达业务自动化的执行顺序。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.5 平台四：n8n",
+                  "5.5.1 n8n 的节点与工作流"
+                ],
+                "lineStart": 907,
+                "lineEnd": 917,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch05.s05.kp02",
+            "title": "AI、知识库与业务自动化集成",
+            "summary": "教材的邮件助手把触发、AI Agent 决策、工具调用和回复串成流程。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch05.s05.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-05"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch05.s05.kp02.card01",
+                "title": "AI、知识库与业务自动化集成",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "教材的邮件助手把触发、AI Agent 决策、工具调用和回复串成流程。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "知识库为 Agent 提供领域上下文，AI 节点是更大自动化流程的一部分。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch05.010",
+                  "ha.q.ch05.012"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.5 平台四：n8n",
+                  "5.5.2 搭建智能邮件助手"
+                ],
+                "lineStart": 918,
+                "lineEnd": 930,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.5 平台四：n8n",
+                  "5.5.3 构建 Agent 的私有知识库"
+                ],
+                "lineStart": 936,
+                "lineEnd": 948,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+                "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+                "headingPath": [
+                  "第五章 基于低代码平台的智能体搭建",
+                  "5.5 平台四：n8n",
+                  "5.5.3 构建 Agent 的私有知识库"
+                ],
+                "lineStart": 936,
+                "lineEnd": 948,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch05.001",
+      "ha.qt.ch05.002",
+      "ha.qt.ch05.003",
+      "ha.qt.ch05.004",
+      "ha.qt.ch05.005",
+      "ha.qt.ch05.006",
+      "ha.qt.ch05.007",
+      "ha.qt.ch05.008",
+      "ha.qt.ch05.009",
+      "ha.qt.ch05.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch05.001",
+      "knowledgePointIds": [
+        "ha.ch05.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“低代码平台的抽象价值”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "它减少重复底层实现，便于可视化搭建、调试和迭代；复杂需求仍需评估平台边界。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把 API 调用、状态管理等共性细节封装为可连接的模块，构建者才能把精力放在业务步骤上。可视化降低入门门槛，但需求越复杂，越要检查平台的能力边界。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.1 平台化构建的兴起",
+            "5.1.1 为何需要低代码平台"
+          ],
+          "lineStart": 14,
+          "lineEnd": 21,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.002",
+      "knowledgePointIds": [
+        "ha.ch05.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“平台选型维度与适配场景”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "需要快速搭建 Agent、管理模型与部署、知识库问答或跨系统自动化时，应分别比较平台定位和约束。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "四个平台侧重的任务不同：有的便于快速搭建 Agent，有的强调模型与部署、知识问答或系统自动化。因此选型应从项目目标和约束出发，而非套用一个通用排名。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.1 平台化构建的兴起",
+            "5.1.2 低代码平台的选择"
+          ],
+          "lineStart": 25,
+          "lineEnd": 37,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.003",
+      "knowledgePointIds": [
+        "ha.ch05.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“模块化 Agent 构建”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "模块让构建者围绕任务组织能力；同一示例的在线界面和插件清单只是教材快照。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "每日简报案例先定义角色和输出目标，再把外部信息与处理步骤组合起来。可迁移的学习点是模块如何共同完成任务，而非示例界面的具体呈现。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.2 构建“每日AI简报”助手"
+          ],
+          "lineStart": 103,
+          "lineEnd": 115,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.004",
+      "knowledgePointIds": [
+        "ha.ch05.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“工作流 / 插件 / 知识库协同”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "每日简报案例将多源信息聚合、行为约束和自动化步骤配合，而非只靠一次提示词。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "插件负责接入外部信息，工作流负责安排处理顺序，提示词约束 Agent 的行为与输出。三者配合才能把多源资料稳定地整理成简报，单次提示词无法替代数据获取和流程编排。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.2 构建“每日AI简报”助手"
+          ],
+          "lineStart": 103,
+          "lineEnd": 115,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.1 Coze 的功能模块"
+          ],
+          "lineStart": 56,
+          "lineEnd": 68,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.3 Coze 的优势与局限性分析"
+          ],
+          "lineStart": 304,
+          "lineEnd": 316,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.005",
+      "knowledgePointIds": [
+        "ha.ch05.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“分层架构与模型中立”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "分层降低组件耦合；模型中立让应用逻辑与某个模型供应商解耦。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Dify 将数据、开发和编排职责分层，模型通过统一接入方式提供推理能力。这样更换模型时，应用的其他层不必随某个供应商的接口一起重写。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.3 平台二：Dify",
+            "5.3.1 Dify 的介绍与生态"
+          ],
+          "lineStart": 321,
+          "lineEnd": 333,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.006",
+      "knowledgePointIds": [
+        "ha.ch05.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“工作流 / RAG / 部署扩展”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "教材比较本地或私有环境部署与云端使用，并提示按隐私、控制和扩展需求选用。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把 RAG、工作流和模型管理放在同一开发链路，同时比较私有部署与云端使用。前者更便于控制数据环境，后者提供托管方式；选择取决于项目的隐私和运维约束。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.3 平台二：Dify",
+            "5.3.3 Dify 的优势与局限性分析"
+          ],
+          "lineStart": 692,
+          "lineEnd": 704,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.3 平台二：Dify",
+            "5.3.1 Dify 的介绍与生态"
+          ],
+          "lineStart": 321,
+          "lineEnd": 333,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.007",
+      "knowledgePointIds": [
+        "ha.ch05.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“知识库 RAG 链路”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "检索把相关资料送入生成环节，使答案可利用领域知识；分块与召回质量会影响效果。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "FastGPT 的链路先导入和分块资料，再检索相关片段供模型生成回答。若切分或召回不到相关内容，生成环节就缺少所需的领域依据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.4 平台三：FastGPT",
+            "5.4.1 FastGPT 介绍与核心功能"
+          ],
+          "lineStart": 714,
+          "lineEnd": 726,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.008",
+      "knowledgePointIds": [
+        "ha.ch05.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“Flow 与知识助手构建”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "构建知识助手应先明确知识来源，再设计检索、对话及必要的业务步骤。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "知识助手的回答依赖可检索的资料，而 Flow 负责把检索、对话与后续步骤连起来。先确定知识从哪里来，才能设计每一步使用什么输入以及怎样产出结果。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.4 平台三：FastGPT",
+            "5.4.2 构建\"智能投顾助手\""
+          ],
+          "lineStart": 767,
+          "lineEnd": 779,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.009",
+      "knowledgePointIds": [
+        "ha.ch05.s05.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“节点与工作流模型”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "节点可承担数据读取、处理或输出；连接关系表达业务自动化的执行顺序。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "n8n 的触发节点负责启动流程，后续节点各自读取输入并产生输出。节点之间的连接决定处理顺序，所以业务自动化必须同时设计操作和数据流向。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.1 n8n 的节点与工作流"
+          ],
+          "lineStart": 907,
+          "lineEnd": 917,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.010",
+      "knowledgePointIds": [
+        "ha.ch05.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“AI、知识库与业务自动化集成”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "知识库为 Agent 提供领域上下文，AI 节点是更大自动化流程的一部分。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "邮件案例先由触发器取得请求，再让 AI Agent 理解意图、选择工具并交回回复流程。知识库提供领域资料，但它与 AI 节点都只是整条业务链中的一环。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.2 搭建智能邮件助手"
+          ],
+          "lineStart": 918,
+          "lineEnd": 930,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.3 构建 Agent 的私有知识库"
+          ],
+          "lineStart": 936,
+          "lineEnd": 948,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.011",
+      "knowledgePointIds": [
+        "ha.ch05.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "选平台时先问什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "业务目标、技术背景和部署约束"
+        },
+        {
+          "id": "b",
+          "text": "只看某平台界面颜色"
+        },
+        {
+          "id": "c",
+          "text": "只看某平台今日热度"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材比较平台时先问任务要解决什么问题、团队具备什么技术能力以及最终如何部署。只有这些条件明确，平台各自的定位和限制才有可比较的意义。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.1 平台化构建的兴起",
+            "5.1.2 低代码平台的选择"
+          ],
+          "lineStart": 25,
+          "lineEnd": 37,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch05.012",
+      "knowledgePointIds": [
+        "ha.ch05.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "邮件自动化中 AI 节点的角色是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "理解意图并选择可用工具，再交由流程完成回复"
+        },
+        {
+          "id": "b",
+          "text": "代替所有触发和输出节点"
+        },
+        {
+          "id": "c",
+          "text": "让每条邮件无需输入即自动生成"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "邮件到达由触发节点负责，AI Agent 负责解释内容并决定是否调用工具，输出节点再完成回复。把决策与触发、发送分开，才能看清各节点的职责。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.2 搭建智能邮件助手"
+          ],
+          "lineStart": 918,
+          "lineEnd": 930,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.3 构建 Agent 的私有知识库"
+          ],
+          "lineStart": 936,
+          "lineEnd": 948,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.3 构建 Agent 的私有知识库"
+          ],
+          "lineStart": 936,
+          "lineEnd": 948,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch05.001",
+      "knowledgePointIds": [
+        "ha.ch05.s01.kp01",
+        "ha.ch05.s02.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "团队希望让非程序员快速配置每日简报 Agent，同时保持步骤可调整。应怎样设计？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用低代码模块组织角色、数据源与生成步骤，并以工作流连接它们"
+        },
+        {
+          "id": "b",
+          "text": "只记录界面的视觉样式"
+        },
+        {
+          "id": "c",
+          "text": "把所有步骤写成不可调整的单次提示词"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "低代码节点把复杂调用封装为可组合能力，非程序员便能参与业务步骤设计。每日简报仍要分别规定角色、信息来源和生成顺序；工作流让这些步骤可以检查和调整，而单次提示词无法表达完整数据链。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.1 平台化构建的兴起",
+            "5.1.1 为何需要低代码平台"
+          ],
+          "lineStart": 14,
+          "lineEnd": 21,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.2 构建“每日AI简报”助手"
+          ],
+          "lineStart": 103,
+          "lineEnd": 115,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "业务人员需要参与简报的配置与调试。"
+    },
+    {
+      "id": "ha.qt.ch05.002",
+      "knowledgePointIds": [
+        "ha.ch05.s01.kp02",
+        "ha.ch05.s03.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "团队有隐私和模型替换要求，比较平台时应同时检查什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先核对业务目标与部署约束，再考察 Dify 的分层和模型接入方式"
+        },
+        {
+          "id": "b",
+          "text": "先比较宣传文案，再决定数据路径"
+        },
+        {
+          "id": "c",
+          "text": "只要界面相似，模型和部署方式可以忽略"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "场景的关键约束是私有数据和未来更换模型，因此应先用业务目标、技术背景与部署要求筛选方案。Dify 的分层与统一模型接入恰好对应这两项需求；仅凭外观无法判断数据和模型边界。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.1 平台化构建的兴起",
+            "5.1.2 低代码平台的选择"
+          ],
+          "lineStart": 25,
+          "lineEnd": 37,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.3 平台二：Dify",
+            "5.3.1 Dify 的介绍与生态"
+          ],
+          "lineStart": 321,
+          "lineEnd": 333,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "一个内部助手需要可控部署，未来可能切换模型。"
+    },
+    {
+      "id": "ha.qt.ch05.003",
+      "knowledgePointIds": [
+        "ha.ch05.s02.kp01",
+        "ha.ch05.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "要把简报中的外部资料变为可回答的领域知识，如何组合能力？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用 Coze 的插件或工作流取得信息，并按 FastGPT 的导入、分块、检索和生成链路组织知识问答"
+        },
+        {
+          "id": "b",
+          "text": "只把网页地址写进角色名称"
+        },
+        {
+          "id": "c",
+          "text": "让模型不接收资料也保证回答准确"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "简报案例中的插件或工作流先把外部资料带入任务，知识问答还需经过导入、分块、检索和生成。前者解决信息取得与编排，后者解决从领域资料中找到回答依据；省掉任一环节都不能保证有据可答。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.2 构建“每日AI简报”助手"
+          ],
+          "lineStart": 103,
+          "lineEnd": 115,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.4 平台三：FastGPT",
+            "5.4.1 FastGPT 介绍与核心功能"
+          ],
+          "lineStart": 714,
+          "lineEnd": 726,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "简报资料来自多个外部来源，用户还要追问其中的内容。"
+    },
+    {
+      "id": "ha.qt.ch05.004",
+      "knowledgePointIds": [
+        "ha.ch05.s02.kp02",
+        "ha.ch05.s05.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "团队希望在邮件到达时自动处理，同时保留对 Agent 行为的约束。哪种方案契合教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用 n8n 触发节点启动流程，并用提示词及模块约束 Agent 的任务和输出"
+        },
+        {
+          "id": "b",
+          "text": "让 AI 节点替代邮件触发器"
+        },
+        {
+          "id": "c",
+          "text": "仅规定界面操作顺序而不定义数据流"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "邮件到达是自动化的触发条件，n8n 用节点连接后续的 AI 处理与回复。Coze 案例说明还要通过角色和提示词约束 Agent 的任务、格式与行为；AI 节点本身不能替代触发或输出步骤。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.2 构建“每日AI简报”助手"
+          ],
+          "lineStart": 103,
+          "lineEnd": 115,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.1 Coze 的功能模块"
+          ],
+          "lineStart": 56,
+          "lineEnd": 68,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.3 Coze 的优势与局限性分析"
+          ],
+          "lineStart": 304,
+          "lineEnd": 316,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.1 n8n 的节点与工作流"
+          ],
+          "lineStart": 907,
+          "lineEnd": 917,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "支持邮箱会收到不同类型请求。"
+    },
+    {
+      "id": "ha.qt.ch05.005",
+      "knowledgePointIds": [
+        "ha.ch05.s03.kp01",
+        "ha.ch05.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "一个知识助手需要私有检索和多步处理，哪项设计最贴合教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "以 Dify 的 RAG 与工作流组织应用，并用 FastGPT 所示的知识链路检查分块和检索"
+        },
+        {
+          "id": "b",
+          "text": "只用不带资料的固定回答"
+        },
+        {
+          "id": "c",
+          "text": "只看图标样式推断检索质量"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "内部知识助手先要把资料纳入 RAG，并用工作流组织检索后的处理。FastGPT 的导入、分块、检索链路提示团队检查资料是否能被正确召回；没有相关片段，固定回答无法提供可追溯的领域依据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.3 平台二：Dify",
+            "5.3.1 Dify 的介绍与生态"
+          ],
+          "lineStart": 321,
+          "lineEnd": 333,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.4 平台三：FastGPT",
+            "5.4.2 构建\"智能投顾助手\""
+          ],
+          "lineStart": 767,
+          "lineEnd": 779,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "内部资料会持续增加，需要能检查回答依据。"
+    },
+    {
+      "id": "ha.qt.ch05.006",
+      "knowledgePointIds": [
+        "ha.ch05.s03.kp02",
+        "ha.ch05.s05.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "跨系统业务流程需要同时处理知识上下文和 AI 决策。应关注哪些机制？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dify 将 RAG、工作流和模型管理纳入开发链路"
+        },
+        {
+          "id": "b",
+          "text": "n8n 可把知识库和 AI 节点接入业务自动化"
+        },
+        {
+          "id": "c",
+          "text": "只看宣传标语决定系统架构"
+        },
+        {
+          "id": "d",
+          "text": "每个节点都可不定义输入输出"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "Dify 的正确点在于把 RAG、模型管理和工作流放进同一应用链路，便于组织知识上下文。n8n 的正确点在于把知识库、AI 决策接入触发与输出的自动化链；节点仍需明确输入输出，宣传用语不能替代架构设计。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.3 平台二：Dify",
+            "5.3.3 Dify 的优势与局限性分析"
+          ],
+          "lineStart": 692,
+          "lineEnd": 704,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.3 平台二：Dify",
+            "5.3.1 Dify 的介绍与生态"
+          ],
+          "lineStart": 321,
+          "lineEnd": 333,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.2 搭建智能邮件助手"
+          ],
+          "lineStart": 918,
+          "lineEnd": 930,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.3 构建 Agent 的私有知识库"
+          ],
+          "lineStart": 936,
+          "lineEnd": 948,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.3 构建 Agent 的私有知识库"
+          ],
+          "lineStart": 936,
+          "lineEnd": 948,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch05.007",
+      "knowledgePointIds": [
+        "ha.ch05.s04.kp01",
+        "ha.ch05.s01.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "比较知识问答与平台选型时，哪些判断符合教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "FastGPT 围绕数据导入、分块、检索、生成形成 RAG 链路"
+        },
+        {
+          "id": "b",
+          "text": "选型须结合核心需求、技术背景与项目目标"
+        },
+        {
+          "id": "c",
+          "text": "只凭插件数做技术选型"
+        },
+        {
+          "id": "d",
+          "text": "检索阶段与答案质量无关"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "FastGPT 的正确点是先处理资料，再检索片段支持生成；检索质量会影响回答依据。选型原则的正确点是把这一需求同团队背景和项目目标一起考虑；仅凭表面功能或忽略检索都无法判断适配性。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.4 平台三：FastGPT",
+            "5.4.1 FastGPT 介绍与核心功能"
+          ],
+          "lineStart": 714,
+          "lineEnd": 726,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.1 平台化构建的兴起",
+            "5.1.2 低代码平台的选择"
+          ],
+          "lineStart": 25,
+          "lineEnd": 37,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch05.008",
+      "knowledgePointIds": [
+        "ha.ch05.s04.kp02",
+        "ha.ch05.s02.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "Coze 与 FastGPT 的案例给出哪些可组合的做法？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Coze 用工作流、插件和知识库协同组织能力"
+        },
+        {
+          "id": "b",
+          "text": "FastGPT 用 Flow 与知识库组织领域助手"
+        },
+        {
+          "id": "c",
+          "text": "两个平台都只需记住当前按钮名"
+        },
+        {
+          "id": "d",
+          "text": "知识来源不必定义"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "Coze 的案例用插件取得外部信息、以工作流编排步骤，并可用知识库补充上下文。FastGPT 则围绕知识库和 Flow 组织领域问答；两项做法都要求先定义知识来源，不能把界面呈现当成能力设计。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.4 平台三：FastGPT",
+            "5.4.2 构建\"智能投顾助手\""
+          ],
+          "lineStart": 767,
+          "lineEnd": 779,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.2 构建“每日AI简报”助手"
+          ],
+          "lineStart": 103,
+          "lineEnd": 115,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.1 Coze 的功能模块"
+          ],
+          "lineStart": 56,
+          "lineEnd": 68,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.2 平台一：Coze（[coze.cn](https://www.coze.cn/home)）",
+            "5.2.3 Coze 的优势与局限性分析"
+          ],
+          "lineStart": 304,
+          "lineEnd": 316,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch05.009",
+      "knowledgePointIds": [
+        "ha.ch05.s05.kp01",
+        "ha.ch05.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "需要把 AI 接入邮件流程并可能替换模型，应如何看待系统边界？",
+      "options": [
+        {
+          "id": "a",
+          "text": "n8n 的触发、AI 决策和回复属于自动化流程；模型接入可参考 Dify 的统一接口思想"
+        },
+        {
+          "id": "b",
+          "text": "模型必须同时承担触发器与邮件输出"
+        },
+        {
+          "id": "c",
+          "text": "部署选择只依据界面截图"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "n8n 的邮件案例把到达事件、AI 决策和回复分给不同节点，说明 AI 只是流程中的处理环节。Dify 的统一模型接入说明模型服务可以与应用编排分离；换模型不意味着重写触发和发送流程。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.1 n8n 的节点与工作流"
+          ],
+          "lineStart": 907,
+          "lineEnd": 917,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.3 平台二：Dify",
+            "5.3.3 Dify 的优势与局限性分析"
+          ],
+          "lineStart": 692,
+          "lineEnd": 704,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.3 平台二：Dify",
+            "5.3.1 Dify 的介绍与生态"
+          ],
+          "lineStart": 321,
+          "lineEnd": 333,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch05.010",
+      "knowledgePointIds": [
+        "ha.ch05.s05.kp02",
+        "ha.ch05.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "从低代码抽象走向业务自动化，哪项概括正确？",
+      "options": [
+        {
+          "id": "a",
+          "text": "低代码模块减少重复实现；n8n 用节点连接触发、处理与输出"
+        },
+        {
+          "id": "b",
+          "text": "低代码意味着不需要设计工作流"
+        },
+        {
+          "id": "c",
+          "text": "节点只有展示作用，没有输入输出"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "低代码平台先把 API、状态等共性工作封装成模块，减少重复底层开发。n8n 再用有输入输出的节点连接触发、处理和回复，因此业务流程可以按步骤组织与调整。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.2 搭建智能邮件助手"
+          ],
+          "lineStart": 918,
+          "lineEnd": 930,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.3 构建 Agent 的私有知识库"
+          ],
+          "lineStart": 936,
+          "lineEnd": 948,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.5 平台四：n8n",
+            "5.5.3 构建 Agent 的私有知识库"
+          ],
+          "lineStart": 936,
+          "lineEnd": 948,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+          "sourceSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41",
+          "headingPath": [
+            "第五章 基于低代码平台的智能体搭建",
+            "5.1 平台化构建的兴起",
+            "5.1.1 为何需要低代码平台"
+          ],
+          "lineStart": 14,
+          "lineEnd": 21,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter5/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%E5%9F%BA%E4%BA%8E%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93%E6%90%AD%E5%BB%BA.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    }
+  ]
+}

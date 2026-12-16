@@ -1,0 +1,193 @@
+{
+  "sourceCommit": "72cb574ef188fbc1b0f5aacd95ae18f74137205f",
+  "sourceAsset": "app/src/main/assets/content/hello-agents/hello-agents-full-v3.0.json",
+  "sourceSha256": "7e4e8da59b21314198c77b798ad0db93dffcb339354078deb898253c17c4aad9",
+  "contentVersion": "3.0+5caceca4e4c9.p6-02e4-ch13-ch16",
+  "questions": [
+{
+      "id": "ha.q.ch07.009",
+      "knowledgePointIds": [
+        "ha.ch07.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“ReAct / Reflection / Plan-and-Solve 框架化差异”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "框架化保持机制差异，同时用一致的配置和历史接口暴露它们。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "ReAct 依观察决定下一步行动，Reflection 对已有输出做反馈修订，Plan-and-Solve 先列计划再执行。框架让这些范式共享配置和历史入口，但不会抹平各自的控制机制。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.2 ReActAgent"
+          ],
+          "lineStart": 958,
+          "lineEnd": 970,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.3 ReflectionAgent"
+          ],
+          "lineStart": 1092,
+          "lineEnd": 1104,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+          "sourceSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3",
+          "headingPath": [
+            "第七章 构建你的智能体框架",
+            "7.4 Agent范式的框架化实现",
+            "7.4.4 PlanAndSolveAgent"
+          ],
+          "lineStart": 1165,
+          "lineEnd": 1177,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+{
+      "id": "ha.q.ch09.012",
+      "knowledgePointIds": [
+        "ha.ch09.s06.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "维护助手跨天接手新模块，三种工具该怎样协作？",
+      "options": [
+        {
+          "id": "a",
+          "text": "TerminalTool 探索当前文件，NoteTool 留存进度，ContextBuilder 筛选本轮信息"
+        },
+        {
+          "id": "b",
+          "text": "每次加载全库并丢弃旧状态"
+        },
+        {
+          "id": "c",
+          "text": "只做摘要而不再查看当前代码"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材案例分别用即时探索解决文件体量、笔记解决跨会话状态、上下文构建解决本轮相关性。三层缺一会暴露不同问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.6 长程智能体实战：代码库维护助手"
+          ],
+          "lineStart": 2030,
+          "lineEnd": 2047,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+{
+      "id": "ha.q.ch01.007",
+      "knowledgePointIds": [
+        "ha.ch01.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "scenarioContext": "一个智能体刚通过天气 API 得到“明天有暴雨”的结果，但仍沿用之前的户外行程建议。",
+      "stem": "从 Agent Loop 角度看，最可能缺失或失效的是哪一步？",
+      "options": [
+        {
+          "id": "a",
+          "text": "把工具结果作为新的 Observation 反馈给下一轮推理"
+        },
+        {
+          "id": "b",
+          "text": "增加更多 UI 动画"
+        },
+        {
+          "id": "c",
+          "text": "把模型参数量调大"
+        },
+        {
+          "id": "d",
+          "text": "删除所有历史上下文"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "工具结果如果没有形成新的 Observation 并进入后续 Thought，智能体就无法根据环境变化修正计划。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter1/第一章 初识智能体.md",
+          "sourceSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f",
+          "headingPath": [
+            "第一章 初识智能体",
+            "1.2 智能体的构成与运行原理",
+            "1.2.2 智能体的运行机制"
+          ],
+          "lineStart": 177,
+          "lineEnd": 185,
+          "url": "https://github.com/jason131415/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P0",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 65
+    }
+  ]
+}

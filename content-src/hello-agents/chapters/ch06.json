@@ -1,0 +1,2153 @@
+{
+  "chapter": {
+    "id": "ha.ch06",
+    "title": "第六章 框架开发实践",
+    "order": 6,
+    "summary": "比较对话、消息、角色扮演与图状态机四种 Agent 系统组织方式。",
+    "sections": [
+      {
+        "id": "ha.ch06.s01",
+        "title": "从手动实现到框架开发",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch06.s01.kp01",
+            "title": "复用、解耦与状态管理",
+            "summary": "框架把 Agent 主循环、工具调用和日志等共性工作抽象为标准组件。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s01.kp01.card01",
+                "title": "复用、解耦与状态管理",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "框架把 Agent 主循环、工具调用和日志等共性工作抽象为标准组件。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "模型、工具和记忆分层有助于替换组件；长期运行还需管理上下文与多轮状态。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.1 从手动实现到框架开发",
+                  "6.1.1 为何需要智能体框架"
+                ],
+                "lineStart": 17,
+                "lineEnd": 26,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch06.s01.kp02",
+            "title": "框架选型：协作模型与控制需求",
+            "summary": "教材把 AutoGen、AgentScope、CAMEL 和 LangGraph 视为不同协作和控制路径。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch06.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s01.kp02.card01",
+                "title": "框架选型：协作模型与控制需求",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "教材把 AutoGen、AgentScope、CAMEL 和 LangGraph 视为不同协作和控制路径。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "选型应先明确对话协作、消息工程化、角色互动或显式流程控制哪个需求更关键。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.002",
+                  "ha.q.ch06.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.1 从手动实现到框架开发",
+                  "6.1.2 主流框架的选型与对比"
+                ],
+                "lineStart": 39,
+                "lineEnd": 45,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch06.s02",
+        "title": "AutoGen",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch06.s02.kp01",
+            "title": "对话驱动与角色协作",
+            "summary": "AutoGen 将任务映射为不同角色 Agent 的对话，回复进入共享对话上下文。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch06.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s02.kp01.card01",
+                "title": "对话驱动与角色协作",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "AutoGen 将任务映射为不同角色 Agent 的对话，回复进入共享对话上下文。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "角色可分担需求、实现和审查等工作；协作规则决定谁在何时发言。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.2 框架一：AutoGen",
+                  "6.2.1 AutoGen 的核心机制"
+                ],
+                "lineStart": 72,
+                "lineEnd": 84,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch06.s02.kp02",
+            "title": "Team / 顺序协作与 Human-in-the-loop",
+            "summary": "教材的 Team 示例让成员按预设顺序轮流发言，并设定轮次或终止条件。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch06.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s02.kp02.card01",
+                "title": "Team / 顺序协作与 Human-in-the-loop",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "教材的 Team 示例让成员按预设顺序轮流发言，并设定轮次或终止条件。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "用户代理可发起任务、传达人的意图和执行工具，从而把人工参与接入协作。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.004"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.2 框架一：AutoGen",
+                  "6.2.1 AutoGen 的核心机制"
+                ],
+                "lineStart": 77,
+                "lineEnd": 89,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.2 框架一：AutoGen",
+                  "6.2.1 AutoGen 的核心机制"
+                ],
+                "lineStart": 72,
+                "lineEnd": 84,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch06.s03",
+        "title": "AgentScope",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch06.s03.kp01",
+            "title": "消息驱动与异步解耦",
+            "summary": "AgentScope 把 Agent 交互抽象为消息的发送与接收，并通过组件分层组织系统。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch06.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s03.kp01.card01",
+                "title": "消息驱动与异步解耦",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "AgentScope 把 Agent 交互抽象为消息的发送与接收，并通过组件分层组织系统。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "异步执行让消息处理和外部等待解耦，适合多 Agent 的工程化协作。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.3 框架二：AgentScope",
+                  "6.3.1 AgentScope 的设计"
+                ],
+                "lineStart": 423,
+                "lineEnd": 435,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch06.s03.kp02",
+            "title": "MsgHub、生命周期与工程化",
+            "summary": "MsgHub 负责消息路由和状态管理，Pipeline 组织顺序或并发流程。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch06.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s03.kp02.card01",
+                "title": "MsgHub、生命周期与工程化",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "MsgHub 负责消息路由和状态管理，Pipeline 组织顺序或并发流程。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "基础组件、协作层及运行时共同支持可观测、部署和生命周期管理。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.006"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.3 框架二：AgentScope",
+                  "6.3.1 AgentScope 的设计"
+                ],
+                "lineStart": 419,
+                "lineEnd": 431,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.3 框架二：AgentScope"
+                ],
+                "lineStart": 400,
+                "lineEnd": 412,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch06.s04",
+        "title": "CAMEL",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch06.s04.kp01",
+            "title": "Role-Playing 协作",
+            "summary": "CAMEL 用互补角色让 AI 用户提出任务步骤、AI 助理执行和回应。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch06.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s04.kp01.card01",
+                "title": "Role-Playing 协作",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "CAMEL 用互补角色让 AI 用户提出任务步骤、AI 助理执行和回应。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "角色对话把跨领域任务拆成相互配合的需求与实施过程。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.4 框架三：CAMEL",
+                  "6.4.1 CAMEL 的自主协作"
+                ],
+                "lineStart": 714,
+                "lineEnd": 726,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch06.s04.kp02",
+            "title": "Inception Prompting 与协作边界",
+            "summary": "引导性提示在开始前定义各自角色、共同目标和沟通协议。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch06.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s04.kp02.card01",
+                "title": "Inception Prompting 与协作边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "引导性提示在开始前定义各自角色、共同目标和沟通协议。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "一步一事及完成标志等约束帮助双方保持方向、避免无效循环。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.4 框架三：CAMEL",
+                  "6.4.1 CAMEL 的自主协作"
+                ],
+                "lineStart": 725,
+                "lineEnd": 737,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch06.s05",
+        "title": "LangGraph",
+        "order": 5,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch06.s05.kp01",
+            "title": "State / Node / Edge",
+            "summary": "LangGraph 把执行表示为有向图；共享 State 保存历史与中间结果，Node 执行计算，Edge 决定跳转。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch06.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s05.kp01.card01",
+                "title": "State / Node / Edge",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "LangGraph 把执行表示为有向图；共享 State 保存历史与中间结果，Node 执行计算，Edge 决定跳转。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "节点读写共享状态，明确的边连接步骤，适合需要显式控制的流程。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.5 框架四：LangGraph",
+                  "6.5.1 LangGraph 的结构梳理"
+                ],
+                "lineStart": 947,
+                "lineEnd": 959,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch06.s05.kp02",
+            "title": "条件边、循环与可控性权衡",
+            "summary": "条件边按状态选择路径，循环可以支持反思、重试或回退。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch06.s05.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-06"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch06.s05.kp02.card01",
+                "title": "条件边、循环与可控性权衡",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "条件边按状态选择路径，循环可以支持反思、重试或回退。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "显式状态与路径提高可控性，但定义和调试节点、状态与边也增加前期工作。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch06.010",
+                  "ha.q.ch06.012"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.5 框架四：LangGraph",
+                  "6.5.3 LangGraph 的优势与局限性分析"
+                ],
+                "lineStart": 1278,
+                "lineEnd": 1287,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.5 框架四：LangGraph",
+                  "6.5.1 LangGraph 的结构梳理"
+                ],
+                "lineStart": 947,
+                "lineEnd": 959,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter6/第六章 框架开发实践.md",
+                "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+                "headingPath": [
+                  "第六章 框架开发实践",
+                  "6.5 框架四：LangGraph",
+                  "6.5.1 LangGraph 的结构梳理"
+                ],
+                "lineStart": 947,
+                "lineEnd": 959,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch06.001",
+      "ha.qt.ch06.002",
+      "ha.qt.ch06.003",
+      "ha.qt.ch06.004",
+      "ha.qt.ch06.005",
+      "ha.qt.ch06.006",
+      "ha.qt.ch06.007",
+      "ha.qt.ch06.008",
+      "ha.qt.ch06.009",
+      "ha.qt.ch06.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch06.001",
+      "knowledgePointIds": [
+        "ha.ch06.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“复用、解耦与状态管理”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "模型、工具和记忆分层有助于替换组件；长期运行还需管理上下文与多轮状态。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "框架将主循环、工具调用等重复工作抽成公共组件，模型、工具和记忆可以各自替换。长时运行还涉及历史与上下文，因而状态管理不能留给每个临时脚本重复处理。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.1 从手动实现到框架开发",
+            "6.1.1 为何需要智能体框架"
+          ],
+          "lineStart": 17,
+          "lineEnd": 26,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.002",
+      "knowledgePointIds": [
+        "ha.ch06.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“框架选型：协作模型与控制需求”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "选型应先明确对话协作、消息工程化、角色互动或显式流程控制哪个需求更关键。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材中的四种框架分别突出对话、消息、角色扮演和图控制。先确定任务要怎样协作、是否需要明确回退路径，才能判断哪种组织方式适合，而不是按版本排序。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.1 从手动实现到框架开发",
+            "6.1.2 主流框架的选型与对比"
+          ],
+          "lineStart": 39,
+          "lineEnd": 45,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.003",
+      "knowledgePointIds": [
+        "ha.ch06.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“对话驱动与角色协作”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "角色可分担需求、实现和审查等工作；协作规则决定谁在何时发言。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "AutoGen 把不同职责交给可对话的角色，任务进展体现在他们持续交换的消息中。角色分工和发言规则共同决定协作流程，单独给角色命名并不足以完成交接。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.2 框架一：AutoGen",
+            "6.2.1 AutoGen 的核心机制"
+          ],
+          "lineStart": 72,
+          "lineEnd": 84,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.004",
+      "knowledgePointIds": [
+        "ha.ch06.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“Team / 顺序协作与 Human-in-the-loop”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用户代理可发起任务、传达人的意图和执行工具，从而把人工参与接入协作。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Team 用成员顺序与终止条件管理多 Agent 发言；UserProxyAgent 则代表用户发起任务，并可把执行结果反馈给团队。两者分别解决协作次序和人的参与入口。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.2 框架一：AutoGen",
+            "6.2.1 AutoGen 的核心机制"
+          ],
+          "lineStart": 77,
+          "lineEnd": 89,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.2 框架一：AutoGen",
+            "6.2.1 AutoGen 的核心机制"
+          ],
+          "lineStart": 72,
+          "lineEnd": 84,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.005",
+      "knowledgePointIds": [
+        "ha.ch06.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“消息驱动与异步解耦”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "异步执行让消息处理和外部等待解耦，适合多 Agent 的工程化协作。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "AgentScope 先把交互统一为消息发送和接收，使参与者不必彼此直接调用。教材的基础设施还支持异步执行，外部响应等待期间可继续处理其他协作工作。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope",
+            "6.3.1 AgentScope 的设计"
+          ],
+          "lineStart": 423,
+          "lineEnd": 435,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope",
+            "6.3.1 AgentScope 的设计"
+          ],
+          "lineStart": 415,
+          "lineEnd": 421,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.006",
+      "knowledgePointIds": [
+        "ha.ch06.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“MsgHub、生命周期与工程化”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "基础组件、协作层及运行时共同支持可观测、部署和生命周期管理。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "MsgHub 在协作层负责消息路由和状态，Pipeline 负责顺序或并发编排。基础组件与运行时各有职责，所以消息协作能接入部署、观察和生命周期管理，而不只是一串对话文本。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope",
+            "6.3.1 AgentScope 的设计"
+          ],
+          "lineStart": 419,
+          "lineEnd": 431,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope"
+          ],
+          "lineStart": 400,
+          "lineEnd": 412,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.007",
+      "knowledgePointIds": [
+        "ha.ch06.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“Role-Playing 协作”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "角色对话把跨领域任务拆成相互配合的需求与实施过程。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "CAMEL 的两个角色拥有互补知识：一方提出领域需求和步骤，另一方据此实施。跨领域任务因此被转换为连续协作，而非让任意一个角色独自承担全部工作。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.4 框架三：CAMEL",
+            "6.4.1 CAMEL 的自主协作"
+          ],
+          "lineStart": 714,
+          "lineEnd": 726,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.008",
+      "knowledgePointIds": [
+        "ha.ch06.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“Inception Prompting 与协作边界”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "一步一事及完成标志等约束帮助双方保持方向、避免无效循环。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "引导性提示在协作开始前说明各自角色、共同目标和沟通协议。一次推进一个明确步骤并约定完成信号，可以减少角色偏离和无效往返。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.4 框架三：CAMEL",
+            "6.4.1 CAMEL 的自主协作"
+          ],
+          "lineStart": 725,
+          "lineEnd": 737,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.009",
+      "knowledgePointIds": [
+        "ha.ch06.s05.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“State / Node / Edge”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "节点读写共享状态，明确的边连接步骤，适合需要显式控制的流程。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "State 保存历史与中间结果，Node 读取并更新它，Edge 规定下一步去向。把数据和跳转关系显式化，开发者才能检查流程为何到达某个节点。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.010",
+      "knowledgePointIds": [
+        "ha.ch06.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "学习“条件边、循环与可控性权衡”时，哪项做法符合锁定教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "显式状态与路径提高可控性，但定义和调试节点、状态与边也增加前期工作。"
+        },
+        {
+          "id": "b",
+          "text": "只凭当前界面或版本号作判断"
+        },
+        {
+          "id": "c",
+          "text": "跳过任务目标与系统边界的分析"
+        },
+        {
+          "id": "d",
+          "text": "把模型输出当作无需验证的唯一事实"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "条件边会根据共享状态选择后继节点，必要时可指回前序节点形成修正循环。代价是要事先定义并调试状态、节点和跳转条件，所以可控性与实现工作量同时增加。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.3 LangGraph 的优势与局限性分析"
+          ],
+          "lineStart": 1278,
+          "lineEnd": 1287,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.011",
+      "knowledgePointIds": [
+        "ha.ch06.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "框架比较首先应确认什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "任务是更重对话协作还是流程控制"
+        },
+        {
+          "id": "b",
+          "text": "哪个安装命令最短"
+        },
+        {
+          "id": "c",
+          "text": "哪个版本号最新"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "四种框架展示的是不同的任务组织方法：对话与角色协作侧重互动，图结构侧重状态和路径控制。先识别项目真正需要哪种控制，再比较框架特性才有依据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.1 从手动实现到框架开发",
+            "6.1.2 主流框架的选型与对比"
+          ],
+          "lineStart": 39,
+          "lineEnd": 45,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.q.ch06.012",
+      "knowledgePointIds": [
+        "ha.ch06.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "条件边在图工作流中起什么作用？",
+      "options": [
+        {
+          "id": "a",
+          "text": "按状态决定后续节点并支持回退循环"
+        },
+        {
+          "id": "b",
+          "text": "让每个节点都不需要状态"
+        },
+        {
+          "id": "c",
+          "text": "保证任意任务都只运行一次"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "LangGraph 的条件边读取当前 State 并按判断选择后续节点，因此同一节点可以走不同分支。若分支指回先前步骤，就能形成重试或反思循环，而不局限于单向链。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.3 LangGraph 的优势与局限性分析"
+          ],
+          "lineStart": 1278,
+          "lineEnd": 1287,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch06.001",
+      "knowledgePointIds": [
+        "ha.ch06.s01.kp01",
+        "ha.ch06.s02.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "一个团队要减少 Agent 主循环重复实现，并让多个角色按顺序协作。如何安排？",
+      "options": [
+        {
+          "id": "a",
+          "text": "复用框架的共性组件，再用 AutoGen 的对话角色和 Team 顺序规则协调工作"
+        },
+        {
+          "id": "b",
+          "text": "为每个角色重写状态和工具基础设施"
+        },
+        {
+          "id": "c",
+          "text": "只按框架最新版本号决定交接"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "框架把 Agent 主循环和工具等共性能力封装起来，团队便无需为每个角色重写底层。AutoGen 再把需求、实现和审查分给可对话的角色，Team 的顺序规则负责交接；版本标签不能替代协作设计。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.1 从手动实现到框架开发",
+            "6.1.1 为何需要智能体框架"
+          ],
+          "lineStart": 17,
+          "lineEnd": 26,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.2 框架一：AutoGen",
+            "6.2.1 AutoGen 的核心机制"
+          ],
+          "lineStart": 72,
+          "lineEnd": 84,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "产品、开发和审查角色要轮流处理同一任务。"
+    },
+    {
+      "id": "ha.qt.ch06.002",
+      "knowledgePointIds": [
+        "ha.ch06.s01.kp02",
+        "ha.ch06.s03.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "选型时特别重视消息路由和长期运行状态，哪项判断合适？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先确定工程化控制需求，再考察 AgentScope 的消息驱动与异步解耦"
+        },
+        {
+          "id": "b",
+          "text": "把每个消息当作无状态字符串"
+        },
+        {
+          "id": "c",
+          "text": "只比较包安装命令长度"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "场景要求的是消息路由与长期状态，因此选型要先看工程化控制需求。AgentScope 将交互建模为消息发送和接收，并由基础设施支持异步与状态管理；只比较安装细节无法回答这些运行问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.1 从手动实现到框架开发",
+            "6.1.2 主流框架的选型与对比"
+          ],
+          "lineStart": 39,
+          "lineEnd": 45,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope",
+            "6.3.1 AgentScope 的设计"
+          ],
+          "lineStart": 423,
+          "lineEnd": 435,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope",
+            "6.3.1 AgentScope 的设计"
+          ],
+          "lineStart": 415,
+          "lineEnd": 421,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "服务需要处理大量 Agent 消息和外部等待。"
+    },
+    {
+      "id": "ha.qt.ch06.003",
+      "knowledgePointIds": [
+        "ha.ch06.s02.kp01",
+        "ha.ch06.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "AutoGen 团队遇到一项跨领域任务，如何引入 CAMEL 的思路？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保留对话协作的角色分工，并用互补角色明确需求提出者和执行者"
+        },
+        {
+          "id": "b",
+          "text": "让所有角色承担完全相同的任务"
+        },
+        {
+          "id": "c",
+          "text": "省略角色目标并只设置最大轮数"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "AutoGen 的对话规则可安排角色轮流发言，CAMEL 则强调给互补角色明确的任务目标。跨领域问题需要把提出需求与执行方案区分开，两个相同职责的角色不会带来这种互补。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.2 框架一：AutoGen",
+            "6.2.1 AutoGen 的核心机制"
+          ],
+          "lineStart": 72,
+          "lineEnd": 84,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.4 框架三：CAMEL",
+            "6.4.1 CAMEL 的自主协作"
+          ],
+          "lineStart": 714,
+          "lineEnd": 726,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "任务同时需要领域知识和具体实施。"
+    },
+    {
+      "id": "ha.qt.ch06.004",
+      "knowledgePointIds": [
+        "ha.ch06.s02.kp02",
+        "ha.ch06.s05.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "一个顺序协作流程需要失败后回退，哪种设计同时利用两章机制？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用 Team 组织角色发言，用 LangGraph 的条件边和状态表达回退路径"
+        },
+        {
+          "id": "b",
+          "text": "只增加对话轮数而不记录失败状态"
+        },
+        {
+          "id": "c",
+          "text": "把节点间跳转写成不可检查的隐式规则"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Team 的顺序规则解决谁接着发言，但失败后的去向还需显式判断。LangGraph 用 State 保存结果，再用条件边选择回退节点；仅增加对话轮次无法表达可检查的恢复路径。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.2 框架一：AutoGen",
+            "6.2.1 AutoGen 的核心机制"
+          ],
+          "lineStart": 77,
+          "lineEnd": 89,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.2 框架一：AutoGen",
+            "6.2.1 AutoGen 的核心机制"
+          ],
+          "lineStart": 72,
+          "lineEnd": 84,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "角色按顺序工作，但某一步失败时要回到前一步。"
+    },
+    {
+      "id": "ha.qt.ch06.005",
+      "knowledgePointIds": [
+        "ha.ch06.s03.kp01",
+        "ha.ch06.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "消息中心协作与角色提示可以怎样配合？",
+      "options": [
+        {
+          "id": "a",
+          "text": "让 AgentScope 的 MsgHub 管理消息路由，并用 CAMEL 的角色目标约束参与者行为"
+        },
+        {
+          "id": "b",
+          "text": "把消息路由与任务目标都留空"
+        },
+        {
+          "id": "c",
+          "text": "认为角色提示会自动替代运行时消息管理"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "AgentScope 的 MsgHub 管消息路由与协作状态，解决信息怎样送到参与者。CAMEL 的引导性提示规定角色、共同目标和沟通边界，解决参与者收到信息后怎样合作；两层职责不能互相替代。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope",
+            "6.3.1 AgentScope 的设计"
+          ],
+          "lineStart": 423,
+          "lineEnd": 435,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.4 框架三：CAMEL",
+            "6.4.1 CAMEL 的自主协作"
+          ],
+          "lineStart": 725,
+          "lineEnd": 737,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "多个角色在一个可观测的系统中交换任务信息。"
+    },
+    {
+      "id": "ha.qt.ch06.006",
+      "knowledgePointIds": [
+        "ha.ch06.s03.kp02",
+        "ha.ch06.s05.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "比较 AgentScope 和 LangGraph，哪些判断源自教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "AgentScope 的协作层包含 MsgHub 和 Pipeline"
+        },
+        {
+          "id": "b",
+          "text": "LangGraph 用条件边和循环表达可控回退"
+        },
+        {
+          "id": "c",
+          "text": "消息中心等于图的全局状态"
+        },
+        {
+          "id": "d",
+          "text": "两个框架都只靠单轮提示词完成控制"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "AgentScope 的 MsgHub 和 Pipeline 分别组织消息与协作流程；LangGraph 的条件边按 State 选择路径并可构成循环。前者强调消息工程化，后者强调显式流程控制；把消息中心当作共享状态图会混淆两种机制。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope",
+            "6.3.1 AgentScope 的设计"
+          ],
+          "lineStart": 419,
+          "lineEnd": 431,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope"
+          ],
+          "lineStart": 400,
+          "lineEnd": 412,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.3 LangGraph 的优势与局限性分析"
+          ],
+          "lineStart": 1278,
+          "lineEnd": 1287,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch06.007",
+      "knowledgePointIds": [
+        "ha.ch06.s04.kp01",
+        "ha.ch06.s01.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "CAMEL 角色互动和框架选型之间，哪些判断成立？",
+      "options": [
+        {
+          "id": "a",
+          "text": "CAMEL 用互补角色把需求与执行形成对话"
+        },
+        {
+          "id": "b",
+          "text": "选型需看协作方式与流程控制需求"
+        },
+        {
+          "id": "c",
+          "text": "角色扮演使沟通协议没有必要"
+        },
+        {
+          "id": "d",
+          "text": "选型只看版本号是否最新"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "CAMEL 用互补角色让需求提出者与执行者持续对话，这是角色扮演成立的原因。是否采用它仍要看项目更需要这种互动，还是更严格的流程控制；只看版本信息并不能回答协作需求。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.4 框架三：CAMEL",
+            "6.4.1 CAMEL 的自主协作"
+          ],
+          "lineStart": 714,
+          "lineEnd": 726,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.1 从手动实现到框架开发",
+            "6.1.2 主流框架的选型与对比"
+          ],
+          "lineStart": 39,
+          "lineEnd": 45,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch06.008",
+      "knowledgePointIds": [
+        "ha.ch06.s04.kp02",
+        "ha.ch06.s02.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "将引导性提示与团队协作结合时，哪些规则有助于推进任务？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inception Prompting 明确共同目标和沟通边界"
+        },
+        {
+          "id": "b",
+          "text": "AutoGen Team 可定义发言顺序与终止条件"
+        },
+        {
+          "id": "c",
+          "text": "无限循环比终止条件更可靠"
+        },
+        {
+          "id": "d",
+          "text": "两个 Agent 无需知道各自角色"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "Inception Prompting 先固定角色、目标和沟通协议，减少对话偏离。AutoGen Team 再通过发言顺序和终止条件管理协作节奏；没有边界与停止条件，轮流发言也可能无效循环。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.4 框架三：CAMEL",
+            "6.4.1 CAMEL 的自主协作"
+          ],
+          "lineStart": 725,
+          "lineEnd": 737,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.2 框架一：AutoGen",
+            "6.2.1 AutoGen 的核心机制"
+          ],
+          "lineStart": 77,
+          "lineEnd": 89,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.2 框架一：AutoGen",
+            "6.2.1 AutoGen 的核心机制"
+          ],
+          "lineStart": 72,
+          "lineEnd": 84,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch06.009",
+      "knowledgePointIds": [
+        "ha.ch06.s05.kp01",
+        "ha.ch06.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "图工作流出现工具执行失败时，如何同时管理架构与状态？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用状态记录中间结果，并以条件边决定回退；框架的解耦组件有助于独立处理工具层"
+        },
+        {
+          "id": "b",
+          "text": "只重启整个应用且不记录状态"
+        },
+        {
+          "id": "c",
+          "text": "状态应保存在不可见的界面位置"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "图工作流可以把工具结果写入 State，执行失败时再由条件边选择回退路径。框架把工具与其他组件解耦，便于单独处理工具问题；不记录失败状态就无法根据结果决定下一步。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope",
+            "6.3.1 AgentScope 的设计"
+          ],
+          "lineStart": 419,
+          "lineEnd": 431,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope"
+          ],
+          "lineStart": 400,
+          "lineEnd": 412,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.3 框架二：AgentScope",
+            "6.3.1 AgentScope 的设计"
+          ],
+          "lineStart": 415,
+          "lineEnd": 421,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch06.010",
+      "knowledgePointIds": [
+        "ha.ch06.s05.kp02",
+        "ha.ch06.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "当需求从固定脚本变为复杂流程，哪项权衡合理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "框架复用共性逻辑；LangGraph 的显式节点与边增强控制，但增加设计工作"
+        },
+        {
+          "id": "b",
+          "text": "复杂流程仍不需要状态管理"
+        },
+        {
+          "id": "c",
+          "text": "图结构保证完全没有调试成本"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "固定脚本变复杂后，框架复用主循环、状态与工具等共性能力，避免重复实现。LangGraph 的节点和边让执行路径更可控，但这些状态与跳转也要被设计和调试，不能视作零成本。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.3 LangGraph 的优势与局限性分析"
+          ],
+          "lineStart": 1278,
+          "lineEnd": 1287,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.5 框架四：LangGraph",
+            "6.5.1 LangGraph 的结构梳理"
+          ],
+          "lineStart": 947,
+          "lineEnd": 959,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter6/第六章 框架开发实践.md",
+          "sourceSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74",
+          "headingPath": [
+            "第六章 框架开发实践",
+            "6.1 从手动实现到框架开发",
+            "6.1.1 为何需要智能体框架"
+          ],
+          "lineStart": 17,
+          "lineEnd": 26,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    }
+  ]
+}

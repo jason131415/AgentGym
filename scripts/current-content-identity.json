@@ -1,0 +1,19 @@
+{
+  "contentVersion": "4.0-beginner-full.2",
+  "canonical": "063223a059aa28cd1ad6f0921c8736a96bd72cbb5580eac2cd66274fd43cb805",
+  "rawSha256": "a87ee13dcb82e6c763cc9e2c573db0a8a97b64db06d7c654cbd0fcc01466145d",
+  "pilotRawSha256": "110d7f701ad857c2b211734e6ec643521c3eef4099f27ccf8ee7ebb75c82f67b",
+  "counts": {
+    "chapters": 16,
+    "sections": 78,
+    "knowledgePoints": 176,
+    "questions": 352,
+    "pathUnits": 14,
+    "terms": 322
+  },
+  "assets": {
+    "assets/content/hello-agents/beginner-full-v1.0.json": "a87ee13dcb82e6c763cc9e2c573db0a8a97b64db06d7c654cbd0fcc01466145d",
+    "assets/content/beginner/beginner-terms.json": "b00a07928f682d14e70bc9dcc5ef785432f188856f1330b24703fea464249c73",
+    "assets/content/beginner/learning-path.json": "e024b317ee22c4fa36d1eedafa4eba0de08347055ca0e6390d90b4698232aa35"
+  }
+}

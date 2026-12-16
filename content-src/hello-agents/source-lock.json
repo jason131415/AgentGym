@@ -1,0 +1,12 @@
+{
+  "repository": "jason131415/hello-agents",
+  "remoteUrl": "https://github.com/jason131415/hello-agents",
+  "commitSha": "0a33789e7e2b9f1bb033dfacf792923566ee8b3b",
+  "files": [
+    {
+      "chapterId": "ha.ch01",
+      "path": "docs/chapter1/第一章 初识智能体.md",
+      "blobSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f"
+    }
+  ]
+}

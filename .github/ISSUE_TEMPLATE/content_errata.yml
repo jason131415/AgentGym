@@ -1,0 +1,34 @@
+name: 课程内容 / 题目勘误
+description: 反馈课程正文、学习路径、术语表或练习题解析中的错误与歧义
+title: "[Content] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢帮助改进课程与题库质量！请写明具体位置与建议修改方向。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型
+      options:
+        - 知识点正文错误 / 表述不清
+        - 练习题干或正确答案有误
+        - 干扰项误解解析不准确
+        - 术语表解释或出处有误
+        - 推荐学习路径顺序建议
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 所在章节 / 知识点 / 术语
+      placeholder: 例如 第 3 章 / ReAct 模式 / 题 2
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 问题描述与建议修正
+      placeholder: 请描述原文内容、存在的问题以及你认为更准确的写法。
+    validations:
+      required: true

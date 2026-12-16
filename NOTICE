@@ -1,0 +1,20 @@
+AgentGym
+Copyright 2026 Jason (jason131415)
+
+This product includes software developed by the AgentGym author(s)
+(https://github.com/jason131415/AgentGym).
+
+Dual-License Boundary
+---------------------
+1. Application source code, build scripts, and tooling are licensed under
+   the Apache License, Version 2.0 (see LICENSE).
+
+2. Bundled educational course content, practice questions, learning paths,
+   and glossaries (including files under `content-src/`,
+   `app/src/main/assets/content/`, and sample course packs) are adapted from
+   the open-source Hello-Agents project by Datawhale contributors
+   (https://github.com/datawhalechina/hello-agents) and are NOT covered by
+   the Apache-2.0 license. They are licensed under the Creative Commons
+   Attribution-NonCommercial-ShareAlike 4.0 International License
+   (CC BY-NC-SA 4.0). See CONTENT-LICENSE.md and docs/content-attribution.md
+   for full attribution and terms.

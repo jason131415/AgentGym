@@ -1,0 +1,200 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, Unit Test & Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python version
+        run: python --version
+
+      - name: Content producer tests
+        run: python -m unittest discover -s tools/content_pipeline/tests
+
+      - name: Content release lint
+        run: python tools/content_pipeline/pipeline.py lint --manifest content-src/hello-agents/manifest.json
+
+      - name: Ch1 Golden build
+        run: python tools/content_pipeline/pipeline.py build --manifest content-src/hello-agents/manifest.json --out build/content/hello-agents-golden.json
+
+      - name: Verify Ch1 Golden asset
+        run: python tools/content_pipeline/pipeline.py verify --manifest content-src/hello-agents/manifest.json --asset app/src/main/assets/content/hello-agents/hello-agents-ch01-v1.1.json
+
+      - name: Final2 producer tests
+        run: python -m unittest discover -s tools/content_final2/tests -v
+
+      - name: Verify current beginner course, quality and exact runtime bytes
+        run: python scripts/verify-current-content.py --out build/content/beginner-full-v1.0.json
+
+      - name: Verify historical v1.2.0 Final2 frozen identity
+        run: python scripts/verify-historical-final2.py --out build/content/historical-final2.json
+
+      - name: Content and artifact contract tests
+        run: python -m unittest discover -s scripts/tests -v
+
+      - name: Batch A snapshot lint and build
+        run: |
+          python tools/content_pipeline/pipeline.py lint --manifest content-src/hello-agents/manifest-p4-03a.json
+          python tools/content_pipeline/pipeline.py build --manifest content-src/hello-agents/manifest-p4-03a.json --out build/content/hello-agents-p4-03a.json
+
+      - name: Batch B snapshot lint and build
+        run: |
+          python tools/content_pipeline/pipeline.py lint --manifest content-src/hello-agents/manifest-p4-03b.json
+          python tools/content_pipeline/pipeline.py build --manifest content-src/hello-agents/manifest-p4-03b.json --out build/content/hello-agents-p4-03b.json
+
+      - name: Batch C snapshot lint and build
+        run: |
+          python tools/content_pipeline/pipeline.py lint --manifest content-src/hello-agents/manifest-p4-03c.json
+          python tools/content_pipeline/pipeline.py build --manifest content-src/hello-agents/manifest-p4-03c.json --out build/content/hello-agents-p4-03c.json
+
+      - name: Batch D snapshot lint and build
+        run: |
+          python tools/content_pipeline/pipeline.py lint --manifest content-src/hello-agents/manifest-p4-03d.json
+          python tools/content_pipeline/pipeline.py build --manifest content-src/hello-agents/manifest-p4-03d.json --out build/content/hello-agents-p4-03d.json
+
+      - name: Batch E snapshot lint and build
+        run: |
+          python tools/content_pipeline/pipeline.py lint --manifest content-src/hello-agents/manifest-p4-03e.json
+          python tools/content_pipeline/pipeline.py build --manifest content-src/hello-agents/manifest-p4-03e.json --out build/content/hello-agents-p4-03e.json
+
+      - name: Final Batch F lint
+        run: python tools/content_pipeline/pipeline.py lint --manifest content-src/hello-agents/manifest-p4-03f.json
+
+      - name: Final Batch F deterministic build
+        run: |
+          python tools/content_pipeline/pipeline.py build --manifest content-src/hello-agents/manifest-p4-03f.json --out build/content/hello-agents-full.json
+          cp build/content/hello-agents-full.json build/content/hello-agents-full-first.json
+          python tools/content_pipeline/pipeline.py build --manifest content-src/hello-agents/manifest-p4-03f.json --out build/content/hello-agents-full.json
+          cmp build/content/hello-agents-full-first.json build/content/hello-agents-full.json
+          python tools/content_pipeline/pipeline.py verify --manifest content-src/hello-agents/manifest-p4-03f.json --asset build/content/hello-agents-full.json
+
+      - name: Checkout pinned Ch1 Golden source
+        uses: actions/checkout@v4
+        with:
+          repository: jason131415/hello-agents
+          ref: 0a33789e7e2b9f1bb033dfacf792923566ee8b3b
+          path: build/source/hello-agents-golden
+          sparse-checkout: docs/chapter1
+
+      - name: Verify Ch1 Golden source
+        run: python tools/content_pipeline/pipeline.py verify-source --manifest content-src/hello-agents/manifest.json --source-root build/source/hello-agents-golden
+
+      - name: Checkout pinned Hello-Agents source
+        uses: actions/checkout@v4
+        with:
+          repository: jason131415/hello-agents
+          ref: 5caceca4e4c9a3d25cd14627881436953f4d6912
+          path: build/source/hello-agents
+          sparse-checkout: |
+            docs/chapter1
+            docs/chapter2
+            docs/chapter3
+            docs/chapter4
+            docs/chapter5
+            docs/chapter6
+            docs/chapter7
+            docs/chapter8
+            docs/chapter9
+            docs/chapter10
+            docs/chapter11
+            docs/chapter12
+            docs/chapter13
+            docs/chapter14
+            docs/chapter15
+            docs/chapter16
+
+      - name: Verify Batch A source
+        run: python tools/content_pipeline/pipeline.py verify-source --manifest content-src/hello-agents/manifest-p4-03a.json --source-root build/source/hello-agents
+
+      - name: Verify Batch B source
+        run: python tools/content_pipeline/pipeline.py verify-source --manifest content-src/hello-agents/manifest-p4-03b.json --source-root build/source/hello-agents
+
+      - name: Verify Batch C source
+        run: python tools/content_pipeline/pipeline.py verify-source --manifest content-src/hello-agents/manifest-p4-03c.json --source-root build/source/hello-agents
+
+      - name: Verify Batch D source
+        run: python tools/content_pipeline/pipeline.py verify-source --manifest content-src/hello-agents/manifest-p4-03d.json --source-root build/source/hello-agents
+
+      - name: Verify Batch E source
+        run: python tools/content_pipeline/pipeline.py verify-source --manifest content-src/hello-agents/manifest-p4-03e.json --source-root build/source/hello-agents
+
+      - name: Verify Batch F source
+        run: python tools/content_pipeline/pipeline.py verify-source --manifest content-src/hello-agents/manifest-p4-03f.json --source-root build/source/hello-agents
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Validates gradle-wrapper.jar against gradle-wrapper.properties and
+      # enables a Gradle build cache.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests (testDebugUnitTest)
+        run: ./gradlew testDebugUnitTest --console=plain
+
+      - name: Lint (lintDebug)
+        run: ./gradlew lintDebug --console=plain
+
+      - name: Assemble debug APK (assembleDebug)
+        run: ./gradlew assembleDebug --console=plain
+
+      # P5-01B2A: ordinary CI has no production signing env and keeps the
+      # unsigned release build. No APK publishing to a store, no
+      # GitHub Release, no tag.
+      - name: Lint (lintRelease)
+        run: ./gradlew lintRelease --console=plain
+
+      - name: Assemble release APK (assembleRelease)
+        run: ./gradlew assembleRelease --console=plain
+
+      # Final packaging: dist artifacts + SHA-256 + metadata (pwsh cross-platform).
+      - name: Package final artifacts (package-rc.ps1)
+        run: pwsh -File scripts/package-rc.ps1
+
+      # Static final verification: badging / permissions / allowBackup / launcher /
+      # embedded Full Course asset SHA-256 on both APKs. Expected version comes
+      # from app/build.gradle.kts, just as in package-rc.ps1.
+      - name: Verify final unsigned artifacts (verify-rc-artifacts.ps1)
+        run: pwsh -File scripts/verify-rc-artifacts.ps1
+
+      # CI artifact only — never a GitHub Release.
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentgym-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload release-unsigned APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentgym-release-unsigned-apk
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload final dist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentgym-rc-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

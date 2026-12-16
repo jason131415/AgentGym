@@ -1,0 +1,81 @@
+{
+  "task": "P6-02G-FINAL-2-CONTENT-CLOSURE",
+  "parentRawSha256": "f1743e8cec5c0717bf99ea940b07ae8975ebb1a092ce060391b169e9a4cd9df0",
+  "parentCanonicalSha256": "3f6aa3946a16c46307ef5d7a51c7295308244a76a263f8943a116b333e1349a2",
+  "contentVersion": "3.0+5caceca4e4c9.p6-02g-final2-closure1",
+  "rows": [
+    {
+      "knowledgePointId": "ha.ch05.s02.kp01",
+      "cardId": "ha.ch05.s02.kp01.card01",
+      "oldBlockCount": 14,
+      "N": 2,
+      "originKind": "original_teaching",
+      "supportingRefIndexes": [],
+      "resultNature": "hypothetical_records_and_expected_editorial_result_not_news_or_service_run",
+      "appendedBlocks": [
+        {
+          "type": "paragraph",
+          "text": "补充004与013的五条记录到两件事推演。以下记录全部是AgentGym自编教学数据，不是真实新闻。有效窗口是假设的2026年10月14日00:00至24:00（Asia/Shanghai）。核验原始链接后，R2与R3均确认转载R1所报道的E01，不是仅凭标题相似把三条合并。其余两条分别属于独立事件E02和过期事件E03；这份完整输入说明旧例中得到两件事的具体条件。"
+        },
+        {
+          "type": "table",
+          "headers": ["记录", "事件与来源关系", "时效", "本例处理"],
+          "rows": [
+            ["R1", "E01原稿；原始链接S1", "10月14日09:00，有效", "保留为E01主记录"],
+            ["R2", "E01转载；链接回指R1/S1", "10月14日09:20，有效", "归并E01，留转载关联"],
+            ["R3", "E01转载；链接回指R1/S1", "10月14日10:00，有效", "归并E01，留转载关联"],
+            ["R4", "E02独立原稿；链接S2", "10月14日11:00，有效", "保留为E02主记录"],
+            ["R5", "E03独立原稿；链接S3", "10月13日15:00，过期", "排除并保留原因"]
+          ]
+        },
+        {
+          "type": "numbered_list",
+          "items": [
+            "先按同一窗口筛时效：R5不属于教学日，排除后还剩R1、R2、R3、R4四条记录；去旧不改变另外四条的来源身份。",
+            "再按已核验事件关系去重：E01的三条输入归并为以R1/S1为主、关联R2和R3的一个事件；R4/S2代表独立E02。因此四条有效记录只对应E01、E02两件有效事件。",
+            "最后编辑两件事：简报的actual_event_count为2，分别回指S1与S2，并附覆盖窗口和归并/排除记录。五条采集回执、四条时效合格记录和两件可编辑事件是三种计数，不能互换。",
+            "若R2/R3与R1的事件关联没有证据，应保留待核关联，不能照抄2件事；若R5其实在窗口内，则重新计算有效事件数。发布仍是独立授权动作，来源不齐或事件冲突时交付缺口，不为凑头条补造内容。"
+          ]
+        }
+      ]
+    },
+    {
+      "knowledgePointId": "ha.ch12.s02.kp03",
+      "cardId": "ha.ch12.s02.kp03.card01",
+      "oldBlockCount": 17,
+      "N": 2,
+      "originKind": "original_teaching",
+      "supportingRefIndexes": [],
+      "resultNature": "hypothetical_counts_with_offline_pure_function_check_not_model_benchmark_run",
+      "appendedBlocks": [
+        {
+          "type": "paragraph",
+          "text": "补充015与016的计数契约。total始终是版本固定的全部样本数；本例每个样本恰好属于pass、fail或not_run，三者互斥且相加等于total。pass是实际执行并按固定量表通过，fail是实际执行后未通过，not_run是尚未执行，不能将已执行失败改名后排除。016中“验收分母之外”仅说明not_run不进入已执行准确率的分母；它始终留在total、执行覆盖率和整体验收范围内。缺少有效执行/评价回执时不能给成功，也不能强塞进这份三态统计，应先明确未评价范围并停止整体验收。"
+        },
+        {
+          "type": "table",
+          "headers": ["字段或状态", "定义", "教学示例"],
+          "rows": [
+            ["total", "冻结样本总数，不删未执行项", "20"],
+            ["pass", "实际执行且通过", "12"],
+            ["fail", "实际执行且未通过", "4"],
+            ["not_run", "未执行，逐项保留原因", "4"],
+            ["executed", "pass + fail", "16"],
+            ["已执行准确率", "pass / executed；executed=0时未定义", "12/16=75%"],
+            ["执行覆盖率", "executed / total", "16/20=80%"],
+            ["整体验收", "本例要求全部执行且全部通过", "未接受：4失败、4未执行"]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def evaluation_summary(total, passed, failed, not_run):\n    if any(type(x) is not int or x < 0 for x in (total, passed, failed, not_run)):\n        raise ValueError(\"counts must be nonnegative integers\")\n    if total == 0 or passed + failed + not_run != total:\n        raise ValueError(\"positive total and complete partition required\")\n    executed = passed + failed\n    accuracy = passed / executed if executed else None\n    coverage = executed / total\n    execution = \"COMPLETE\" if not_run == 0 else \"INCOMPLETE\"\n    quality = \"FAIL\" if failed else (\"PASS\" if executed else \"NOT_EVALUATED\")\n    accepted = not_run == 0 and failed == 0\n    return {\"total\": total, \"pass\": passed, \"fail\": failed, \"not_run\": not_run,\n            \"executed\": executed, \"executed_accuracy\": accuracy,\n            \"execution_coverage\": coverage, \"execution\": execution,\n            \"observed_quality\": quality, \"overall_accepted\": accepted}"
+        },
+        {
+          "type": "paragraph",
+          "text": "此纯函数使用Python内置类型，输入为已按上述定义核实的计数，输出为两个不同分母的指标及分开的执行/质量/整体状态。20/12/4/4的结果是已执行准确率75%、覆盖率80%、execution=INCOMPLETE、observed_quality=FAIL、overall_accepted=False；不能写整体75%通过。若20项全部未执行，准确率为None而非0%或100%，覆盖率0且整体未接受；若部分已执行全通过但仍有未执行项，局部准确率可为100%，整体仍未接受。本例“全部执行且全部通过”是明确的教学验收假设，不新增AgentGym门槛；真实基准如有其他标准须先冻结并明示，不能为当前候选临时换分母。纯函数可离线检查，但不是新的模型基准执行；各类别都要分别保留total、pass、fail、not_run，固定权重/总体指标也不得掩盖不应调用组的关键回归。"
+        }
+      ]
+    }
+  ]
+}

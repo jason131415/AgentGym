@@ -1,0 +1,2112 @@
+{
+  "chapter": {
+    "id": "ha.ch16",
+    "title": "第十六章 毕业设计：构建属于你的多智能体应用",
+    "order": 16,
+    "summary": "完成问题明确、可复现且可审阅的智能体项目。",
+    "sections": [
+      {
+        "id": "ha.ch16.s01",
+        "title": "毕业设计的意义",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch16.s01.kp01",
+            "title": "从知识走向可交付系统",
+            "summary": "毕业设计把理论应用到真实问题、设计、实现和验证。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s01.kp01.card01",
+                "title": "从知识走向可交付系统",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "毕业设计把理论应用到真实问题、设计、实现和验证。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "成果应能运行并有测试和文档；只展示零散知识点不能证明端到端交付能力。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "围绕明确问题完成可运行、可验证的系统闭环。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.1 毕业设计的意义",
+                  "16.1.1 为什么要做毕业设计"
+                ],
+                "lineStart": 9,
+                "lineEnd": 16,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch16.s01.kp02",
+            "title": "可复现交付物",
+            "summary": "完整项目需要实现、依赖、配置说明、使用说明与示例。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s01.kp02.card01",
+                "title": "可复现交付物",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "完整项目需要实现、依赖、配置说明、使用说明与示例。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "接手者应能在合理环境中复现运行与结果，而不依赖作者口头指导。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "交付代码同时写清安装、配置、运行和示例。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.002"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.1 毕业设计的意义",
+                  "16.1.2 毕业设计的形式"
+                ],
+                "lineStart": 17,
+                "lineEnd": 32,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch16.s02",
+        "title": "项目选题指南",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch16.s02.kp01",
+            "title": "问题优先的选题",
+            "summary": "先明确用户、真实问题和成功结果，再选择技术。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s02.kp01.card01",
+                "title": "问题优先的选题",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "先明确用户、真实问题和成功结果，再选择技术。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "技术是解决问题的手段；为展示学过的工具而强行堆功能会模糊项目目标。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "用用户场景与成功标准筛选选题。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.2 项目选题指南"
+                ],
+                "lineStart": 35,
+                "lineEnd": 77,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch16.s02.kp02",
+            "title": "控制范围与可完成性",
+            "summary": "项目应有核心场景、可控范围和端到端演示。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s02.kp02.card01",
+                "title": "控制范围与可完成性",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "项目应有核心场景、可控范围和端到端演示。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "明确验收标准和优先级，避免无边界增加功能导致核心路径迟迟无法完成。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "先交付可验证核心流程，再评估扩展。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.004",
+                  "ha.q.ch16.013"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.2 项目选题指南"
+                ],
+                "lineStart": 39,
+                "lineEnd": 89,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch16.s03",
+        "title": "开发环境准备",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch16.s03.kp01",
+            "title": "可复现环境与 Secret 分离",
+            "summary": "源码、依赖定义、配置模板和 Secret 各有职责。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s03.kp01.card01",
+                "title": "可复现环境与 Secret 分离",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "源码、依赖定义、配置模板和 Secret 各有职责。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "仓库应提供可复现配置方式，同时避免把真实密钥提交进版本控制。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "用依赖声明和配置模板指导部署，Secret 另行安全提供。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.3 开发环境准备",
+                  "16.3.1 安装必要工具"
+                ],
+                "lineStart": 92,
+                "lineEnd": 137,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch16.s03.kp02",
+            "title": "清晰的仓库目录边界",
+            "summary": "源码、示例数据、输出、文档与配置应易于辨认。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s03.kp02.card01",
+                "title": "清晰的仓库目录边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "源码、示例数据、输出、文档与配置应易于辨认。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "清楚的工作区结构让接手者知道输入、产物和说明在哪里，减少误提交大文件或敏感配置。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "按文件职责组织目录并说明入口。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.006"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.3 开发环境准备",
+                  "16.3.3 项目目录结构"
+                ],
+                "lineStart": 183,
+                "lineEnd": 220,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch16.s04",
+        "title": "项目开发指南",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch16.s04.kp01",
+            "title": "README 是使用契约",
+            "summary": "README 应说明项目目的、安装、配置、运行、使用和验证。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s04.kp01.card01",
+                "title": "README 是使用契约",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "README 应说明项目目的、安装、配置、运行、使用和验证。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "文档让别人能理解和复现项目，具体标题顺序不影响其核心职责。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "从新使用者视角补齐完整操作与验证路径。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.4 项目开发指南",
+                  "16.4.1 编写 README 文档"
+                ],
+                "lineStart": 223,
+                "lineEnd": 323,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch16.s04.kp02",
+            "title": "测试异常与大资源管理",
+            "summary": "交付前验证正常和常见错误路径，管理大型资源的获取方式。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s04.kp02.card01",
+                "title": "测试异常与大资源管理",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "交付前验证正常和常见错误路径，管理大型资源的获取方式。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "缺失配置、无效输入、外部服务失败都要有可理解的处理；大数据或模型不应无控制地进入源码仓库。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "保留必要小样例，并说明大资源取得与错误恢复。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.4 项目开发指南"
+                ],
+                "lineStart": 454,
+                "lineEnd": 571,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch16.s05",
+        "title": "提交 Pull Request",
+        "order": 5,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch16.s05.kp01",
+            "title": "可审阅的 Git 与 PR 交付",
+            "summary": "清楚的修改范围、提交与 PR 描述帮助审阅者复现。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s05.kp01.card01",
+                "title": "可审阅的 Git 与 PR 交付",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "清楚的修改范围、提交与 PR 描述帮助审阅者复现。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "PR 要说明目的、关键修改和验证方法，避免让审阅者从杂乱差异中猜测意图。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "提交聚焦变更并提供可复现的验证证据。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.5 提交 Pull Request"
+                ],
+                "lineStart": 572,
+                "lineEnd": 707,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch16.s05.kp02",
+            "title": "Review 反馈闭环",
+            "summary": "提交、审阅、修改、验证和更新构成开发闭环。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s05.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s05.kp02.card01",
+                "title": "Review 反馈闭环",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "提交、审阅、修改、验证和更新构成开发闭环。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "对每条反馈做对应修改或给出有依据的解释，不能只回复已收到却不处理。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "记录反馈处理与再验证结果并更新 PR。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.010",
+                  "ha.q.ch16.014"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.5 提交 Pull Request",
+                  "16.5.3 响应 Review 意见"
+                ],
+                "lineStart": 708,
+                "lineEnd": 721,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch16.s06",
+        "title": "示例项目展示",
+        "order": 6,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch16.s06.kp01",
+            "title": "从示例抽取通用模式",
+            "summary": "示例展示从问题到工具、Agent、输入、结果和演示的链条。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s05.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s06.kp01.card01",
+                "title": "从示例抽取通用模式",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "示例展示从问题到工具、Agent、输入、结果和演示的链条。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "学习重点是识别可迁移的组织方式，而非背诵示例项目的每个实现细节。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "把问题、工具边界和验证方式迁移到自己的场景。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.6 示例项目展示"
+                ],
+                "lineStart": 722,
+                "lineEnd": 749,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch16.s06.kp02",
+            "title": "综合判断项目质量",
+            "summary": "项目质量包含问题清晰、功能有效、架构合理和可复现演示。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch16.s06.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-16"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch16.s06.kp02.card01",
+                "title": "综合判断项目质量",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "项目质量包含问题清晰、功能有效、架构合理和可复现演示。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "代码能运行只是基础，还应检查错误处理、文档、可验证性和实际解决问题的程度。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "按用户目标和交付质量综合评估项目。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch16.012"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter16/第十六章 毕业设计.md",
+                "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+                "headingPath": [
+                  "第十六章 毕业设计：构建属于你的多智能体应用",
+                  "16.6 示例项目展示"
+                ],
+                "lineStart": 918,
+                "lineEnd": 990,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch16.001",
+      "ha.qt.ch16.002",
+      "ha.qt.ch16.003",
+      "ha.qt.ch16.004",
+      "ha.qt.ch16.005",
+      "ha.qt.ch16.006",
+      "ha.qt.ch16.007",
+      "ha.qt.ch16.008",
+      "ha.qt.ch16.009",
+      "ha.qt.ch16.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch16.001",
+      "knowledgePointIds": [
+        "ha.ch16.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "项目只列出学过的 Agent 概念却没有可运行结果，缺少什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "围绕真实问题设计、实现、测试并交付系统"
+        },
+        {
+          "id": "b",
+          "text": "继续增加术语清单"
+        },
+        {
+          "id": "c",
+          "text": "只制作静态封面"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "毕业设计检验把知识转成可运行成果的能力；术语和封面无法证明实现与验证。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.1 毕业设计的意义",
+            "16.1.1 为什么要做毕业设计"
+          ],
+          "lineStart": 9,
+          "lineEnd": 16,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.002",
+      "knowledgePointIds": [
+        "ha.ch16.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "同事拿到代码但不知道如何启动，交付物应补哪些内容？",
+      "options": [
+        {
+          "id": "a",
+          "text": "依赖、配置、运行说明和使用示例"
+        },
+        {
+          "id": "b",
+          "text": "只附一张运行截图"
+        },
+        {
+          "id": "c",
+          "text": "让同事猜测本地环境"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "可复现交付需要运行契约；截图和猜测无法替代依赖与配置说明。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.1 毕业设计的意义",
+            "16.1.2 毕业设计的形式"
+          ],
+          "lineStart": 17,
+          "lineEnd": 32,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.003",
+      "knowledgePointIds": [
+        "ha.ch16.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "团队先决定堆满工具，再寻找用途，选题应如何纠偏？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先定义用户问题与成功标准，再选择所需技术"
+        },
+        {
+          "id": "b",
+          "text": "继续添加所有学过的框架"
+        },
+        {
+          "id": "c",
+          "text": "只按工具数量评价项目"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "问题优先让技术服务目标；工具堆砌不能说明谁需要、如何验收。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.2 项目选题指南"
+          ],
+          "lineStart": 35,
+          "lineEnd": 77,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.004",
+      "knowledgePointIds": [
+        "ha.ch16.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "开发时间有限但需求不断新增，怎样提高完成概率？",
+      "options": [
+        {
+          "id": "a",
+          "text": "固定核心场景与验收标准，先完成端到端演示"
+        },
+        {
+          "id": "b",
+          "text": "接受所有功能并延后测试"
+        },
+        {
+          "id": "c",
+          "text": "只追求功能菜单数量"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "范围控制保证核心成果可交付；无限增加功能会挤压验证和文档。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.2 项目选题指南"
+          ],
+          "lineStart": 39,
+          "lineEnd": 89,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.005",
+      "knowledgePointIds": [
+        "ha.ch16.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "项目必须配置模型密钥才能运行，仓库应怎样交付？",
+      "options": [
+        {
+          "id": "a",
+          "text": "提供依赖和配置模板，真实密钥在仓库外管理"
+        },
+        {
+          "id": "b",
+          "text": "直接提交真实密钥"
+        },
+        {
+          "id": "c",
+          "text": "完全不说明需要哪些配置"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "可复现不等于公开 Secret；模板说明配置契约，真实凭据应与代码分离。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.3 开发环境准备",
+            "16.3.1 安装必要工具"
+          ],
+          "lineStart": 92,
+          "lineEnd": 137,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.006",
+      "knowledgePointIds": [
+        "ha.ch16.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "新成员分不清生成结果和源码，仓库结构应怎么调整？",
+      "options": [
+        {
+          "id": "a",
+          "text": "按源码、样例、输出、文档和配置划清边界"
+        },
+        {
+          "id": "b",
+          "text": "把所有文件放在根目录"
+        },
+        {
+          "id": "c",
+          "text": "只通过口头解释文件位置"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "结构化目录降低理解与维护成本；混放和口头说明都不利于复现。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.3 开发环境准备",
+            "16.3.3 项目目录结构"
+          ],
+          "lineStart": 183,
+          "lineEnd": 220,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.007",
+      "knowledgePointIds": [
+        "ha.ch16.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "项目 README 只写了名称，新用户最缺少什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "问题与功能说明，以及安装、配置、运行和验证步骤"
+        },
+        {
+          "id": "b",
+          "text": "更多装饰性标题"
+        },
+        {
+          "id": "c",
+          "text": "只展示作者姓名"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "README 是使用契约；新用户需要可执行步骤和判断结果的方法。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.4 项目开发指南",
+            "16.4.1 编写 README 文档"
+          ],
+          "lineStart": 223,
+          "lineEnd": 323,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.008",
+      "knowledgePointIds": [
+        "ha.ch16.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "演示正常但缺配置就崩溃，大模型文件还直接进仓库，如何改进？",
+      "options": [
+        {
+          "id": "a",
+          "text": "测试错误路径并说明大资源获取与配置恢复"
+        },
+        {
+          "id": "b",
+          "text": "只保留顺利运行的演示"
+        },
+        {
+          "id": "c",
+          "text": "继续提交所有大文件且忽略错误"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "交付质量包含故障处理和资源管理；单一正常演示不能覆盖真实使用。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.4 项目开发指南"
+          ],
+          "lineStart": 454,
+          "lineEnd": 571,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.009",
+      "knowledgePointIds": [
+        "ha.ch16.s05.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Reviewer 无法判断 PR 解决什么问题，作者应先补什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "明确目的、变更范围与验证方法"
+        },
+        {
+          "id": "b",
+          "text": "只更换固定格式的标题"
+        },
+        {
+          "id": "c",
+          "text": "要求 Reviewer 自行猜测运行方式"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "可审阅交付依赖清晰范围和验证说明；标题格式本身不能代替可复现证据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.5 提交 Pull Request"
+          ],
+          "lineStart": 572,
+          "lineEnd": 707,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.010",
+      "knowledgePointIds": [
+        "ha.ch16.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Reviewer 指出错误后作者只回复收到，下一步应该是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "修复或说明理由，重新验证并更新提交"
+        },
+        {
+          "id": "b",
+          "text": "等待反馈自行消失"
+        },
+        {
+          "id": "c",
+          "text": "只修改 PR 表情"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Review 要推动成果改进；确认收到和表情都没有处理已发现的问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.5 提交 Pull Request",
+            "16.5.3 响应 Review 意见"
+          ],
+          "lineStart": 708,
+          "lineEnd": 721,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.011",
+      "knowledgePointIds": [
+        "ha.ch16.s06.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "看完代码审查示例后要做自己的项目，应优先迁移什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "问题到工具、Agent、输入、结果和演示的设计模式"
+        },
+        {
+          "id": "b",
+          "text": "照抄示例的每个局部实现"
+        },
+        {
+          "id": "c",
+          "text": "只替换项目名称"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "示例的价值在可迁移模式；照抄细节和改名都不能解决新场景问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.6 示例项目展示"
+          ],
+          "lineStart": 722,
+          "lineEnd": 749,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.012",
+      "knowledgePointIds": [
+        "ha.ch16.s06.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "项目能运行但无文档且错误输入就崩溃，质量评价应如何做？",
+      "options": [
+        {
+          "id": "a",
+          "text": "同时检查问题价值、功能、错误处理、文档与复现"
+        },
+        {
+          "id": "b",
+          "text": "只凭能启动就判定完成"
+        },
+        {
+          "id": "c",
+          "text": "只统计代码行数"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "运行成功不能覆盖使用与异常路径；综合质量还包含价值、可靠性和复现能力。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.6 示例项目展示"
+          ],
+          "lineStart": 918,
+          "lineEnd": 990,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.013",
+      "knowledgePointIds": [
+        "ha.ch16.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "时间有限时怎样判断某个新功能是否应进入当前毕业项目？",
+      "options": [
+        {
+          "id": "a",
+          "text": "核对核心场景和验收标准，优先完成端到端演示"
+        },
+        {
+          "id": "b",
+          "text": "只看功能是否容易列在菜单中"
+        },
+        {
+          "id": "c",
+          "text": "一律纳入以增加功能数量"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "范围取舍应服务可完成的核心目标；菜单数量不是项目价值和完成度的证据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.2 项目选题指南"
+          ],
+          "lineStart": 39,
+          "lineEnd": 89,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch16.014",
+      "knowledgePointIds": [
+        "ha.ch16.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Review 意见已修复，为什么仍需重新验证并更新 PR？",
+      "options": [
+        {
+          "id": "a",
+          "text": "确认修改有效并让审阅者看到处理结果"
+        },
+        {
+          "id": "b",
+          "text": "只为增加提交数量"
+        },
+        {
+          "id": "c",
+          "text": "因为回复收到本身能修复问题"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Review 闭环包括修改、验证和更新；未经验证的回应无法证明已解决反馈。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.5 提交 Pull Request",
+            "16.5.3 响应 Review 意见"
+          ],
+          "lineStart": 708,
+          "lineEnd": 721,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch16.001",
+      "knowledgePointIds": [
+        "ha.ch16.s01.kp01",
+        "ha.ch16.s02.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "团队展示许多学过的框架，却说不清项目解决谁的问题，如何重新开始？",
+      "options": [
+        {
+          "id": "a",
+          "text": "定义用户问题与成功标准，再做端到端交付"
+        },
+        {
+          "id": "b",
+          "text": "继续增加技术数量"
+        },
+        {
+          "id": "c",
+          "text": "只改项目名称"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "毕业设计要把知识用于真实问题；问题和验收先明确，技术堆叠不能替代目标。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.1 毕业设计的意义",
+            "16.1.1 为什么要做毕业设计"
+          ],
+          "lineStart": 9,
+          "lineEnd": 16,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.2 项目选题指南"
+          ],
+          "lineStart": 35,
+          "lineEnd": 77,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "项目评审要求展示实际价值。"
+    },
+    {
+      "id": "ha.qt.ch16.002",
+      "knowledgePointIds": [
+        "ha.ch16.s01.kp02",
+        "ha.ch16.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "功能计划无限增长，同事拿到代码也无法运行，交付应优先做什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "收敛核心范围，并补齐依赖、配置和运行说明"
+        },
+        {
+          "id": "b",
+          "text": "继续接收所有新功能"
+        },
+        {
+          "id": "c",
+          "text": "只发送成功截图"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "可完成的核心场景和可复现说明共同构成交付；无界功能和截图无法让人验证。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.1 毕业设计的意义",
+            "16.1.2 毕业设计的形式"
+          ],
+          "lineStart": 17,
+          "lineEnd": 32,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.2 项目选题指南"
+          ],
+          "lineStart": 39,
+          "lineEnd": 89,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "团队即将进行项目验收。"
+    },
+    {
+      "id": "ha.qt.ch16.003",
+      "knowledgePointIds": [
+        "ha.ch16.s03.kp01",
+        "ha.ch16.s03.kp02",
+        "ha.ch16.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "仓库里混有密钥、输出文件和源码，别人不知如何配置，应如何整理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "分离真实 Secret，提供模板并按职责组织目录"
+        },
+        {
+          "id": "b",
+          "text": "保留密钥以便所有人复制"
+        },
+        {
+          "id": "c",
+          "text": "把文件全部移到同一个目录"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "模板和目录边界让环境可复现，又避免泄露凭据；混放和共享密钥都不是可靠交付。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.3 开发环境准备",
+            "16.3.1 安装必要工具"
+          ],
+          "lineStart": 92,
+          "lineEnd": 137,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.3 开发环境准备",
+            "16.3.3 项目目录结构"
+          ],
+          "lineStart": 183,
+          "lineEnd": 220,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.4 项目开发指南",
+            "16.4.1 编写 README 文档"
+          ],
+          "lineStart": 223,
+          "lineEnd": 323,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "新成员需要复现毕业项目。"
+    },
+    {
+      "id": "ha.qt.ch16.004",
+      "knowledgePointIds": [
+        "ha.ch16.s04.kp01",
+        "ha.ch16.s04.kp02",
+        "ha.ch16.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "README 只写启动命令，缺少配置会崩溃，大数据文件也直接提交，如何收尾？",
+      "options": [
+        {
+          "id": "a",
+          "text": "补齐使用与验证说明，测试错误路径并管理大资源"
+        },
+        {
+          "id": "b",
+          "text": "只证明一次成功启动"
+        },
+        {
+          "id": "c",
+          "text": "继续把全部资源打进源码仓库"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "使用契约、异常处理和资源管理都影响复现；正常启动一次不能代表交付完成。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.4 项目开发指南",
+            "16.4.1 编写 README 文档"
+          ],
+          "lineStart": 223,
+          "lineEnd": 323,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.4 项目开发指南"
+          ],
+          "lineStart": 454,
+          "lineEnd": 571,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.2 项目选题指南"
+          ],
+          "lineStart": 39,
+          "lineEnd": 89,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "项目准备交给外部评审。"
+    },
+    {
+      "id": "ha.qt.ch16.005",
+      "knowledgePointIds": [
+        "ha.ch16.s05.kp01",
+        "ha.ch16.s05.kp02",
+        "ha.ch16.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "PR 修改很多文件但描述空白，Review 指出问题后作者只回复收到，应怎么做？",
+      "options": [
+        {
+          "id": "a",
+          "text": "说明范围与验证，处理反馈后复验并更新 PR"
+        },
+        {
+          "id": "b",
+          "text": "只更换 PR 标题格式"
+        },
+        {
+          "id": "c",
+          "text": "等 Reviewer 自己修复"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "可审阅提交和反馈闭环都需要实际证据与修改；格式和口头确认无法完成闭环。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.5 提交 Pull Request"
+          ],
+          "lineStart": 572,
+          "lineEnd": 707,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.5 提交 Pull Request",
+            "16.5.3 响应 Review 意见"
+          ],
+          "lineStart": 708,
+          "lineEnd": 721,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.4 项目开发指南",
+            "16.4.1 编写 README 文档"
+          ],
+          "lineStart": 223,
+          "lineEnd": 323,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "团队使用代码审阅验收项目。"
+    },
+    {
+      "id": "ha.qt.ch16.006",
+      "knowledgePointIds": [
+        "ha.ch16.s06.kp01",
+        "ha.ch16.s06.kp02",
+        "ha.ch16.s02.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "从示例项目迁移到自己的场景，哪些判断合理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "抽取问题到工具与 Agent 的关系"
+        },
+        {
+          "id": "b",
+          "text": "设计可验证的输入和结果"
+        },
+        {
+          "id": "c",
+          "text": "检查错误处理与演示复现"
+        },
+        {
+          "id": "d",
+          "text": "只改示例项目名称就算完成"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "模式迁移和综合质量检查能用于新场景；改名不能证明解决了新问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.6 示例项目展示"
+          ],
+          "lineStart": 722,
+          "lineEnd": 749,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.6 示例项目展示"
+          ],
+          "lineStart": 918,
+          "lineEnd": 990,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.2 项目选题指南"
+          ],
+          "lineStart": 35,
+          "lineEnd": 77,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch16.007",
+      "knowledgePointIds": [
+        "ha.ch16.s02.kp01",
+        "ha.ch16.s04.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "范围控制与交付测试应覆盖什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "定义核心场景及成功标准"
+        },
+        {
+          "id": "b",
+          "text": "验证缺配置和无效输入"
+        },
+        {
+          "id": "c",
+          "text": "验证外部服务失败后的处理"
+        },
+        {
+          "id": "d",
+          "text": "以功能菜单数量替代验收"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "明确范围与异常验证提高可完成性和可靠性；菜单数量无法说明核心路径是否有效。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.2 项目选题指南"
+          ],
+          "lineStart": 35,
+          "lineEnd": 77,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.4 项目开发指南"
+          ],
+          "lineStart": 454,
+          "lineEnd": 571,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch16.008",
+      "knowledgePointIds": [
+        "ha.ch16.s01.kp02",
+        "ha.ch16.s05.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "让 Reviewer 复现项目，哪些交付信息有用？",
+      "options": [
+        {
+          "id": "a",
+          "text": "依赖与配置说明"
+        },
+        {
+          "id": "b",
+          "text": "PR 的变更目的"
+        },
+        {
+          "id": "c",
+          "text": "运行与验证步骤"
+        },
+        {
+          "id": "d",
+          "text": "只有作者机器上的成功截图"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "复现依赖环境与操作契约，也需知道审阅目标；单张本机截图无法让别人重跑。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.1 毕业设计的意义",
+            "16.1.2 毕业设计的形式"
+          ],
+          "lineStart": 17,
+          "lineEnd": 32,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.5 提交 Pull Request"
+          ],
+          "lineStart": 572,
+          "lineEnd": 707,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch16.009",
+      "knowledgePointIds": [
+        "ha.ch16.s03.kp01",
+        "ha.ch16.s06.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "项目可运行却把真实密钥提交在仓库中，应如何评价与修复？",
+      "options": [
+        {
+          "id": "a",
+          "text": "分离 Secret，并核查安全、文档和可复现性"
+        },
+        {
+          "id": "b",
+          "text": "只凭能运行就判定质量合格"
+        },
+        {
+          "id": "c",
+          "text": "把密钥复制进更多示例"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "能运行只是基础；真实凭据必须从代码分离，质量还要看交付与复现。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.3 开发环境准备",
+            "16.3.1 安装必要工具"
+          ],
+          "lineStart": 92,
+          "lineEnd": 137,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.6 示例项目展示"
+          ],
+          "lineStart": 918,
+          "lineEnd": 990,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch16.010",
+      "knowledgePointIds": [
+        "ha.ch16.s03.kp02",
+        "ha.ch16.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Review 要求说明生成输出的存放位置，下一步最合理的处理是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "整理输出目录和说明，回应后复验更新"
+        },
+        {
+          "id": "b",
+          "text": "只回复收到不改内容"
+        },
+        {
+          "id": "c",
+          "text": "删除所有项目文档"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "清晰的目录边界与反馈闭环能让审阅者复现；空回复和删文档都不解决问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.3 开发环境准备",
+            "16.3.3 项目目录结构"
+          ],
+          "lineStart": 183,
+          "lineEnd": 220,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter16/第十六章 毕业设计.md",
+          "sourceSha": "10731bf10c04c2cba4704bc59c3f0cccfe3e4ab5",
+          "headingPath": [
+            "第十六章 毕业设计：构建属于你的多智能体应用",
+            "16.5 提交 Pull Request",
+            "16.5.3 响应 Review 意见"
+          ],
+          "lineStart": 708,
+          "lineEnd": 721,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    }
+  ]
+}

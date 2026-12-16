@@ -1,0 +1,52 @@
+{
+  "repository": "jason131415/hello-agents",
+  "remoteUrl": "https://github.com/jason131415/hello-agents",
+  "commitSha": "5caceca4e4c9a3d25cd14627881436953f4d6912",
+  "files": [
+    {
+      "chapterId": "ha.ch01",
+      "path": "docs/chapter1/第一章 初识智能体.md",
+      "blobSha": "bcfac6b0112002fbb3dc89eadc925b8f916de18f"
+    },
+    {
+      "chapterId": "ha.ch02",
+      "path": "docs/chapter2/第二章 智能体发展史.md",
+      "blobSha": "d98841e0861f87a94ad17daccf6b0a6869b1f4bb"
+    },
+    {
+      "chapterId": "ha.ch03",
+      "path": "docs/chapter3/第三章 大语言模型基础.md",
+      "blobSha": "833925875759027be64a175188e42d1eda3ecd59"
+    },
+    {
+      "chapterId": "ha.ch04",
+      "path": "docs/chapter4/第四章 智能体经典范式构建.md",
+      "blobSha": "ca101cafb34055d08d56a7884cf3e460bd5ec046"
+    },
+    {
+      "chapterId": "ha.ch05",
+      "path": "docs/chapter5/第五章 基于低代码平台的智能体搭建.md",
+      "blobSha": "9b95ce0ec4b9746f35bf3bac2c05d376f0bf2b41"
+    },
+    {
+      "chapterId": "ha.ch06",
+      "path": "docs/chapter6/第六章 框架开发实践.md",
+      "blobSha": "6bde27c75a7d45ddb723a0058b6d3b074dc1fe74"
+    },
+    {
+      "chapterId": "ha.ch07",
+      "path": "docs/chapter7/第七章 构建你的Agent框架.md",
+      "blobSha": "031a90a38e90a8b8240acede69fdf646b4dc4bd3"
+    },
+    {
+      "chapterId": "ha.ch08",
+      "path": "docs/chapter8/第八章 记忆与检索.md",
+      "blobSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216"
+    },
+    {
+      "chapterId": "ha.ch09",
+      "path": "docs/chapter9/第九章 上下文工程.md",
+      "blobSha": "311817b07ade3e3806a14be573da5414e7c08f98"
+    }
+  ]
+}

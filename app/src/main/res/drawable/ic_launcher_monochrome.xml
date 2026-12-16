@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mountain, winding learning path and summit flag. Core artwork stays
+     inside the centered 66dp safe zone on the 108dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M28,69 L37,54 Q38.5,51.5 40,54 L49,66 L41,76 Z M63,61 L69,53 Q71,50 73,53 L81,68 L80,72 Z" />
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+        android:pathData="M28,72 L53,40 Q55,37 57,40 L81,72 C68,83 41,83 28,72 Z M35,76 C37,69 48,66 56,62 C63,58 56,57 49,55 C44,53 48,51 55,49 L57,48 C54,50 50,51 52,52 C56,54 68,54 65,60 C62,65 49,68 46,73 C44,76 45,78 48,79 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,29 Q54,28 55,28 Q56,28 56,29 L56,40 L54,40 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M56,29 L68,33 Q69,33.5 68,34 L56,38 Z" />
+</vector>

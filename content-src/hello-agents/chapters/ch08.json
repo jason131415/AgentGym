@@ -1,0 +1,2428 @@
+{
+  "chapter": {
+    "id": "ha.ch08",
+    "title": "第八章 记忆与检索",
+    "order": 8,
+    "summary": "理解智能体记忆、RAG 检索及有依据的文档问答。",
+    "sections": [
+      {
+        "id": "ha.ch08.s01",
+        "title": "从认知科学到智能体记忆",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch08.s01.kp01",
+            "title": "智能体为什么需要外部记忆",
+            "summary": "LLM 调用本身无状态，跨会话的交互经验需要外部记忆保存。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s01.kp01.card01",
+                "title": "智能体为什么需要外部记忆",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "LLM 调用本身无状态，跨会话的交互经验需要外部记忆保存。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "一次请求不会使模型自动记住上次对话；长对话中的早期信息也可能越过上下文窗口。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "持久化用户偏好和过往经验，可让后续交互继续利用这些信息。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.1 从认知科学到智能体记忆",
+                  "8.1.2 为何智能体需要记忆与RAG"
+                ],
+                "lineStart": 31,
+                "lineEnd": 39,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch08.s01.kp02",
+            "title": "记忆与 RAG 的职责边界",
+            "summary": "Memory 保存交互状态与经验；RAG 从外部知识库检索依据。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch08.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s01.kp02.card01",
+                "title": "记忆与 RAG 的职责边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Memory 保存交互状态与经验；RAG 从外部知识库检索依据。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "两种工具在教材中独立设计：memory_tool 维护对话信息，rag_tool 检索用户知识库。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "检索结果可以写入记忆，协作并不意味着两者承担相同职责。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.002"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.1 从认知科学到智能体记忆",
+                  "8.1.3 记忆与RAG系统架构设计"
+                ],
+                "lineStart": 75,
+                "lineEnd": 77,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.1 从认知科学到智能体记忆",
+                  "8.1.3 记忆与RAG系统架构设计"
+                ],
+                "lineStart": 107,
+                "lineEnd": 122,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch08.s02",
+        "title": "记忆系统：让智能体拥有记忆",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch08.s02.kp01",
+            "title": "记忆生命周期",
+            "summary": "记忆经历编码、存储、检索、整合与遗忘。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch08.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s02.kp01.card01",
+                "title": "记忆生命周期",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "记忆经历编码、存储、检索、整合与遗忘。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "编码把输入变成可存储形式；检索按需取回，整合将短期内容沉淀为长期记忆。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "遗忘清理不重要或过时信息，避免把每次交互无限追加为同等价值的长期记忆。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.003",
+                  "ha.q.ch08.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.2 记忆系统：让智能体拥有记忆",
+                  "8.2.1 记忆系统的工作流程"
+                ],
+                "lineStart": 294,
+                "lineEnd": 303,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch08.s02.kp02",
+            "title": "四种记忆类型及适用场景",
+            "summary": "Working、Episodic、Semantic 与 Perceptual 按信息性质分工。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch08.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s02.kp02.card01",
+                "title": "四种记忆类型及适用场景",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Working、Episodic、Semantic 与 Perceptual 按信息性质分工。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "Working 保存当前会话临时上下文；Episodic 留存具体交互事件；Semantic 留存抽象概念与规则。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "Perceptual 处理图像、音频等多模态信息。选型先看内容性质和生命周期，而非背实现默认值。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.004"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.2 记忆系统：让智能体拥有记忆",
+                  "8.2.1 记忆系统的工作流程"
+                ],
+                "lineStart": 310,
+                "lineEnd": 318,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch08.s02.kp03",
+            "title": "MemoryTool 与 MemoryManager 的职责",
+            "summary": "MemoryTool 提供统一操作入口，MemoryManager 管理不同记忆模块。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch08.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s02.kp03.card01",
+                "title": "MemoryTool 与 MemoryManager 的职责",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "MemoryTool 提供统一操作入口，MemoryManager 管理不同记忆模块。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "工具入口可添加、检索、更新、遗忘和整合记忆；调用者按动作使用统一接口。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "管理器负责底层调度与核心管理逻辑，使接口处理与记忆模块管理分开。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.2 记忆系统：让智能体拥有记忆",
+                  "8.2.3 MemoryTool详解"
+                ],
+                "lineStart": 365,
+                "lineEnd": 394,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.2 记忆系统：让智能体拥有记忆",
+                  "8.2.4 MemoryManager详解"
+                ],
+                "lineStart": 632,
+                "lineEnd": 636,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch08.s03",
+        "title": "RAG系统：知识检索增强",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch08.s03.kp01",
+            "title": "RAG 的两阶段流程",
+            "summary": "RAG 先准备可检索知识，再按查询检索并生成回答。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch08.s02.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s03.kp01.card01",
+                "title": "RAG 的两阶段流程",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "RAG 先准备可检索知识，再按查询检索并生成回答。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "准备阶段提取文档、分块、向量化并存储；应用阶段从问题出发检索相关片段。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "检索结果先进入上下文，模型随后生成，答案才有外部知识依据。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.006",
+                  "ha.q.ch08.012"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.3 RAG系统：知识检索增强",
+                  "8.3.1 RAG的基础知识"
+                ],
+                "lineStart": 1091,
+                "lineEnd": 1099,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch08.s03.kp02",
+            "title": "RAG 分层架构与文档处理",
+            "summary": "文档处理、分块、嵌入、存储、检索和生成组成可替换的链路。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch08.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s03.kp02.card01",
+                "title": "RAG 分层架构与文档处理",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "文档处理、分块、嵌入、存储、检索和生成组成可替换的链路。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "教材示例将外部文档转换为 Markdown，再按标题结构切分并向量化。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "分块保持语义完整性，能帮助检索阶段定位相关片段；具体库与版本只是实现选择。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.3 RAG系统：知识检索增强",
+                  "8.3.4 RAG系统架构设计"
+                ],
+                "lineStart": 1183,
+                "lineEnd": 1199,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.3 RAG系统：知识检索增强",
+                  "8.3.4 RAG系统架构设计"
+                ],
+                "lineStart": 1233,
+                "lineEnd": 1240,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.3 RAG系统：知识检索增强",
+                  "8.3.4 RAG系统架构设计"
+                ],
+                "lineStart": 1293,
+                "lineEnd": 1297,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch08.s03.kp03",
+            "title": "MQE、HyDE 与扩展检索",
+            "summary": "MQE 扩展问题表达；HyDE 用假设答案文本帮助寻找真实文档。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch08.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s03.kp03.card01",
+                "title": "MQE、HyDE 与扩展检索",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "MQE 扩展问题表达；HyDE 用假设答案文本帮助寻找真实文档。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "MQE 生成多种相关查询并合并结果，以覆盖不同措辞。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "HyDE 先生成假设性答案段落，用更像文档的语义表示检索；假设文本不是最终证据。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.3 RAG系统：知识检索增强",
+                  "8.3.5 高级检索策略"
+                ],
+                "lineStart": 1523,
+                "lineEnd": 1529,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.3 RAG系统：知识检索增强",
+                  "8.3.5 高级检索策略"
+                ],
+                "lineStart": 1549,
+                "lineEnd": 1553,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch08.s04",
+        "title": "构建智能文档问答助手",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch08.s04.kp01",
+            "title": "文档问答中的 Memory 与 RAG 协作",
+            "summary": "RAG 提供文档依据，Memory 保存交互历史与学习经验。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch08.s03.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s04.kp01.card01",
+                "title": "文档问答中的 Memory 与 RAG 协作",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "RAG 提供文档依据，Memory 保存交互历史与学习经验。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "教材案例把文档解析与高级检索接给 RAGTool，把当前任务、学习事件和概念笔记交给 MemoryTool。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "检索结果也可沉淀为记忆，但下次问答仍需区分来源证据与历史状态。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.4 构建智能文档问答助手",
+                  "8.4.1 案例背景与目标"
+                ],
+                "lineStart": 1660,
+                "lineEnd": 1676,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.4 构建智能文档问答助手",
+                  "8.4.3 智能问答功能"
+                ],
+                "lineStart": 1841,
+                "lineEnd": 1865,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch08.s04.kp02",
+            "title": "有依据问答的完整链路",
+            "summary": "用户问题应先经过相关文档检索，再带证据进入生成。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch08.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-08"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch08.s04.kp02.card01",
+                "title": "有依据问答的完整链路",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "用户问题应先经过相关文档检索，再带证据进入生成。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "文档处理和索引让资料可检索；提问时 RAG 查询知识库并将相关片段组织为上下文。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "LLM 基于这些片段生成回答，必要的提问与学习结果再进入记忆。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch08.010"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.3 RAG系统：知识检索增强",
+                  "8.3.1 RAG的基础知识"
+                ],
+                "lineStart": 1091,
+                "lineEnd": 1099,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter8/第八章 记忆与检索.md",
+                "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+                "headingPath": [
+                  "第八章 记忆与检索",
+                  "8.4 构建智能文档问答助手",
+                  "8.4.3 智能问答功能"
+                ],
+                "lineStart": 1825,
+                "lineEnd": 1865,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch08.001",
+      "ha.qt.ch08.002",
+      "ha.qt.ch08.003",
+      "ha.qt.ch08.004",
+      "ha.qt.ch08.005",
+      "ha.qt.ch08.006",
+      "ha.qt.ch08.007",
+      "ha.qt.ch08.008",
+      "ha.qt.ch08.009",
+      "ha.qt.ch08.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch08.001",
+      "knowledgePointIds": [
+        "ha.ch08.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "用户重启会话后智能体忘了他的偏好，最直接的原因是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "LLM 调用本身无状态，偏好未被外部保存"
+        },
+        {
+          "id": "b",
+          "text": "模型会自动跨会话保留全部偏好"
+        },
+        {
+          "id": "c",
+          "text": "只要增加回答长度就能持久化偏好"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把每次模型调用视为独立计算。若偏好没有进入外部记忆，新会话便没有可恢复的状态；延长回答并不会保存它。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.2 为何智能体需要记忆与RAG"
+          ],
+          "lineStart": 31,
+          "lineEnd": 39,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.002",
+      "knowledgePointIds": [
+        "ha.ch08.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "助手既要记住用户偏好又要查阅手册，应如何分工？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memory 保存偏好，RAG 检索手册证据"
+        },
+        {
+          "id": "b",
+          "text": "仅用 Memory 代替手册检索"
+        },
+        {
+          "id": "c",
+          "text": "仅用 RAG 自动保存每次交互状态"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "偏好属于交互中积累的状态，手册属于外部知识。教材让记忆工具和检索工具分别处理两类信息，再在回答时协作。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.3 记忆与RAG系统架构设计"
+          ],
+          "lineStart": 75,
+          "lineEnd": 77,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.3 记忆与RAG系统架构设计"
+          ],
+          "lineStart": 107,
+          "lineEnd": 122,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.003",
+      "knowledgePointIds": [
+        "ha.ch08.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "系统长期累积大量过时交互，教材中的哪一步负责清理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Forgetting"
+        },
+        {
+          "id": "b",
+          "text": "Encoding"
+        },
+        {
+          "id": "c",
+          "text": "Retrieval"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "遗忘阶段会删除不重要或过时信息。编码负责转换输入，检索负责取回，因此都不能替代清理。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.1 记忆系统的工作流程"
+          ],
+          "lineStart": 294,
+          "lineEnd": 303,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.004",
+      "knowledgePointIds": [
+        "ha.ch08.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "需要长期保存一条抽象的用户偏好，最适合哪种记忆？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Semantic"
+        },
+        {
+          "id": "b",
+          "text": "Working"
+        },
+        {
+          "id": "c",
+          "text": "Perceptual"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "语义记忆面向抽象知识、规则和长期偏好。工作记忆主要服务当前会话，感知记忆处理多模态数据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.1 记忆系统的工作流程"
+          ],
+          "lineStart": 310,
+          "lineEnd": 318,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.005",
+      "knowledgePointIds": [
+        "ha.ch08.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "新增一种记忆模块时，哪个分工最符合教材？",
+      "options": [
+        {
+          "id": "a",
+          "text": "MemoryTool 处理统一入口，MemoryManager 调度模块"
+        },
+        {
+          "id": "b",
+          "text": "让 Agent 直接维护所有模块内部状态"
+        },
+        {
+          "id": "c",
+          "text": "把检索和遗忘删除以简化接口"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把用户接口与底层管理分层。统一入口减少 Agent 的调用复杂度，管理器协调启用的记忆模块。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.3 MemoryTool详解"
+          ],
+          "lineStart": 365,
+          "lineEnd": 394,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.4 MemoryManager详解"
+          ],
+          "lineStart": 632,
+          "lineEnd": 636,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.006",
+      "knowledgePointIds": [
+        "ha.ch08.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "文档尚未建索引就让模型回答资料细节，缺失哪一阶段？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先提取、分块和向量化，形成可检索知识"
+        },
+        {
+          "id": "b",
+          "text": "先生成答案再决定要不要检索"
+        },
+        {
+          "id": "c",
+          "text": "把所有会话写成长期记忆"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把数据准备放在应用检索之前。没有可检索文档，生成阶段就拿不到与问题相关的外部依据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.1 RAG的基础知识"
+          ],
+          "lineStart": 1091,
+          "lineEnd": 1099,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.007",
+      "knowledgePointIds": [
+        "ha.ch08.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "文档切分把同一小节的解释拆散，首先会影响哪个环节？",
+      "options": [
+        {
+          "id": "a",
+          "text": "检索片段的语义完整性"
+        },
+        {
+          "id": "b",
+          "text": "模型是否能自动记住用户偏好"
+        },
+        {
+          "id": "c",
+          "text": "MemoryTool 的遗忘策略"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材按 Markdown 标题层次切分，以保留段落语义。若相关解释被切碎，后续检索虽有向量也可能只拿到不完整证据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.4 RAG系统架构设计"
+          ],
+          "lineStart": 1183,
+          "lineEnd": 1199,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.4 RAG系统架构设计"
+          ],
+          "lineStart": 1233,
+          "lineEnd": 1240,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.4 RAG系统架构设计"
+          ],
+          "lineStart": 1293,
+          "lineEnd": 1297,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.008",
+      "knowledgePointIds": [
+        "ha.ch08.s03.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "用户问法与文档措辞差异很大，MQE 的作用是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "生成多种查询表述以扩大召回"
+        },
+        {
+          "id": "b",
+          "text": "把假设答案直接当作真实文档"
+        },
+        {
+          "id": "c",
+          "text": "省略检索直接生成"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "MQE 用语义相关但表达不同的查询覆盖更多文档。假设答案用于 HyDE 的检索引导，也不能直接充当真实来源。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.5 高级检索策略"
+          ],
+          "lineStart": 1523,
+          "lineEnd": 1529,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.5 高级检索策略"
+          ],
+          "lineStart": 1549,
+          "lineEnd": 1553,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.009",
+      "knowledgePointIds": [
+        "ha.ch08.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "问答助手应同时记住学习经历和回答 PDF 问题，哪种组合合适？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memory 保存经历，RAG 检索 PDF 证据"
+        },
+        {
+          "id": "b",
+          "text": "让记忆自动替代所有文档检索"
+        },
+        {
+          "id": "c",
+          "text": "让 RAG 自动承担跨会话状态保存"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "案例分别调用 MemoryTool 记录提问与学习事件，并用 RAGTool 对文档问答。两者共享流程，但输入和职责不同。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.1 案例背景与目标"
+          ],
+          "lineStart": 1660,
+          "lineEnd": 1676,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1841,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.010",
+      "knowledgePointIds": [
+        "ha.ch08.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "检索结果为空时仍声称答案来自文档，违反了什么原则？",
+      "options": [
+        {
+          "id": "a",
+          "text": "回答应建立在检索到的外部依据之上"
+        },
+        {
+          "id": "b",
+          "text": "所有问题都必须写入 PerceptualMemory"
+        },
+        {
+          "id": "c",
+          "text": "生成应先于检索"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "RAG 的核心是生成前检索并注入相关资料。没有相关文档片段，就不能把模型自行生成的内容说成文档证据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.1 RAG的基础知识"
+          ],
+          "lineStart": 1091,
+          "lineEnd": 1099,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1825,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.011",
+      "knowledgePointIds": [
+        "ha.ch08.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "为什么记忆系统需要整合与遗忘两个动作？",
+      "options": [
+        {
+          "id": "a",
+          "text": "重要短期信息可沉淀，过时信息可清理"
+        },
+        {
+          "id": "b",
+          "text": "所有短期信息必须永久保留"
+        },
+        {
+          "id": "c",
+          "text": "遗忘等同检索"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "整合把有价值的短期内容转成长期记忆，遗忘删除低价值或过时信息。两者共同控制长期记忆质量。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.1 记忆系统的工作流程"
+          ],
+          "lineStart": 294,
+          "lineEnd": 303,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch08.012",
+      "knowledgePointIds": [
+        "ha.ch08.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "RAG 的应用阶段为什么先检索再生成？",
+      "options": [
+        {
+          "id": "a",
+          "text": "让相关外部资料成为回答上下文"
+        },
+        {
+          "id": "b",
+          "text": "让模型自动永久记住文档"
+        },
+        {
+          "id": "c",
+          "text": "避免建立检索索引"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "RAG 用检索结果增强生成。先找资料才能把相关内容交给模型；颠倒顺序会失去外部依据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.1 RAG的基础知识"
+          ],
+          "lineStart": 1091,
+          "lineEnd": 1099,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch08.001",
+      "knowledgePointIds": [
+        "ha.ch08.s01.kp01",
+        "ha.ch08.s01.kp02",
+        "ha.ch08.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "新会话忘记用户偏好，同时要回答新上传的手册，怎样组合能力？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保存偏好到 Memory，并由 RAG 检索手册"
+        },
+        {
+          "id": "b",
+          "text": "只延长系统提示而不保存偏好"
+        },
+        {
+          "id": "c",
+          "text": "把手册内容当作已有交互记忆"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "模型调用不会自动跨会话保留偏好，因此需要外部记忆。手册是外部知识，RAG 应先检索相关片段再提供回答依据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.2 为何智能体需要记忆与RAG"
+          ],
+          "lineStart": 31,
+          "lineEnd": 39,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.3 记忆与RAG系统架构设计"
+          ],
+          "lineStart": 75,
+          "lineEnd": 77,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.3 记忆与RAG系统架构设计"
+          ],
+          "lineStart": 107,
+          "lineEnd": 122,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.1 案例背景与目标"
+          ],
+          "lineStart": 1660,
+          "lineEnd": 1676,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1841,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "用户第二天继续咨询同一产品。"
+    },
+    {
+      "id": "ha.qt.ch08.002",
+      "knowledgePointIds": [
+        "ha.ch08.s01.kp01",
+        "ha.ch08.s02.kp01",
+        "ha.ch08.s02.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "当前任务临时信息过多且部分已过时，如何处理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "按类型放入工作或长期记忆，并整合、遗忘"
+        },
+        {
+          "id": "b",
+          "text": "把所有内容永久放在工作记忆"
+        },
+        {
+          "id": "c",
+          "text": "只检索而不管理生命周期"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "工作记忆服务当前会话，长期事件和规则应进入合适类型。整合保留重要内容，遗忘清理过时内容，才能避免积累噪声。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.2 为何智能体需要记忆与RAG"
+          ],
+          "lineStart": 31,
+          "lineEnd": 39,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.1 记忆系统的工作流程"
+          ],
+          "lineStart": 294,
+          "lineEnd": 303,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.1 记忆系统的工作流程"
+          ],
+          "lineStart": 310,
+          "lineEnd": 318,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "助手已连续处理多轮对话。"
+    },
+    {
+      "id": "ha.qt.ch08.003",
+      "knowledgePointIds": [
+        "ha.ch08.s02.kp03",
+        "ha.ch08.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "文档助手想统一调用添加、检索与遗忘，并对重要短期信息做沉淀，应该怎样设计？",
+      "options": [
+        {
+          "id": "a",
+          "text": "通过 MemoryTool 入口发起操作，由 MemoryManager 管理模块"
+        },
+        {
+          "id": "b",
+          "text": "让每个 Agent 直接修改所有记忆后端"
+        },
+        {
+          "id": "c",
+          "text": "只保留 add 操作并取消整合"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "MemoryTool 统一暴露操作，MemoryManager 处理底层模块管理。整合是生命周期的一环，不能靠单纯追加完成。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.3 MemoryTool详解"
+          ],
+          "lineStart": 365,
+          "lineEnd": 394,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.4 MemoryManager详解"
+          ],
+          "lineStart": 632,
+          "lineEnd": 636,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.1 案例背景与目标"
+          ],
+          "lineStart": 1660,
+          "lineEnd": 1676,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1841,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "团队新增了一种记忆后端。"
+    },
+    {
+      "id": "ha.qt.ch08.004",
+      "knowledgePointIds": [
+        "ha.ch08.s03.kp01",
+        "ha.ch08.s03.kp02",
+        "ha.ch08.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "扫描资料后答案经常缺少前后文，哪个改动更合适？",
+      "options": [
+        {
+          "id": "a",
+          "text": "改进文档分块以保持语义，再检索相关片段生成"
+        },
+        {
+          "id": "b",
+          "text": "先让模型生成，再决定是否处理资料"
+        },
+        {
+          "id": "c",
+          "text": "把分块质量视为无关因素"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "资料准备先于问答，标题和段落结构有助于保留完整语义。若分块破坏解释，检索得到的上下文也会残缺。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.1 RAG的基础知识"
+          ],
+          "lineStart": 1091,
+          "lineEnd": 1099,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.4 RAG系统架构设计"
+          ],
+          "lineStart": 1183,
+          "lineEnd": 1199,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.4 RAG系统架构设计"
+          ],
+          "lineStart": 1233,
+          "lineEnd": 1240,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.4 RAG系统架构设计"
+          ],
+          "lineStart": 1293,
+          "lineEnd": 1297,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.1 RAG的基础知识"
+          ],
+          "lineStart": 1091,
+          "lineEnd": 1099,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1825,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "文档问答系统把同一主题拆成不相邻碎片。"
+    },
+    {
+      "id": "ha.qt.ch08.005",
+      "knowledgePointIds": [
+        "ha.ch08.s03.kp03",
+        "ha.ch08.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "问题与文档用词不同，且回答必须有来源，应怎样处理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用 MQE 或 HyDE 改善检索，再用真实文档片段支持生成"
+        },
+        {
+          "id": "b",
+          "text": "直接把 HyDE 假设文本作为最终来源"
+        },
+        {
+          "id": "c",
+          "text": "跳过检索并声称答案来自文档"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "MQE 扩展问法，HyDE 借假设答案寻找真实文档；两者改善的是检索。真正支撑回答的仍是检索到的资料。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.5 高级检索策略"
+          ],
+          "lineStart": 1523,
+          "lineEnd": 1529,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.5 高级检索策略"
+          ],
+          "lineStart": 1549,
+          "lineEnd": 1553,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.1 RAG的基础知识"
+          ],
+          "lineStart": 1091,
+          "lineEnd": 1099,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1825,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "用户用口语描述专业概念。"
+    },
+    {
+      "id": "ha.qt.ch08.006",
+      "knowledgePointIds": [
+        "ha.ch08.s01.kp02",
+        "ha.ch08.s04.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于文档问答助手中的 Memory 与 RAG，哪些说法正确？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memory 可保存用户交互与偏好"
+        },
+        {
+          "id": "b",
+          "text": "RAG 可从外部知识库取证"
+        },
+        {
+          "id": "c",
+          "text": "两者职责完全相同"
+        },
+        {
+          "id": "d",
+          "text": "检索结果可与记忆协作"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "交互状态由 Memory 保存，外部文档证据由 RAG 检索，检索结果还可进入记忆。认为两者职责完全相同，会混淆历史状态与知识依据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.3 记忆与RAG系统架构设计"
+          ],
+          "lineStart": 75,
+          "lineEnd": 77,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.3 记忆与RAG系统架构设计"
+          ],
+          "lineStart": 107,
+          "lineEnd": 122,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.1 案例背景与目标"
+          ],
+          "lineStart": 1660,
+          "lineEnd": 1676,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1841,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch08.007",
+      "knowledgePointIds": [
+        "ha.ch08.s02.kp02",
+        "ha.ch08.s02.kp03",
+        "ha.ch08.s04.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于四种记忆和文档助手中的记忆管理，哪些搭配成立？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Working 保存当前会话临时信息"
+        },
+        {
+          "id": "b",
+          "text": "Semantic 适合抽象规则"
+        },
+        {
+          "id": "c",
+          "text": "Perceptual 负责多模态信息"
+        },
+        {
+          "id": "d",
+          "text": "MemoryManager 只负责界面显示"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "前三种搭配对应教材按性质划分的记忆模块。MemoryManager 承担模块协调和核心管理，不能缩减为界面职责。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.1 记忆系统的工作流程"
+          ],
+          "lineStart": 310,
+          "lineEnd": 318,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.3 MemoryTool详解"
+          ],
+          "lineStart": 365,
+          "lineEnd": 394,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.2 记忆系统：让智能体拥有记忆",
+            "8.2.4 MemoryManager详解"
+          ],
+          "lineStart": 632,
+          "lineEnd": 636,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.1 案例背景与目标"
+          ],
+          "lineStart": 1660,
+          "lineEnd": 1676,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1841,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch08.008",
+      "knowledgePointIds": [
+        "ha.ch08.s03.kp01",
+        "ha.ch08.s03.kp03",
+        "ha.ch08.s04.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "对 RAG 流程和扩展检索，哪些描述正确？",
+      "options": [
+        {
+          "id": "a",
+          "text": "准备阶段建立可检索知识"
+        },
+        {
+          "id": "b",
+          "text": "MQE 扩展不同表达的查询"
+        },
+        {
+          "id": "c",
+          "text": "HyDE 的假设答案必须直接发布"
+        },
+        {
+          "id": "d",
+          "text": "应用阶段检索先于生成"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "数据准备让资料可检索，MQE 改善不同措辞下的召回，应用时先找证据再生成。HyDE 的假设文本只是检索引导，并非可直接发布的证据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.1 RAG的基础知识"
+          ],
+          "lineStart": 1091,
+          "lineEnd": 1099,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.5 高级检索策略"
+          ],
+          "lineStart": 1523,
+          "lineEnd": 1529,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.5 高级检索策略"
+          ],
+          "lineStart": 1549,
+          "lineEnd": 1553,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.1 RAG的基础知识"
+          ],
+          "lineStart": 1091,
+          "lineEnd": 1099,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1825,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch08.009",
+      "knowledgePointIds": [
+        "ha.ch08.s03.kp02",
+        "ha.ch08.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "为什么文档处理层的分块会影响有依据的回答？",
+      "options": [
+        {
+          "id": "a",
+          "text": "检索质量取决于片段是否保留完整语义"
+        },
+        {
+          "id": "b",
+          "text": "分块能让模型自动保存所有偏好"
+        },
+        {
+          "id": "c",
+          "text": "分块后无需再检索"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "分块决定检索系统能否取到上下文完整的资料。只有相关片段进入生成，回答才能依据文档；分块本身不替代检索。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.4 RAG系统架构设计"
+          ],
+          "lineStart": 1183,
+          "lineEnd": 1199,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.4 RAG系统架构设计"
+          ],
+          "lineStart": 1233,
+          "lineEnd": 1240,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.4 RAG系统架构设计"
+          ],
+          "lineStart": 1293,
+          "lineEnd": 1297,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.3 RAG系统：知识检索增强",
+            "8.3.1 RAG的基础知识"
+          ],
+          "lineStart": 1091,
+          "lineEnd": 1099,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1825,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch08.010",
+      "knowledgePointIds": [
+        "ha.ch08.s01.kp01",
+        "ha.ch08.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "用户期望助手记住学习历程又能引用课程文档，关键区分是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "历程是交互状态，文档是外部知识依据"
+        },
+        {
+          "id": "b",
+          "text": "两者都只能放在当前窗口"
+        },
+        {
+          "id": "c",
+          "text": "文档可自动替代长期记忆"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "模型无状态使学习历程需要保存，教材案例又通过 RAG 查询文档。把两种信息混为一谈会失去连续性或来源依据。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.1 从认知科学到智能体记忆",
+            "8.1.2 为何智能体需要记忆与RAG"
+          ],
+          "lineStart": 31,
+          "lineEnd": 39,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.1 案例背景与目标"
+          ],
+          "lineStart": 1660,
+          "lineEnd": 1676,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter8/第八章 记忆与检索.md",
+          "sourceSha": "0635cbdb9dd4d6994da06105ea407bf831e1d216",
+          "headingPath": [
+            "第八章 记忆与检索",
+            "8.4 构建智能文档问答助手",
+            "8.4.3 智能问答功能"
+          ],
+          "lineStart": 1841,
+          "lineEnd": 1865,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    }
+  ]
+}

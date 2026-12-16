@@ -1,0 +1,949 @@
+{
+  "status": "PASS",
+  "batch": 6,
+  "repaired": 62,
+  "mustDenominator": 138,
+  "qualified": 138,
+  "parentRawSha256": "463d42f76352af3ba79b3f48da46f2a7d59c13c4314543cdb14e023f653b0dd5",
+  "canonical": "3f6aa3946a16c46307ef5d7a51c7295308244a76a263f8943a116b333e1349a2",
+  "rawSha256": "f1743e8cec5c0717bf99ea940b07ae8975ebb1a092ce060391b169e9a4cd9df0",
+  "contentVersion": "3.0+5caceca4e4c9.p6-02g-must-code1",
+  "oldBlocks": 2231,
+  "newBlocks": 2417,
+  "producerWarnings": [],
+  "measurements": [
+    {
+      "id": "ha.ch04.s04.kp03",
+      "batch": 1,
+      "U": 1278,
+      "L": 10,
+      "N": 2,
+      "E": 9,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch04.s04.kp03.card01.block.012",
+        "ha.ch04.s04.kp03.card01.block.013",
+        "ha.ch04.s04.kp03.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch16.s02.kp02",
+      "batch": 1,
+      "U": 1278,
+      "L": 10,
+      "N": 2,
+      "E": 9,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch16.s02.kp02.card01.block.014",
+        "ha.ch16.s02.kp02.card01.block.015",
+        "ha.ch16.s02.kp02.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch15.s02.kp01",
+      "batch": 1,
+      "U": 881,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 10,
+      "mappedBlocks": [
+        "ha.ch15.s02.kp01.card01.block.010",
+        "ha.ch15.s02.kp01.card01.block.011",
+        "ha.ch15.s02.kp01.card01.block.012"
+      ]
+    },
+    {
+      "id": "ha.ch08.s03.kp03",
+      "batch": 1,
+      "U": 1113,
+      "L": 11,
+      "N": 1,
+      "E": 7,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch08.s03.kp03.card01.block.012",
+        "ha.ch08.s03.kp03.card01.block.013",
+        "ha.ch08.s03.kp03.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch10.s02.kp01",
+      "batch": 1,
+      "U": 1105,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch10.s02.kp01.card01.block.013",
+        "ha.ch10.s02.kp01.card01.block.014",
+        "ha.ch10.s02.kp01.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch07.s01.kp02",
+      "batch": 1,
+      "U": 837,
+      "L": 10,
+      "N": 1,
+      "E": 6,
+      "oldBlockCount": 9,
+      "mappedBlocks": [
+        "ha.ch07.s01.kp02.card01.block.009",
+        "ha.ch07.s01.kp02.card01.block.010",
+        "ha.ch07.s01.kp02.card01.block.011"
+      ]
+    },
+    {
+      "id": "ha.ch02.s04.kp03",
+      "batch": 2,
+      "U": 1223,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch02.s04.kp03.card01.block.012",
+        "ha.ch02.s04.kp03.card01.block.013",
+        "ha.ch02.s04.kp03.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch03.s03.kp02",
+      "batch": 2,
+      "U": 1218,
+      "L": 11,
+      "N": 2,
+      "E": 9,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch03.s03.kp02.card01.block.012",
+        "ha.ch03.s03.kp02.card01.block.013",
+        "ha.ch03.s03.kp02.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch05.s02.kp01",
+      "batch": 2,
+      "U": 1131,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 11,
+      "mappedBlocks": [
+        "ha.ch05.s02.kp01.card01.block.011",
+        "ha.ch05.s02.kp01.card01.block.012",
+        "ha.ch05.s02.kp01.card01.block.013"
+      ]
+    },
+    {
+      "id": "ha.ch05.s03.kp02",
+      "batch": 2,
+      "U": 1146,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 11,
+      "mappedBlocks": [
+        "ha.ch05.s03.kp02.card01.block.011",
+        "ha.ch05.s03.kp02.card01.block.012",
+        "ha.ch05.s03.kp02.card01.block.013"
+      ]
+    },
+    {
+      "id": "ha.ch05.s04.kp01",
+      "batch": 2,
+      "U": 1084,
+      "L": 9,
+      "N": 1,
+      "E": 7,
+      "oldBlockCount": 11,
+      "mappedBlocks": [
+        "ha.ch05.s04.kp01.card01.block.011",
+        "ha.ch05.s04.kp01.card01.block.012",
+        "ha.ch05.s04.kp01.card01.block.013"
+      ]
+    },
+    {
+      "id": "ha.ch05.s04.kp02",
+      "batch": 2,
+      "U": 1118,
+      "L": 11,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 11,
+      "mappedBlocks": [
+        "ha.ch05.s04.kp02.card01.block.011",
+        "ha.ch05.s04.kp02.card01.block.012",
+        "ha.ch05.s04.kp02.card01.block.013"
+      ]
+    },
+    {
+      "id": "ha.ch06.s01.kp01",
+      "batch": 2,
+      "U": 871,
+      "L": 8,
+      "N": 1,
+      "E": 6,
+      "oldBlockCount": 9,
+      "mappedBlocks": [
+        "ha.ch06.s01.kp01.card01.block.009",
+        "ha.ch06.s01.kp01.card01.block.010",
+        "ha.ch06.s01.kp01.card01.block.011"
+      ]
+    },
+    {
+      "id": "ha.ch06.s02.kp01",
+      "batch": 2,
+      "U": 1020,
+      "L": 10,
+      "N": 1,
+      "E": 7,
+      "oldBlockCount": 11,
+      "mappedBlocks": [
+        "ha.ch06.s02.kp01.card01.block.011",
+        "ha.ch06.s02.kp01.card01.block.012",
+        "ha.ch06.s02.kp01.card01.block.013"
+      ]
+    },
+    {
+      "id": "ha.ch06.s02.kp02",
+      "batch": 2,
+      "U": 1102,
+      "L": 11,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 11,
+      "mappedBlocks": [
+        "ha.ch06.s02.kp02.card01.block.011",
+        "ha.ch06.s02.kp02.card01.block.012",
+        "ha.ch06.s02.kp02.card01.block.013"
+      ]
+    },
+    {
+      "id": "ha.ch06.s04.kp01",
+      "batch": 2,
+      "U": 1071,
+      "L": 9,
+      "N": 1,
+      "E": 7,
+      "oldBlockCount": 11,
+      "mappedBlocks": [
+        "ha.ch06.s04.kp01.card01.block.011",
+        "ha.ch06.s04.kp01.card01.block.012",
+        "ha.ch06.s04.kp01.card01.block.013"
+      ]
+    },
+    {
+      "id": "ha.ch07.s04.kp01",
+      "batch": 2,
+      "U": 1173,
+      "L": 9,
+      "N": 1,
+      "E": 8,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch07.s04.kp01.card01.block.012",
+        "ha.ch07.s04.kp01.card01.block.013",
+        "ha.ch07.s04.kp01.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch08.s02.kp01",
+      "batch": 2,
+      "U": 1034,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch08.s02.kp01.card01.block.012",
+        "ha.ch08.s02.kp01.card01.block.013",
+        "ha.ch08.s02.kp01.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch08.s03.kp01",
+      "batch": 2,
+      "U": 1047,
+      "L": 9,
+      "N": 1,
+      "E": 7,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch08.s03.kp01.card01.block.012",
+        "ha.ch08.s03.kp01.card01.block.013",
+        "ha.ch08.s03.kp01.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch08.s04.kp01",
+      "batch": 2,
+      "U": 1217,
+      "L": 10,
+      "N": 1,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch08.s04.kp01.card01.block.013",
+        "ha.ch08.s04.kp01.card01.block.014",
+        "ha.ch08.s04.kp01.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch09.s01.kp01",
+      "batch": 3,
+      "U": 889,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 10,
+      "mappedBlocks": [
+        "ha.ch09.s01.kp01.card01.block.010",
+        "ha.ch09.s01.kp01.card01.block.011",
+        "ha.ch09.s01.kp01.card01.block.012"
+      ]
+    },
+    {
+      "id": "ha.ch09.s02.kp01",
+      "batch": 3,
+      "U": 1045,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch09.s02.kp01.card01.block.012",
+        "ha.ch09.s02.kp01.card01.block.013",
+        "ha.ch09.s02.kp01.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch09.s02.kp02",
+      "batch": 3,
+      "U": 1010,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch09.s02.kp02.card01.block.012",
+        "ha.ch09.s02.kp02.card01.block.013",
+        "ha.ch09.s02.kp02.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch09.s02.kp03",
+      "batch": 3,
+      "U": 1033,
+      "L": 10,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 12,
+      "mappedBlocks": [
+        "ha.ch09.s02.kp03.card01.block.012",
+        "ha.ch09.s02.kp03.card01.block.013",
+        "ha.ch09.s02.kp03.card01.block.014"
+      ]
+    },
+    {
+      "id": "ha.ch09.s03.kp03",
+      "batch": 3,
+      "U": 1205,
+      "L": 9,
+      "N": 3,
+      "E": 9,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch09.s03.kp03.card01.block.014",
+        "ha.ch09.s03.kp03.card01.block.015",
+        "ha.ch09.s03.kp03.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch09.s04.kp02",
+      "batch": 3,
+      "U": 1064,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch09.s04.kp02.card01.block.013",
+        "ha.ch09.s04.kp02.card01.block.014",
+        "ha.ch09.s04.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch09.s06.kp01",
+      "batch": 3,
+      "U": 1180,
+      "L": 9,
+      "N": 3,
+      "E": 9,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch09.s06.kp01.card01.block.014",
+        "ha.ch09.s06.kp01.card01.block.015",
+        "ha.ch09.s06.kp01.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch10.s03.kp01",
+      "batch": 3,
+      "U": 1047,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch10.s03.kp01.card01.block.013",
+        "ha.ch10.s03.kp01.card01.block.014",
+        "ha.ch10.s03.kp01.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch10.s03.kp02",
+      "batch": 3,
+      "U": 1150,
+      "L": 8,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch10.s03.kp02.card01.block.014",
+        "ha.ch10.s03.kp02.card01.block.015",
+        "ha.ch10.s03.kp02.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch10.s04.kp01",
+      "batch": 3,
+      "U": 1073,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch10.s04.kp01.card01.block.013",
+        "ha.ch10.s04.kp01.card01.block.014",
+        "ha.ch10.s04.kp01.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch10.s04.kp02",
+      "batch": 3,
+      "U": 1191,
+      "L": 10,
+      "N": 3,
+      "E": 9,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch10.s04.kp02.card01.block.014",
+        "ha.ch10.s04.kp02.card01.block.015",
+        "ha.ch10.s04.kp02.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch11.s01.kp03",
+      "batch": 4,
+      "U": 1075,
+      "L": 11,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch11.s01.kp03.card01.block.013",
+        "ha.ch11.s01.kp03.card01.block.014",
+        "ha.ch11.s01.kp03.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch11.s03.kp01",
+      "batch": 4,
+      "U": 811,
+      "L": 10,
+      "N": 2,
+      "E": 6,
+      "oldBlockCount": 10,
+      "mappedBlocks": [
+        "ha.ch11.s03.kp01.card01.block.010",
+        "ha.ch11.s03.kp01.card01.block.011",
+        "ha.ch11.s03.kp01.card01.block.012"
+      ]
+    },
+    {
+      "id": "ha.ch11.s05.kp02",
+      "batch": 4,
+      "U": 1023,
+      "L": 10,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch11.s05.kp02.card01.block.013",
+        "ha.ch11.s05.kp02.card01.block.014",
+        "ha.ch11.s05.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch12.s02.kp03",
+      "batch": 4,
+      "U": 1105,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch12.s02.kp03.card01.block.014",
+        "ha.ch12.s02.kp03.card01.block.015",
+        "ha.ch12.s02.kp03.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch12.s04.kp02",
+      "batch": 4,
+      "U": 1109,
+      "L": 9,
+      "N": 3,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch12.s04.kp02.card01.block.014",
+        "ha.ch12.s04.kp02.card01.block.015",
+        "ha.ch12.s04.kp02.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch12.s04.kp04",
+      "batch": 4,
+      "U": 1152,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch12.s04.kp04.card01.block.014",
+        "ha.ch12.s04.kp04.card01.block.015",
+        "ha.ch12.s04.kp04.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch11.s02.kp02",
+      "batch": 4,
+      "U": 1235,
+      "L": 8,
+      "N": 3,
+      "E": 9,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch11.s02.kp02.card01.block.014",
+        "ha.ch11.s02.kp02.card01.block.015",
+        "ha.ch11.s02.kp02.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch12.s02.kp02",
+      "batch": 4,
+      "U": 1079,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch12.s02.kp02.card01.block.013",
+        "ha.ch12.s02.kp02.card01.block.014",
+        "ha.ch12.s02.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch12.s04.kp03",
+      "batch": 4,
+      "U": 1034,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch12.s04.kp03.card01.block.013",
+        "ha.ch12.s04.kp03.card01.block.014",
+        "ha.ch12.s04.kp03.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch13.s01.kp01",
+      "batch": 5,
+      "U": 1209,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch13.s01.kp01.card01.block.013",
+        "ha.ch13.s01.kp01.card01.block.014",
+        "ha.ch13.s01.kp01.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch13.s02.kp02",
+      "batch": 5,
+      "U": 1100,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch13.s02.kp02.card01.block.013",
+        "ha.ch13.s02.kp02.card01.block.014",
+        "ha.ch13.s02.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch13.s03.kp03",
+      "batch": 5,
+      "U": 1135,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch13.s03.kp03.card01.block.013",
+        "ha.ch13.s03.kp03.card01.block.014",
+        "ha.ch13.s03.kp03.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch13.s04.kp02",
+      "batch": 5,
+      "U": 1274,
+      "L": 10,
+      "N": 2,
+      "E": 9,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch13.s04.kp02.card01.block.014",
+        "ha.ch13.s04.kp02.card01.block.015",
+        "ha.ch13.s04.kp02.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch13.s05.kp02",
+      "batch": 5,
+      "U": 1059,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch13.s05.kp02.card01.block.013",
+        "ha.ch13.s05.kp02.card01.block.014",
+        "ha.ch13.s05.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch13.s06.kp01",
+      "batch": 5,
+      "U": 1259,
+      "L": 10,
+      "N": 2,
+      "E": 9,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch13.s06.kp01.card01.block.014",
+        "ha.ch13.s06.kp01.card01.block.015",
+        "ha.ch13.s06.kp01.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch14.s02.kp01",
+      "batch": 5,
+      "U": 1181,
+      "L": 8,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch14.s02.kp01.card01.block.014",
+        "ha.ch14.s02.kp01.card01.block.015",
+        "ha.ch14.s02.kp01.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch14.s02.kp02",
+      "batch": 5,
+      "U": 1036,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch14.s02.kp02.card01.block.013",
+        "ha.ch14.s02.kp02.card01.block.014",
+        "ha.ch14.s02.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch14.s03.kp03",
+      "batch": 5,
+      "U": 1081,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch14.s03.kp03.card01.block.013",
+        "ha.ch14.s03.kp03.card01.block.014",
+        "ha.ch14.s03.kp03.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch14.s05.kp02",
+      "batch": 5,
+      "U": 1074,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch14.s05.kp02.card01.block.013",
+        "ha.ch14.s05.kp02.card01.block.014",
+        "ha.ch14.s05.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch14.s06.kp01",
+      "batch": 5,
+      "U": 1190,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch14.s06.kp01.card01.block.014",
+        "ha.ch14.s06.kp01.card01.block.015",
+        "ha.ch14.s06.kp01.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch14.s06.kp02",
+      "batch": 5,
+      "U": 1214,
+      "L": 8,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch14.s06.kp02.card01.block.014",
+        "ha.ch14.s06.kp02.card01.block.015",
+        "ha.ch14.s06.kp02.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch15.s01.kp01",
+      "batch": 6,
+      "U": 1249,
+      "L": 10,
+      "N": 2,
+      "E": 9,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch15.s01.kp01.card01.block.014",
+        "ha.ch15.s01.kp01.card01.block.015",
+        "ha.ch15.s01.kp01.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch15.s01.kp02",
+      "batch": 6,
+      "U": 1067,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch15.s01.kp02.card01.block.013",
+        "ha.ch15.s01.kp02.card01.block.014",
+        "ha.ch15.s01.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch15.s02.kp02",
+      "batch": 6,
+      "U": 1090,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch15.s02.kp02.card01.block.013",
+        "ha.ch15.s02.kp02.card01.block.014",
+        "ha.ch15.s02.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch15.s02.kp03",
+      "batch": 6,
+      "U": 1197,
+      "L": 10,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch15.s02.kp03.card01.block.014",
+        "ha.ch15.s02.kp03.card01.block.015",
+        "ha.ch15.s02.kp03.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch15.s03.kp02",
+      "batch": 6,
+      "U": 1083,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch15.s03.kp02.card01.block.013",
+        "ha.ch15.s03.kp02.card01.block.014",
+        "ha.ch15.s03.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch15.s05.kp01",
+      "batch": 6,
+      "U": 1168,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch15.s05.kp01.card01.block.014",
+        "ha.ch15.s05.kp01.card01.block.015",
+        "ha.ch15.s05.kp01.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch15.s05.kp02",
+      "batch": 6,
+      "U": 1029,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch15.s05.kp02.card01.block.013",
+        "ha.ch15.s05.kp02.card01.block.014",
+        "ha.ch15.s05.kp02.card01.block.015"
+      ]
+    },
+    {
+      "id": "ha.ch16.s03.kp02",
+      "batch": 6,
+      "U": 1201,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch16.s03.kp02.card01.block.014",
+        "ha.ch16.s03.kp02.card01.block.015",
+        "ha.ch16.s03.kp02.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch16.s04.kp01",
+      "batch": 6,
+      "U": 1249,
+      "L": 9,
+      "N": 2,
+      "E": 8,
+      "oldBlockCount": 14,
+      "mappedBlocks": [
+        "ha.ch16.s04.kp01.card01.block.014",
+        "ha.ch16.s04.kp01.card01.block.015",
+        "ha.ch16.s04.kp01.card01.block.016"
+      ]
+    },
+    {
+      "id": "ha.ch16.s05.kp02",
+      "batch": 6,
+      "U": 1046,
+      "L": 9,
+      "N": 2,
+      "E": 7,
+      "oldBlockCount": 13,
+      "mappedBlocks": [
+        "ha.ch16.s05.kp02.card01.block.013",
+        "ha.ch16.s05.kp02.card01.block.014",
+        "ha.ch16.s05.kp02.card01.block.015"
+      ]
+    }
+  ],
+  "scope": "Exact append delta, complete parent restoration, syntax and producer; semantic author review is separately recorded",
+  "targetIds": [
+    "ha.ch02.s04.kp03",
+    "ha.ch03.s03.kp02",
+    "ha.ch04.s04.kp03",
+    "ha.ch05.s02.kp01",
+    "ha.ch05.s03.kp02",
+    "ha.ch05.s04.kp01",
+    "ha.ch05.s04.kp02",
+    "ha.ch06.s01.kp01",
+    "ha.ch06.s02.kp01",
+    "ha.ch06.s02.kp02",
+    "ha.ch06.s04.kp01",
+    "ha.ch07.s01.kp02",
+    "ha.ch07.s04.kp01",
+    "ha.ch08.s02.kp01",
+    "ha.ch08.s03.kp01",
+    "ha.ch08.s03.kp03",
+    "ha.ch08.s04.kp01",
+    "ha.ch09.s01.kp01",
+    "ha.ch09.s02.kp01",
+    "ha.ch09.s02.kp02",
+    "ha.ch09.s02.kp03",
+    "ha.ch09.s03.kp03",
+    "ha.ch09.s04.kp02",
+    "ha.ch09.s06.kp01",
+    "ha.ch10.s02.kp01",
+    "ha.ch10.s03.kp01",
+    "ha.ch10.s03.kp02",
+    "ha.ch10.s04.kp01",
+    "ha.ch10.s04.kp02",
+    "ha.ch11.s01.kp03",
+    "ha.ch11.s02.kp02",
+    "ha.ch11.s03.kp01",
+    "ha.ch11.s05.kp02",
+    "ha.ch12.s02.kp02",
+    "ha.ch12.s02.kp03",
+    "ha.ch12.s04.kp02",
+    "ha.ch12.s04.kp03",
+    "ha.ch12.s04.kp04",
+    "ha.ch13.s01.kp01",
+    "ha.ch13.s02.kp02",
+    "ha.ch13.s03.kp03",
+    "ha.ch13.s04.kp02",
+    "ha.ch13.s05.kp02",
+    "ha.ch13.s06.kp01",
+    "ha.ch14.s02.kp01",
+    "ha.ch14.s02.kp02",
+    "ha.ch14.s03.kp03",
+    "ha.ch14.s05.kp02",
+    "ha.ch14.s06.kp01",
+    "ha.ch14.s06.kp02",
+    "ha.ch15.s01.kp01",
+    "ha.ch15.s01.kp02",
+    "ha.ch15.s02.kp01",
+    "ha.ch15.s02.kp02",
+    "ha.ch15.s02.kp03",
+    "ha.ch15.s03.kp02",
+    "ha.ch15.s05.kp01",
+    "ha.ch15.s05.kp02",
+    "ha.ch16.s02.kp02",
+    "ha.ch16.s03.kp02",
+    "ha.ch16.s04.kp01",
+    "ha.ch16.s05.kp02"
+  ]
+}

@@ -1,0 +1,41 @@
+# Normalize line endings: store LF in the repository.
+* text=auto
+
+# The Unix launcher must stay LF and executable in the repository,
+# otherwise GitHub Actions runners report "Permission denied".
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+*.bat text eol=crlf
+
+# The frozen Ch1 authoring fragment's byte gate was locked with CRLF bytes.
+# Keep the existing LF Git blob, but check out identical frozen bytes on all OSes.
+content-src/hello-agents/chapters/ch01.json text eol=crlf
+
+# The runtime Full Course byte hash is frozen; Windows checkout must retain LF.
+app/src/main/assets/content/hello-agents/hello-agents-full-v3.0.json text eol=lf
+
+# Generated / machine-specific files.
+*.png binary
+*.jar binary
+*.docx binary
+*.apk binary
+
+# Preserve the exact E4 fixture bytes already verified inside the test APK.
+app/src/androidTest/assets/content/hello-agents/e4-ch01-chapter-questions.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve the exact original Git F parent for A17 compatibility guards.
+app/src/androidTest/assets/p6-02f/f-question2-parent.json text eol=lf
+
+/app/src/androidTest/assets/p6-02g/a17-worked-parent.json -text
+/app/src/androidTest/assets/p6-02g/d2-budget-parent.json -text
+/app/src/androidTest/assets/p6-02g/must-code-final-parent.json -text
+
+# B3-04 U-01 acceptance evidence holds a frozen 54-entry SHA-256 manifest over
+# bytes produced by Windows Gradle runs (mostly CRLF). Keep the exact bytes in
+# the repository so the manifest stays verifiable from a fresh clone; `diff`
+# stays enabled so the archived logs/XML/diffs remain reviewable as text.
+docs/evidence/b3-04/** -text diff
+
+# Current runtime assets and authored source references must be byte-exact on every OS.
+app/src/main/assets/content/hello-agents/beginner*.json text eol=lf
+app/src/main/assets/content/beginner/*.json text eol=lf

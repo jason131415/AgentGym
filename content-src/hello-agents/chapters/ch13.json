@@ -1,0 +1,2884 @@
+{
+  "chapter": {
+    "id": "ha.ch13",
+    "title": "第十三章 智能旅行助手",
+    "order": 13,
+    "summary": "理解旅行助手的分层架构、多 Agent 协作与用户控制。",
+    "sections": [
+      {
+        "id": "ha.ch13.s01",
+        "title": "项目概述与架构设计",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch13.s01.kp01",
+            "title": "从复杂业务到 Agent 应用",
+            "summary": "旅行规划需结合需求、景点、天气、酒店、预算和展示。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s01.kp01.card01",
+                "title": "从复杂业务到 Agent 应用",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "旅行规划需结合需求、景点、天气、酒店、预算和展示。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "真实产品包含 Agent、工具、业务 API、数据模型和 UI，不能靠一次模型调用覆盖全流程。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "先拆解信息获取、规划和展示职责，再确定各层接口。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.1 项目概述与架构设计",
+                  "13.1.1 为什么需要智能旅行助手"
+                ],
+                "lineStart": 21,
+                "lineEnd": 29,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.1 项目概述与架构设计",
+                  "13.1.2 技术架构概览"
+                ],
+                "lineStart": 31,
+                "lineEnd": 47,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch13.s01.kp02",
+            "title": "分层架构与端到端数据流",
+            "summary": "前端收集与展示，后端校验并编排，Agent 决策，外部服务供数据。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s01.kp02.card01",
+                "title": "分层架构与端到端数据流",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "前端收集与展示，后端校验并编排，Agent 决策，外部服务供数据。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "请求沿前端、API、Agent 和服务流转，结构化结果再返回前端。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "每层只承担自身职责，避免把推理塞进 UI 或让 Agent 渲染页面。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.002"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.1 项目概述与架构设计",
+                  "13.1.2 技术架构概览"
+                ],
+                "lineStart": 31,
+                "lineEnd": 47,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.2 数据模型设计",
+                  "13.2.1 Web 应用中的数据流转"
+                ],
+                "lineStart": 159,
+                "lineEnd": 167,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch13.s02",
+        "title": "数据模型设计",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch13.s02.kp01",
+            "title": "类型化模型与边界验证",
+            "summary": "类型、可选字段和验证规则让 API 数据结构可检查。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s02.kp01.card01",
+                "title": "类型化模型与边界验证",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "类型、可选字段和验证规则让 API 数据结构可检查。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "裸字典容易在字段缺失或类型错误时晚发现问题；类型模型明确请求与响应契约。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "在进入规划逻辑前校验输入，并对返回结构进行约束。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.2 数据模型设计",
+                  "13.2.2 从字典到 Pydantic 模型"
+                ],
+                "lineStart": 169,
+                "lineEnd": 170,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.2 数据模型设计",
+                  "13.2.3 Pydantic 的核心概念"
+                ],
+                "lineStart": 218,
+                "lineEnd": 222,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch13.s02.kp02",
+            "title": "自底向上的嵌套模型",
+            "summary": "先定义稳定小对象，再组合景点、日程与总计划。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s02.kp02.card01",
+                "title": "自底向上的嵌套模型",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "先定义稳定小对象，再组合景点、日程与总计划。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "Location 等基础对象被多个业务对象复用；DayPlan 组合一天内容，TripPlan 组合全程。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "模型关系按业务含义逐层构造，保持前后端语义一致。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.004"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.2 数据模型设计",
+                  "13.2.4 自底向上的模型设计"
+                ],
+                "lineStart": 263,
+                "lineEnd": 267,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.2 数据模型设计",
+                  "13.2.5 数据模型在 Web 应用中的应用"
+                ],
+                "lineStart": 388,
+                "lineEnd": 405,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch13.s03",
+        "title": "多智能体协作设计",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch13.s03.kp01",
+            "title": "拆分专业 Agent 的价值",
+            "summary": "专业分工使提示词、工具权限与测试边界更清楚。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s03.kp01.card01",
+                "title": "拆分专业 Agent 的价值",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "专业分工使提示词、工具权限与测试边界更清楚。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "搜索景点、查天气、找酒店和规划行程的输入与工具不同，可独立改进。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "按任务职责拆分，避免单个 Agent 的提示词和权限无限膨胀。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.3 多智能体协作设计",
+                  "13.3.1 为何需要多智能体"
+                ],
+                "lineStart": 442,
+                "lineEnd": 452,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.3 多智能体协作设计",
+                  "13.3.2 Agent 角色设计"
+                ],
+                "lineStart": 470,
+                "lineEnd": 483,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch13.s03.kp02",
+            "title": "Agent 的输入、工具与输出边界",
+            "summary": "每个 Agent 需要明确输入、所用工具、输出和不负责的事。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s03.kp02.card01",
+                "title": "Agent 的输入、工具与输出边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "每个 Agent 需要明确输入、所用工具、输出和不负责的事。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "景点、天气、酒店 Agent 获取专业信息；Planner 整合这些结果形成计划。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "不要让 Planner 重复所有搜索，或让专业 Agent 决定最终页面呈现。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.006"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.3 多智能体协作设计",
+                  "13.3.2 Agent 角色设计"
+                ],
+                "lineStart": 470,
+                "lineEnd": 485,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch13.s03.kp03",
+            "title": "协作流程与 Context Handoff",
+            "summary": "专业 Agent 的结果需清晰交接给最终规划 Agent。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s03.kp03.card01",
+                "title": "协作流程与 Context Handoff",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "专业 Agent 的结果需清晰交接给最终规划 Agent。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "Query Builder 把用户要求和多方结果组织为受约束的上下文，减少信息遗漏。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "先收集并结构化结果，再交给 Planner 形成 TripPlan。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.007",
+                  "ha.q.ch13.014"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.3 多智能体协作设计"
+                ],
+                "lineStart": 561,
+                "lineEnd": 604,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch13.s04",
+        "title": "MCP 工具集成详解",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch13.s04.kp01",
+            "title": "标准 Tool/MCP 边界",
+            "summary": "工具描述和参数标准化，使 Agent 可选择能力并隔离底层 API。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s03.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s04.kp01.card01",
+                "title": "标准 Tool/MCP 边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "工具描述和参数标准化，使 Agent 可选择能力并隔离底层 API。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "业务 Agent 依赖稳定工具接口，而底层服务请求和响应细节留在工具层。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "外部 API 变化时优先调整适配层，保持 Agent 职责稳定。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.4 MCP 工具集成详解",
+                  "13.4.1 为什么不直接调用 API"
+                ],
+                "lineStart": 644,
+                "lineEnd": 648,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.4 MCP 工具集成详解",
+                  "13.4.2 高德地图 MCP 集成"
+                ],
+                "lineStart": 675,
+                "lineEnd": 690,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch13.s04.kp02",
+            "title": "工具生命周期与共享能力",
+            "summary": "多个 Agent 可共享工具实例，固定数据增强也可留在 Service 层。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s04.kp02.card01",
+                "title": "工具生命周期与共享能力",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "多个 Agent 可共享工具实例，固定数据增强也可留在 Service 层。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "共享实例减少重复服务进程并统一入口；不需 Agent 自主选择的固定操作不必包装成工具。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "按是否需要 Agent 决策来确定 Tool 或普通 Service。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.4 MCP 工具集成详解",
+                  "13.4.3 共享 MCP 实例"
+                ],
+                "lineStart": 774,
+                "lineEnd": 780,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.4 MCP 工具集成详解",
+                  "13.4.4 Unsplash 图片 API 集成"
+                ],
+                "lineStart": 824,
+                "lineEnd": 828,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch13.s05",
+        "title": "前端开发详解",
+        "order": 5,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch13.s05.kp01",
+            "title": "前后端数据契约",
+            "summary": "后端类型化响应应与前端模型保持同一业务语义。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s05.kp01.card01",
+                "title": "前后端数据契约",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "后端类型化响应应与前端模型保持同一业务语义。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "明确字段与嵌套关系可让结构变更更早暴露，UI 只消费已定义的结果。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "变更 TripPlan 时同时检查 API 返回与前端类型及显示逻辑。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.010"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.5 前端开发详解",
+                  "13.5.1 前后端分离的 Web 架构"
+                ],
+                "lineStart": 910,
+                "lineEnd": 916,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.5 前端开发详解",
+                  "13.5.2 类型定义"
+                ],
+                "lineStart": 947,
+                "lineEnd": 961,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch13.s05.kp02",
+            "title": "异步 Agent 任务的用户状态",
+            "summary": "耗时规划要让用户看见加载、成功或失败状态。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s05.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s05.kp02.card01",
+                "title": "异步 Agent 任务的用户状态",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "耗时规划要让用户看见加载、成功或失败状态。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "状态反馈减少误以为卡死和重复提交；完成后才切换到结果展示。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "UI 区分 idle、loading、success、error，并给失败留出可恢复路径。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.6 功能实现详解",
+                  "13.6.2 加载进度条"
+                ],
+                "lineStart": 1313,
+                "lineEnd": 1317,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch13.s06",
+        "title": "功能实现详解",
+        "order": 6,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch13.s06.kp01",
+            "title": "业务逻辑放在正确层",
+            "summary": "依赖完整业务上下文的预算估算应在规划层统一处理。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s05.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s06.kp01.card01",
+                "title": "业务逻辑放在正确层",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "依赖完整业务上下文的预算估算应在规划层统一处理。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "规划层已有景点、酒店和餐饮信息；前端重复计算核心规则会造成结果分歧。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "前端展示结构化预算，业务规则由掌握完整上下文的一层负责。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.012"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.6 功能实现详解",
+                  "13.6.1 预算计算功能"
+                ],
+                "lineStart": 1244,
+                "lineEnd": 1248,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch13.s06.kp02",
+            "title": "用户编辑与状态一致性",
+            "summary": "AI 计划是建议，用户可编辑、取消、保存并导出最终状态。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch13.s06.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-13"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch13.s06.kp02.card01",
+                "title": "用户编辑与状态一致性",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "AI 计划是建议，用户可编辑、取消、保存并导出最终状态。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "进入编辑先保存原计划，取消时恢复，保存后同步相关视图；导出使用确认后的计划。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "确保修改、展示和导出引用同一最终状态。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch13.013",
+                  "ha.q.ch13.015"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.6 功能实现详解",
+                  "13.6.3 行程编辑功能"
+                ],
+                "lineStart": 1354,
+                "lineEnd": 1358,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter13/第十三章 智能旅行助手.md",
+                "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+                "headingPath": [
+                  "第十三章 智能旅行助手",
+                  "13.6 功能实现详解",
+                  "13.6.4 导出功能"
+                ],
+                "lineStart": 1428,
+                "lineEnd": 1430,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch13.001",
+      "ha.qt.ch13.002",
+      "ha.qt.ch13.003",
+      "ha.qt.ch13.004",
+      "ha.qt.ch13.005",
+      "ha.qt.ch13.006",
+      "ha.qt.ch13.007",
+      "ha.qt.ch13.008",
+      "ha.qt.ch13.009",
+      "ha.qt.ch13.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch13.001",
+      "knowledgePointIds": [
+        "ha.ch13.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "旅行助手能聊天却不能生成可用行程，团队应先检查什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "需求、外部数据、规划与展示是否组成完整链路"
+        },
+        {
+          "id": "b",
+          "text": "只增加聊天欢迎语"
+        },
+        {
+          "id": "c",
+          "text": "让一次 LLM 调用替代全部服务"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "行程依赖多种数据和组织展示；欢迎语与单次调用都无法补齐完整业务链路。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.1 项目概述与架构设计",
+            "13.1.1 为什么需要智能旅行助手"
+          ],
+          "lineStart": 21,
+          "lineEnd": 29,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.1 项目概述与架构设计",
+            "13.1.2 技术架构概览"
+          ],
+          "lineStart": 31,
+          "lineEnd": 47,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.002",
+      "knowledgePointIds": [
+        "ha.ch13.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "页面需要最新天气并生成行程，应怎样分配职责？",
+      "options": [
+        {
+          "id": "a",
+          "text": "前端提交请求，后端调用 Agent 与服务后返回结构化计划"
+        },
+        {
+          "id": "b",
+          "text": "前端直接承担全部 Agent 推理"
+        },
+        {
+          "id": "c",
+          "text": "让外部天气服务渲染最终页面"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "前端负责交互和展示，Agent 组织任务，服务提供数据；把推理交给 UI 或让天气服务渲染都越界。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.1 项目概述与架构设计",
+            "13.1.2 技术架构概览"
+          ],
+          "lineStart": 31,
+          "lineEnd": 47,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.1 Web 应用中的数据流转"
+          ],
+          "lineStart": 159,
+          "lineEnd": 167,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.003",
+      "knowledgePointIds": [
+        "ha.ch13.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "外部服务偶尔漏掉地点字段，怎样减少错误传到页面？",
+      "options": [
+        {
+          "id": "a",
+          "text": "在数据模型边界验证必填与可选字段"
+        },
+        {
+          "id": "b",
+          "text": "让页面自行猜测所有缺失字段"
+        },
+        {
+          "id": "c",
+          "text": "取消请求和响应的数据契约"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "类型模型能及早发现或明确处理字段缺失；页面猜测和取消契约会扩大不一致。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.2 从字典到 Pydantic 模型"
+          ],
+          "lineStart": 169,
+          "lineEnd": 170,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.3 Pydantic 的核心概念"
+          ],
+          "lineStart": 218,
+          "lineEnd": 222,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.004",
+      "knowledgePointIds": [
+        "ha.ch13.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "景点、酒店都需要位置，行程又包含多个日程，应怎样建模？",
+      "options": [
+        {
+          "id": "a",
+          "text": "复用位置模型，再逐层组合日程与总计划"
+        },
+        {
+          "id": "b",
+          "text": "每个页面复制一套互不一致的位置字段"
+        },
+        {
+          "id": "c",
+          "text": "只保留无结构的文本结果"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "自底向上组合减少重复并保持一致；复制字段或纯文本会失去可验证的对象关系。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.4 自底向上的模型设计"
+          ],
+          "lineStart": 263,
+          "lineEnd": 267,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.5 数据模型在 Web 应用中的应用"
+          ],
+          "lineStart": 388,
+          "lineEnd": 405,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.005",
+      "knowledgePointIds": [
+        "ha.ch13.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "一个 Agent 同时搜索酒店、天气和景点，提示词难维护，应如何改进？",
+      "options": [
+        {
+          "id": "a",
+          "text": "按专业任务拆分 Agent 并明确工具边界"
+        },
+        {
+          "id": "b",
+          "text": "继续把所有规则堆入同一提示词"
+        },
+        {
+          "id": "c",
+          "text": "让页面直接替代信息检索"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "专业角色使提示词和工具权限聚焦；继续堆规则会加剧复杂度，页面也不负责专业搜索。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计",
+            "13.3.1 为何需要多智能体"
+          ],
+          "lineStart": 442,
+          "lineEnd": 452,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计",
+            "13.3.2 Agent 角色设计"
+          ],
+          "lineStart": 470,
+          "lineEnd": 483,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.006",
+      "knowledgePointIds": [
+        "ha.ch13.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Planner 已收到景点与天气结果，下一步最合适的职责是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "整合结构化信息形成行程"
+        },
+        {
+          "id": "b",
+          "text": "重新执行所有专业搜索且忽略已有结果"
+        },
+        {
+          "id": "c",
+          "text": "直接修改前端组件布局"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Planner 负责综合信息；重复搜索浪费已有结果，页面布局属于前端而非规划职责。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计",
+            "13.3.2 Agent 角色设计"
+          ],
+          "lineStart": 470,
+          "lineEnd": 485,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.007",
+      "knowledgePointIds": [
+        "ha.ch13.s03.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "酒店和天气 Agent 都返回了结果，但 Planner 经常漏用天气，怎样修复交接？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用清晰的查询构建汇总需求和各 Agent 结果"
+        },
+        {
+          "id": "b",
+          "text": "让 Planner 猜测未传入的天气"
+        },
+        {
+          "id": "c",
+          "text": "只改用户界面颜色"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "显式上下文交接能让 Planner 使用天气信息；未传入的信息无法可靠推断，界面颜色无关。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计"
+          ],
+          "lineStart": 561,
+          "lineEnd": 604,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.008",
+      "knowledgePointIds": [
+        "ha.ch13.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "地图服务更换响应格式，怎样减少多个 Agent 的修改？",
+      "options": [
+        {
+          "id": "a",
+          "text": "在共享工具适配层处理格式变化"
+        },
+        {
+          "id": "b",
+          "text": "让每个 Agent 都直接解析新响应"
+        },
+        {
+          "id": "c",
+          "text": "把 API 字段写入前端提示文案"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "标准工具隔离底层变化；分散解析会增加维护面，提示文案不能解决调用契约。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.1 为什么不直接调用 API"
+          ],
+          "lineStart": 644,
+          "lineEnd": 648,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.2 高德地图 MCP 集成"
+          ],
+          "lineStart": 675,
+          "lineEnd": 690,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.009",
+      "knowledgePointIds": [
+        "ha.ch13.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "三个 Agent 都要查地图，而图片只是固定补充数据，应怎样组织？",
+      "options": [
+        {
+          "id": "a",
+          "text": "共享地图工具，图片增强交给普通 Service"
+        },
+        {
+          "id": "b",
+          "text": "为每个 Agent 启动独立地图服务并把所有 API 变成工具"
+        },
+        {
+          "id": "c",
+          "text": "让前端直接代替所有外部服务"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "地图工具可共享以减少资源；固定图片增强无需 Agent 决策，独立进程和全工具化都增加复杂度。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.3 共享 MCP 实例"
+          ],
+          "lineStart": 774,
+          "lineEnd": 780,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.4 Unsplash 图片 API 集成"
+          ],
+          "lineStart": 824,
+          "lineEnd": 828,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.010",
+      "knowledgePointIds": [
+        "ha.ch13.s05.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "后端新增行程字段后页面出现错位，首先应检查什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "API 响应与前端类型模型是否一致"
+        },
+        {
+          "id": "b",
+          "text": "只把按钮颜色改深"
+        },
+        {
+          "id": "c",
+          "text": "让 Agent 直接修改浏览器 DOM"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "前后端契约不一致会导致展示错误；按钮样式无关，Agent 也不应直接负责页面渲染。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.5 前端开发详解",
+            "13.5.1 前后端分离的 Web 架构"
+          ],
+          "lineStart": 910,
+          "lineEnd": 916,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.5 前端开发详解",
+            "13.5.2 类型定义"
+          ],
+          "lineStart": 947,
+          "lineEnd": 961,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.011",
+      "knowledgePointIds": [
+        "ha.ch13.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "规划请求较慢，用户连续点击提交，应优先改善什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "展示加载状态并限制重复操作，明确成功或失败"
+        },
+        {
+          "id": "b",
+          "text": "保持页面无反馈直到完成"
+        },
+        {
+          "id": "c",
+          "text": "让每次点击都再启动同一任务"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "明确异步状态能避免误判卡死和重复请求；无反馈或反复启动都会加重问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.2 加载进度条"
+          ],
+          "lineStart": 1313,
+          "lineEnd": 1317,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.012",
+      "knowledgePointIds": [
+        "ha.ch13.s06.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "页面预算与行程预算不一致，根因是两边各算一次，怎样修复？",
+      "options": [
+        {
+          "id": "a",
+          "text": "在掌握完整数据的规划层统一预算规则"
+        },
+        {
+          "id": "b",
+          "text": "让每个页面维护独立计算公式"
+        },
+        {
+          "id": "c",
+          "text": "只隐藏预算差异"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "统一业务规则保证一致；各页复制公式会继续分歧，隐藏差异不解决错误。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.1 预算计算功能"
+          ],
+          "lineStart": 1244,
+          "lineEnd": 1248,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.013",
+      "knowledgePointIds": [
+        "ha.ch13.s06.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "用户修改景点后取消编辑，随后导出，正确行为是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "恢复编辑前计划并导出当前确认状态"
+        },
+        {
+          "id": "b",
+          "text": "仍导出未保存的临时修改"
+        },
+        {
+          "id": "c",
+          "text": "让 AI 禁止用户修改结果"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "取消应恢复原状态，导出取最终确认计划；临时编辑不是已保存结果，AI 建议也不剥夺用户控制。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.3 行程编辑功能"
+          ],
+          "lineStart": 1354,
+          "lineEnd": 1358,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.4 导出功能"
+          ],
+          "lineStart": 1428,
+          "lineEnd": 1430,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.014",
+      "knowledgePointIds": [
+        "ha.ch13.s03.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "专业 Agent 结果格式不一，Planner 经常遗漏酒店信息，应如何处理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "统一结构化输出并在交接上下文明确酒店结果"
+        },
+        {
+          "id": "b",
+          "text": "只要求 Planner 猜测缺失字段"
+        },
+        {
+          "id": "c",
+          "text": "让酒店 Agent 直接渲染页面"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "结构化交接减少信息遗漏；猜测无法恢复缺失内容，专业 Agent 不承担页面渲染。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计"
+          ],
+          "lineStart": 561,
+          "lineEnd": 604,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch13.015",
+      "knowledgePointIds": [
+        "ha.ch13.s06.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "用户保存修改后的计划，但地图仍显示旧景点，最需要修复什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保存后同步各视图使用的最终计划状态"
+        },
+        {
+          "id": "b",
+          "text": "仅修改导出按钮文案"
+        },
+        {
+          "id": "c",
+          "text": "取消所有用户编辑能力"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "保存后地图与行程应读取同一确认状态；文案不修复数据不同步，取消编辑也回避了用户需求。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.3 行程编辑功能"
+          ],
+          "lineStart": 1354,
+          "lineEnd": 1358,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.4 导出功能"
+          ],
+          "lineStart": 1428,
+          "lineEnd": 1430,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch13.001",
+      "knowledgePointIds": [
+        "ha.ch13.s01.kp01",
+        "ha.ch13.s01.kp02",
+        "ha.ch13.s02.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "旅行助手页面收到不完整请求却直接开始规划，怎样修复架构？",
+      "options": [
+        {
+          "id": "a",
+          "text": "前端提交结构化请求，后端校验后再交给 Agent"
+        },
+        {
+          "id": "b",
+          "text": "让页面自行承担全部规划"
+        },
+        {
+          "id": "c",
+          "text": "取消输入模型直接传裸文本"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "分层数据流需要 API 边界校验；页面不承担 Agent 推理，裸文本也无法保证字段完整。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.1 项目概述与架构设计",
+            "13.1.1 为什么需要智能旅行助手"
+          ],
+          "lineStart": 21,
+          "lineEnd": 29,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.1 项目概述与架构设计",
+            "13.1.2 技术架构概览"
+          ],
+          "lineStart": 31,
+          "lineEnd": 47,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.1 项目概述与架构设计",
+            "13.1.2 技术架构概览"
+          ],
+          "lineStart": 31,
+          "lineEnd": 47,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.1 Web 应用中的数据流转"
+          ],
+          "lineStart": 159,
+          "lineEnd": 167,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.2 从字典到 Pydantic 模型"
+          ],
+          "lineStart": 169,
+          "lineEnd": 170,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.3 Pydantic 的核心概念"
+          ],
+          "lineStart": 218,
+          "lineEnd": 222,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "用户遗漏出发日期。"
+    },
+    {
+      "id": "ha.qt.ch13.002",
+      "knowledgePointIds": [
+        "ha.ch13.s02.kp02",
+        "ha.ch13.s03.kp02",
+        "ha.ch13.s03.kp03"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "酒店 Agent 返回自由文本，Planner 经常漏掉位置，怎样改进？",
+      "options": [
+        {
+          "id": "a",
+          "text": "定义可组合的数据模型并明确上下文交接"
+        },
+        {
+          "id": "b",
+          "text": "让 Planner 猜测酒店位置"
+        },
+        {
+          "id": "c",
+          "text": "只增加搜索次数"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "嵌套模型和清晰交接能保留酒店位置；猜测与重复搜索都不能修复输出契约。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.4 自底向上的模型设计"
+          ],
+          "lineStart": 263,
+          "lineEnd": 267,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.5 数据模型在 Web 应用中的应用"
+          ],
+          "lineStart": 388,
+          "lineEnd": 405,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计",
+            "13.3.2 Agent 角色设计"
+          ],
+          "lineStart": 470,
+          "lineEnd": 485,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计"
+          ],
+          "lineStart": 561,
+          "lineEnd": 604,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "团队正在接入多 Agent 规划。"
+    },
+    {
+      "id": "ha.qt.ch13.003",
+      "knowledgePointIds": [
+        "ha.ch13.s03.kp01",
+        "ha.ch13.s04.kp01",
+        "ha.ch13.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "景点和酒店 Agent 都使用地图能力，图片仅在结果生成后固定补充，如何组织？",
+      "options": [
+        {
+          "id": "a",
+          "text": "共享地图工具，图片由普通 Service 补充"
+        },
+        {
+          "id": "b",
+          "text": "每个 Agent 启动独立地图服务并把图片也强制变成 Tool"
+        },
+        {
+          "id": "c",
+          "text": "把所有外部调用放入前端"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "专业 Agent 可共享标准工具；固定数据增强无需 Agent 决策，重复实例和前端直连会破坏边界。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计",
+            "13.3.1 为何需要多智能体"
+          ],
+          "lineStart": 442,
+          "lineEnd": 452,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计",
+            "13.3.2 Agent 角色设计"
+          ],
+          "lineStart": 470,
+          "lineEnd": 483,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.1 为什么不直接调用 API"
+          ],
+          "lineStart": 644,
+          "lineEnd": 648,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.2 高德地图 MCP 集成"
+          ],
+          "lineStart": 675,
+          "lineEnd": 690,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.3 共享 MCP 实例"
+          ],
+          "lineStart": 774,
+          "lineEnd": 780,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.4 Unsplash 图片 API 集成"
+          ],
+          "lineStart": 824,
+          "lineEnd": 828,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "系统开始出现资源占用偏高。"
+    },
+    {
+      "id": "ha.qt.ch13.004",
+      "knowledgePointIds": [
+        "ha.ch13.s01.kp02",
+        "ha.ch13.s05.kp01",
+        "ha.ch13.s05.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "规划较慢，前端不断重复提交且偶尔显示旧结构，优先修复什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "对齐 API 数据契约，并管理加载、成功与失败状态"
+        },
+        {
+          "id": "b",
+          "text": "只加长静态文案"
+        },
+        {
+          "id": "c",
+          "text": "让 Agent 直接操作页面状态"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "API 契约解决结构错配，异步状态避免重复提交；静态文案和 Agent 直控页面不能解决根因。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.1 项目概述与架构设计",
+            "13.1.2 技术架构概览"
+          ],
+          "lineStart": 31,
+          "lineEnd": 47,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.1 Web 应用中的数据流转"
+          ],
+          "lineStart": 159,
+          "lineEnd": 167,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.5 前端开发详解",
+            "13.5.1 前后端分离的 Web 架构"
+          ],
+          "lineStart": 910,
+          "lineEnd": 916,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.5 前端开发详解",
+            "13.5.2 类型定义"
+          ],
+          "lineStart": 947,
+          "lineEnd": 961,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.2 加载进度条"
+          ],
+          "lineStart": 1313,
+          "lineEnd": 1317,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "用户报告结果页偶发异常。"
+    },
+    {
+      "id": "ha.qt.ch13.005",
+      "knowledgePointIds": [
+        "ha.ch13.s02.kp01",
+        "ha.ch13.s06.kp01",
+        "ha.ch13.s06.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "用户修改酒店后预算和导出仍采用旧数据，应怎样处理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保存最终计划并统一重算或更新相关业务结果及导出"
+        },
+        {
+          "id": "b",
+          "text": "只在页面局部替换酒店文字"
+        },
+        {
+          "id": "c",
+          "text": "禁止用户编辑 Agent 输出"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "类型化状态和统一业务规则让预算、展示与导出一致；局部替换与禁用编辑都不能满足需求。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.2 从字典到 Pydantic 模型"
+          ],
+          "lineStart": 169,
+          "lineEnd": 170,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.3 Pydantic 的核心概念"
+          ],
+          "lineStart": 218,
+          "lineEnd": 222,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.1 预算计算功能"
+          ],
+          "lineStart": 1244,
+          "lineEnd": 1248,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.3 行程编辑功能"
+          ],
+          "lineStart": 1354,
+          "lineEnd": 1358,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.4 导出功能"
+          ],
+          "lineStart": 1428,
+          "lineEnd": 1430,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "用户正在确认旅行计划。"
+    },
+    {
+      "id": "ha.qt.ch13.006",
+      "knowledgePointIds": [
+        "ha.ch13.s01.kp01",
+        "ha.ch13.s03.kp01",
+        "ha.ch13.s03.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "设计旅行多 Agent 系统，哪些原则合理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "按专业任务拆分角色"
+        },
+        {
+          "id": "b",
+          "text": "明确每个 Agent 的输入和工具"
+        },
+        {
+          "id": "c",
+          "text": "Planner 汇总专业结果"
+        },
+        {
+          "id": "d",
+          "text": "让每个专业 Agent 独立渲染完整页面"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "专业分工与最终整合各有职责；页面渲染属于前端而非各专业 Agent。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.1 项目概述与架构设计",
+            "13.1.1 为什么需要智能旅行助手"
+          ],
+          "lineStart": 21,
+          "lineEnd": 29,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.1 项目概述与架构设计",
+            "13.1.2 技术架构概览"
+          ],
+          "lineStart": 31,
+          "lineEnd": 47,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计",
+            "13.3.1 为何需要多智能体"
+          ],
+          "lineStart": 442,
+          "lineEnd": 452,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计",
+            "13.3.2 Agent 角色设计"
+          ],
+          "lineStart": 470,
+          "lineEnd": 483,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计",
+            "13.3.2 Agent 角色设计"
+          ],
+          "lineStart": 470,
+          "lineEnd": 485,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch13.007",
+      "knowledgePointIds": [
+        "ha.ch13.s02.kp01",
+        "ha.ch13.s02.kp02",
+        "ha.ch13.s05.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于旅行计划的数据模型与 API，哪些做法合理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先定义可复用的小对象"
+        },
+        {
+          "id": "b",
+          "text": "逐层组合日程与总计划"
+        },
+        {
+          "id": "c",
+          "text": "核对前后端响应语义"
+        },
+        {
+          "id": "d",
+          "text": "让字段缺失在页面静默猜测"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "小模型组合和前后端契约降低结构错误；静默猜测会隐藏边界问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.2 从字典到 Pydantic 模型"
+          ],
+          "lineStart": 169,
+          "lineEnd": 170,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.3 Pydantic 的核心概念"
+          ],
+          "lineStart": 218,
+          "lineEnd": 222,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.4 自底向上的模型设计"
+          ],
+          "lineStart": 263,
+          "lineEnd": 267,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.2 数据模型设计",
+            "13.2.5 数据模型在 Web 应用中的应用"
+          ],
+          "lineStart": 388,
+          "lineEnd": 405,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.5 前端开发详解",
+            "13.5.1 前后端分离的 Web 架构"
+          ],
+          "lineStart": 910,
+          "lineEnd": 916,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.5 前端开发详解",
+            "13.5.2 类型定义"
+          ],
+          "lineStart": 947,
+          "lineEnd": 961,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch13.008",
+      "knowledgePointIds": [
+        "ha.ch13.s03.kp03",
+        "ha.ch13.s04.kp01",
+        "ha.ch13.s04.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于 Agent 协作与外部能力，哪些判断成立？",
+      "options": [
+        {
+          "id": "a",
+          "text": "结构化交接有助于 Planner 综合"
+        },
+        {
+          "id": "b",
+          "text": "标准工具隔离底层 API 细节"
+        },
+        {
+          "id": "c",
+          "text": "多个 Agent 可以复用共享能力"
+        },
+        {
+          "id": "d",
+          "text": "固定的数据增强都必须由 Agent 自主选 Tool"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "交接、封装和共享各解决不同问题；无需 Agent 决策的固定操作可以留在 Service 层。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.3 多智能体协作设计"
+          ],
+          "lineStart": 561,
+          "lineEnd": 604,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.1 为什么不直接调用 API"
+          ],
+          "lineStart": 644,
+          "lineEnd": 648,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.2 高德地图 MCP 集成"
+          ],
+          "lineStart": 675,
+          "lineEnd": 690,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.3 共享 MCP 实例"
+          ],
+          "lineStart": 774,
+          "lineEnd": 780,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.4 Unsplash 图片 API 集成"
+          ],
+          "lineStart": 824,
+          "lineEnd": 828,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch13.009",
+      "knowledgePointIds": [
+        "ha.ch13.s05.kp02",
+        "ha.ch13.s06.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "用户取消编辑后结果页仍显示未保存计划，首要修复什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "恢复原计划并让相关视图读取一致状态"
+        },
+        {
+          "id": "b",
+          "text": "只改变加载动画"
+        },
+        {
+          "id": "c",
+          "text": "将取消操作改成再次调用 Agent"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "取消必须回退编辑状态并刷新显示；加载动画与重新规划都不能正确恢复用户原计划。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.2 加载进度条"
+          ],
+          "lineStart": 1313,
+          "lineEnd": 1317,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.3 行程编辑功能"
+          ],
+          "lineStart": 1354,
+          "lineEnd": 1358,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.4 导出功能"
+          ],
+          "lineStart": 1428,
+          "lineEnd": 1430,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch13.010",
+      "knowledgePointIds": [
+        "ha.ch13.s04.kp02",
+        "ha.ch13.s06.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "预算规则依赖规划数据，图片是固定补充，最佳边界是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "规划层统一预算，普通 Service 处理固定图片增强"
+        },
+        {
+          "id": "b",
+          "text": "前端重复预算规则且所有图片必须由 Agent 选工具"
+        },
+        {
+          "id": "c",
+          "text": "地图工具直接决定页面样式"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "预算应由掌握业务数据的一层统一计算；固定图片增强可由 Service 处理，前端重复规则会不一致。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.3 共享 MCP 实例"
+          ],
+          "lineStart": 774,
+          "lineEnd": 780,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.4 MCP 工具集成详解",
+            "13.4.4 Unsplash 图片 API 集成"
+          ],
+          "lineStart": 824,
+          "lineEnd": 828,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter13/第十三章 智能旅行助手.md",
+          "sourceSha": "497be175bd8da54bc25d0c72548ad00c2e394590",
+          "headingPath": [
+            "第十三章 智能旅行助手",
+            "13.6 功能实现详解",
+            "13.6.1 预算计算功能"
+          ],
+          "lineStart": 1244,
+          "lineEnd": 1248,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    }
+  ]
+}

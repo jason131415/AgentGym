@@ -1,0 +1,37 @@
+﻿chapterId,sectionId,knowledgePointId,cardId,blockIndex,orderIndex,blockId,type,snapshot,snapshotSha256,payloadSha256
+ha.ch01,ha.ch01.s01,ha.ch01.s01.kp01,ha.ch01.s01.kp01.card01,0,0,ha.ch01.s01.kp01.card01.block.000,paragraph,智能体可理解为能感知环境、基于目标做出自主决策，并通过行动影响环境的实体。,71a47f5808ee498192ef1a3ea902023532332f8f7e4d29457112e4d8a937e888,b2c762b01bccd788c8d468db308c8d7999b9abec6acb1322dea40cc459a0c60a
+ha.ch01,ha.ch01.s01,ha.ch01.s01.kp01,ha.ch01.s01.kp01.card01,1,1,ha.ch01.s01.kp01.card01.block.001,bullet_list,"• 环境：智能体所处的外部世界
+• 传感器：获取环境信息的入口
+• 执行器：对环境施加影响的方式
+• 自主性：根据感知和内部状态独立选择行动",c29060e1684edc344f763a819939a4649da7cf60f2247747f701a37590411352,8e0812bcd96809617281c66113f81ede3b26994adde69f6fb030cb6850a4bd85
+ha.ch01,ha.ch01.s01,ha.ch01.s01.kp01,ha.ch01.s01.kp01.card01,2,2,ha.ch01.s01.kp01.card01.block.002,callout,判断一个系统是不是智能体时，不应只看“是否使用 AI”，而应看它是否形成感知、决策、行动的目标导向闭环。,b4e83e5b99c50c67b0d9b5b81e8fe5cf026b9d01867b269aa75c9875fd48b228,c51148cbdae8f42f23ab805c423b5eceb66f68b5f79347f4775fb2a4315402ae
+ha.ch01,ha.ch01.s01,ha.ch01.s01.kp02,ha.ch01.s01.kp02.card01,0,0,ha.ch01.s01.kp02.card01.block.000,numbered_list,"1. 简单反射：当前感知直接映射到动作
+2. 基于模型：维护内部世界状态
+3. 基于目标：选择能达成目标的行动
+4. 基于效用：在多个目标之间权衡满意度
+5. 学习型：通过经验改进决策策略",81ce07ac3f067b3f4d6401429a6e5f0e854ae62baf9a0cb4d61173751062b911,7f32b05f0c98fef083e35e9ade44c7161a81f3188644bb5d472ea2e7ce640676
+ha.ch01,ha.ch01.s01,ha.ch01.s01.kp02,ha.ch01.s01.kp02.card01,1,1,ha.ch01.s01.kp02.card01.block.001,callout,这些类型不是简单的“新替代旧”，而是代表不同决策需求与复杂度。,e57fd3e44859f333b9b9092ecc2469de599e00ca9ed40e01138ad050611aa5b3,89bd93ef0580b234fdd1e2176257773c12329efee4c615b5cc0c3e5301028b34
+ha.ch01,ha.ch01.s01,ha.ch01.s01.kp03,ha.ch01.s01.kp03.card01,0,0,ha.ch01.s01.kp03.card01.block.000,paragraph,LLM 智能体可以把模糊目标拆成子任务，在信息不足时主动调用工具，并根据新的反馈动态调整后续行动。,22794d89bf26bcf1b89695c233c2e998682ce1976a5568b347c2e838a99d4482,0f103d17435d9da2c8ae6e38bed50bd740e31b9fe868003ce020e047268a8cdd
+ha.ch01,ha.ch01.s01,ha.ch01.s01.kp03,ha.ch01.s01.kp03.card01,1,1,ha.ch01.s01.kp03.card01.block.001,bullet_list,"• 规划与推理
+• 工具使用
+• 基于反馈的动态修正",b6b006cd4be15675417b14ec55a1858d34d33f007e806651ccc062dfcc1af33f,c04ace884e1698a3da395a42cc4eb4952f1acf9c54ed9b65ad51c49a31be52f2
+ha.ch01,ha.ch01.s02,ha.ch01.s02.kp01,ha.ch01.s02.kp01.card01,0,0,ha.ch01.s02.kp01.card01.block.000,bullet_list,"• P - Performance：如何衡量做得好不好
+• E - Environment：智能体面对什么外部世界
+• A - Actuators：它如何采取行动
+• S - Sensors：它如何获得信息",090ed045fd474b60ceecd6e71bfe32fd00c7e7de930d280fdcb4b5bb170a04a1,434e046fb95a6c7ffddfe326c85f1d6acfbd5919ad80c5388c362c84c35b2ef3
+ha.ch01,ha.ch01.s02,ha.ch01.s02.kp02,ha.ch01.s02.kp02.card01,0,0,ha.ch01.s02.kp02.card01.block.000,numbered_list,"1. Perception：接收用户输入或环境反馈
+2. Thought：理解当前状态并规划下一步
+3. Action：调用工具或执行操作
+4. Observation：获取行动结果并进入下一轮",758150c27bd72afb92181e8d5edda90f760665e5d8e6302fe6564c8c0e304a5b,2b42fc192e1059a1e4dccd7e0e4c5410dd5028d56bc51ff3b1e261de3a11adf2
+ha.ch01,ha.ch01.s02,ha.ch01.s02.kp02,ha.ch01.s02.kp02.card01,1,1,ha.ch01.s02.kp02.card01.block.001,callout,Action 不是终点。环境反馈形成新的 Observation，闭环因此持续。,dc8646ac4c18994db34646b9151c953e59648a93d1e4c0e59bafa825161cfba7,a05e5239b5a6349ec458815bb3cf8ee8dd106b2d80fa6b3882aafe85f984839f
+ha.ch01,ha.ch01.s02,ha.ch01.s02.kp03,ha.ch01.s02.kp03.card01,0,0,ha.ch01.s02.kp03.card01.block.000,paragraph,工程上需要明确的交互协议：模型产出 Thought 与 Action，解析器执行 Action，工具结果经过整理后作为 Observation 回到下一轮推理。,a8ee2bd2d3418548e2f6b588a6a64a4330f29d5c92075fa997bcb9edb20e4d13,885115d856b9b01179b15ab5bc26869459356e506e02049f6e54646153f0a767
+ha.ch01,ha.ch01.s02,ha.ch01.s02.kp03,ha.ch01.s02.kp03.card01,1,1,ha.ch01.s02.kp03.card01.block.001,code,"Thought: 需要获取实时天气
+Action: get_weather(""北京"")
+Observation: 北京当前天气晴朗，25°C",a1c5816eddd2dd914037d51b41880e38fcbc8e13b7f02a1089a2fc553bc3af45,fec90a8bb8b2f876e7fc4be540d669651eb6acc1994b3dafd792b19677f028a4
+ha.ch01,ha.ch01.s04,ha.ch01.s04.kp01,ha.ch01.s04.kp01.card01,0,0,ha.ch01.s04.kp01.card01.block.000,bullet_list,"• 工具型：人在流程中保持主导，Agent 处理局部任务
+• 自主协作者：人给出目标，Agent 自行规划、执行和迭代",ef4654a735f23c5aa8a0a8d9abca4b1c3f6d9d293c32538a505db1f81bc24237,b63ae10c966ecb0c4606af89abf119e1cd48e23e963dbd77850d30fb2fd3c3b6
+ha.ch01,ha.ch01.s04,ha.ch01.s04.kp02,ha.ch01.s04.kp02.card01,0,0,ha.ch01.s04.kp02.card01.block.000,table,"维度 | Workflow | Agent
+控制方式 | 预定义步骤与条件 | 围绕目标动态选择行动
+可预测性 | 高 | 相对低，需要约束与评估
+适合任务 | 规则稳定、合规要求强 | 信息不完备、需要推理与自适应",d12d01685be55f09d4babb478d271229d648a5a3a4cf36490fbb1d946838224d,a3852d502ace2a020e4bf706b8903909b7e0f3de6be22302dd0c915c7cd1c2ea
+ha.ch01,ha.ch01.s04,ha.ch01.s04.kp02,ha.ch01.s04.kp02.card01,1,1,ha.ch01.s04.kp02.card01.block.001,callout,真实系统常采用混合架构：把确定性步骤放进 Workflow，把需要理解和决策的节点交给 Agent。,f6c5da75d736ec0dd729f29a8a0eba65611ddfc4fab70c315404d71304e26568,b1094fdd5ff0c228659056b1cbb4e01d15d714553c5856689418d23c1f12af17

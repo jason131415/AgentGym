@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- High-resolution transparent artwork; proportional insets keep every core
+     pixel inside radius 32.2dp of the 108dp adaptive canvas. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="16.736842%"
+    android:insetTop="11.599415%"
+    android:insetRight="17.263158%"
+    android:insetBottom="22.400585%">
+    <bitmap android:src="@drawable/ic_launcher_foreground_art"
+        android:gravity="fill" android:filter="true" android:antialias="true" />
+</inset>

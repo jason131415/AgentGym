@@ -1,0 +1,2747 @@
+{
+  "chapter": {
+    "id": "ha.ch12",
+    "title": "第十二章 智能体性能评估",
+    "order": 12,
+    "summary": "选择合适的评估方法，定位 Agent 与生成数据的质量问题。",
+    "sections": [
+      {
+        "id": "ha.ch12.s01",
+        "title": "智能体评估基础",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch12.s01.kp01",
+            "title": "为什么智能体需要系统化评估",
+            "summary": "一次演示成功不能证明 Agent 在不同任务中可靠。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s01.kp01.card01",
+                "title": "为什么智能体需要系统化评估",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "一次演示成功不能证明 Agent 在不同任务中可靠。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "生成式输出有不确定性；模型、提示词或架构变化后，需要用可比较的任务识别弱点。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "上线前按目标任务重复评估失败模式，而不是依赖单次顺利演示。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.1 智能体评估基础",
+                  "12.1.1 为何需要智能体评估"
+                ],
+                "lineStart": 46,
+                "lineEnd": 50,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.1 智能体评估基础",
+                  "12.1.3 HelloAgents 评估体系设计"
+                ],
+                "lineStart": 91,
+                "lineEnd": 106,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch12.s01.kp02",
+            "title": "评估对象决定评估方法",
+            "summary": "先界定能力，再选择对应任务与指标。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s01.kp02.card01",
+                "title": "评估对象决定评估方法",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "先界定能力，再选择对应任务与指标。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "工具调用看函数和参数；通用助手看多步综合任务；生成数据看正确性和质量。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "不要用单一工具调用准确率代替完整任务或生成质量评估。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.002"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.1 智能体评估基础",
+                  "12.1.2 主流评估基准概览"
+                ],
+                "lineStart": 54,
+                "lineEnd": 70,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.1 智能体评估基础",
+                  "12.1.3 HelloAgents 评估体系设计"
+                ],
+                "lineStart": 91,
+                "lineEnd": 106,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch12.s02",
+        "title": "BFCL：工具调用能力评估",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch12.s02.kp01",
+            "title": "Tool Calling 能力链路",
+            "summary": "正确调用包含任务理解、工具选择、函数及参数构造。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s01.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s02.kp01.card01",
+                "title": "Tool Calling 能力链路",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "正确调用包含任务理解、工具选择、函数及参数构造。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "还应处理多工具、并行以及不需要调用工具的情况；仅有调用记录不代表调用正确。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "定位失败时沿任务、选择、参数和调用场景逐步检查。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.2 BFCL：工具调用能力评估",
+                  "12.2.1 BFCL 基准介绍"
+                ],
+                "lineStart": 163,
+                "lineEnd": 172,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch12.s02.kp02",
+            "title": "为什么需要结构化匹配",
+            "summary": "比较函数调用的结构与值，避免把表面差异误判为错误。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s02.kp02.card01",
+                "title": "为什么需要结构化匹配",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "比较函数调用的结构与值，避免把表面差异误判为错误。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "参数顺序或等价表达可能不同；函数名或参数值错误则改变了调用语义。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "评估工具调用时解析结构，再检查关键节点和值。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.004",
+                  "ha.q.ch12.012"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.2 BFCL：工具调用能力评估",
+                  "12.2.1 BFCL 基准介绍"
+                ],
+                "lineStart": 225,
+                "lineEnd": 229,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.2 BFCL：工具调用能力评估",
+                  "12.2.1 BFCL 基准介绍"
+                ],
+                "lineStart": 247,
+                "lineEnd": 265,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch12.s02.kp03",
+            "title": "分类评估与错误定位",
+            "summary": "总体准确率可能掩盖某类调用场景的明显退步。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s02.kp03.card01",
+                "title": "分类评估与错误定位",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "总体准确率可能掩盖某类调用场景的明显退步。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "按基础、多工具、并行与无需调用等任务类别拆分，才能定位弱点。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "报告总体结果的同时展示各类失败样本并提出针对性改进。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.2 BFCL：工具调用能力评估",
+                  "12.2.1 BFCL 基准介绍"
+                ],
+                "lineStart": 270,
+                "lineEnd": 299,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch12.s03",
+        "title": "GAIA：通用 AI 助手能力评估",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch12.s03.kp01",
+            "title": "通用 Agent 的综合能力",
+            "summary": "真实任务需要把推理、工具、外部信息和文件处理结合起来。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s02.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s03.kp01.card01",
+                "title": "通用 Agent 的综合能力",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "真实任务需要把推理、工具、外部信息和文件处理结合起来。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "工具调用全对仍可能在信息整合、多步推理或不同输入类型上失败。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "评估完整任务是否完成，而不只计算单个工具调用。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.006"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.3 GAIA：通用 AI 助手能力评估",
+                  "12.3.1 GAIA 基准介绍"
+                ],
+                "lineStart": 988,
+                "lineEnd": 998,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch12.s03.kp02",
+            "title": "答案归一化与分级评估",
+            "summary": "先归一化表达再比较答案，并按任务难度观察表现。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s03.kp02.card01",
+                "title": "答案归一化与分级评估",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "先归一化表达再比较答案，并按任务难度观察表现。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "格式不同可能语义相同；总平均值也可能掩盖困难任务退化。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "同时查看匹配规则和分级结果，避免两种评估误判。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.3 GAIA：通用 AI 助手能力评估",
+                  "12.3.1 GAIA 基准介绍"
+                ],
+                "lineStart": 1038,
+                "lineEnd": 1053,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.3 GAIA：通用 AI 助手能力评估",
+                  "12.3.1 GAIA 基准介绍"
+                ],
+                "lineStart": 1139,
+                "lineEnd": 1157,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch12.s04",
+        "title": "数据生成质量评估",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch12.s04.kp01",
+            "title": "多方法评估互补",
+            "summary": "自动多维评分、相对比较和人工验证承担不同职责。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s04.kp01.card01",
+                "title": "多方法评估互补",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "自动多维评分、相对比较和人工验证承担不同职责。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "LLM Judge 适合规模化初筛，Win Rate 比较参考样本，人工审核严格正确性。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "组合证据后再决定数据是否进入训练或发布。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.4 数据生成质量评估",
+                  "12.4.1 评估方法概述"
+                ],
+                "lineStart": 1838,
+                "lineEnd": 1850,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.4 数据生成质量评估",
+                  "12.4.1 评估方法概述"
+                ],
+                "lineStart": 1887,
+                "lineEnd": 1890,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch12.s04.kp02",
+            "title": "LLM Judge 多维评价",
+            "summary": "用多个维度评价生成内容并说明依据。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s04.kp02.card01",
+                "title": "LLM Judge 多维评价",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "用多个维度评价生成内容并说明依据。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "正确性、清晰度、难度匹配和完整性可帮助发现不同质量问题。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "用评价理由定位问题，不把单一总分当作全部结论。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.4 数据生成质量评估",
+                  "12.4.1 评估方法概述"
+                ],
+                "lineStart": 1848,
+                "lineEnd": 1857,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.4 数据生成质量评估",
+                  "12.4.4 LLM Judge 评估工具"
+                ],
+                "lineStart": 2092,
+                "lineEnd": 2094,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch12.s04.kp03",
+            "title": "Win Rate 的相对评估",
+            "summary": "成对比较生成数据与参考数据，观察胜、负、平。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s04.kp03.card01",
+                "title": "Win Rate 的相对评估",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "成对比较生成数据与参考数据，观察胜、负、平。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "结果体现相对优势和劣势，仍依赖参考样本与评价标准。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "解释比较结果时说明参照对象，避免把一次结果当作普遍质量。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.010"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.4 数据生成质量评估",
+                  "12.4.1 评估方法概述"
+                ],
+                "lineStart": 1887,
+                "lineEnd": 1890,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.4 数据生成质量评估",
+                  "12.4.5 Win Rate 评估工具"
+                ],
+                "lineStart": 2176,
+                "lineEnd": 2178,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch12.s04.kp04",
+            "title": "人工验证与质量闭环",
+            "summary": "人工审核严格错误，并把结论反馈给生成策略。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch12.s04.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-12"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch12.s04.kp04.card01",
+                "title": "人工验证与质量闭环",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "人工审核严格错误，并把结论反馈给生成策略。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "生成、自动评价、相对比较、人工审阅、状态标记和问题汇总构成改进闭环。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "发现逻辑错误时标记修订或拒绝，追踪原因再重新生成与评估。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch12.011",
+                  "ha.q.ch12.013"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.4 数据生成质量评估",
+                  "12.4.6 人工验证界面"
+                ],
+                "lineStart": 2317,
+                "lineEnd": 2335,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter12/第十二章 智能体性能评估.md",
+                "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+                "headingPath": [
+                  "第十二章 智能体性能评估",
+                  "12.4 数据生成质量评估",
+                  "12.4.7 完整评估流程"
+                ],
+                "lineStart": 2404,
+                "lineEnd": 2406,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch12.001",
+      "ha.qt.ch12.002",
+      "ha.qt.ch12.003",
+      "ha.qt.ch12.004",
+      "ha.qt.ch12.005",
+      "ha.qt.ch12.006",
+      "ha.qt.ch12.007",
+      "ha.qt.ch12.008",
+      "ha.qt.ch12.009",
+      "ha.qt.ch12.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch12.001",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "一个 Agent 的演示顺利完成，团队为何仍应运行系统评估？",
+      "options": [
+        {
+          "id": "a",
+          "text": "单次成功无法说明不同任务和改动后的可靠性"
+        },
+        {
+          "id": "b",
+          "text": "演示成功就代表所有任务均能完成"
+        },
+        {
+          "id": "c",
+          "text": "只需记录演示时的响应长度"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Agent 输出会随任务和配置变化，系统评估才能发现失败模式；一次演示与回答长度都无法证明可靠性。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.1 为何需要智能体评估"
+          ],
+          "lineStart": 46,
+          "lineEnd": 50,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.002",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "团队要比较两套 Agent 的生成题目质量，首先应选什么评估对象？",
+      "options": [
+        {
+          "id": "a",
+          "text": "生成数据的正确性、清晰度与完整性"
+        },
+        {
+          "id": "b",
+          "text": "只检查是否调用了搜索函数"
+        },
+        {
+          "id": "c",
+          "text": "只比较工具名称是否相同"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "生成题目应按内容质量评价；工具选择和函数名只描述调用行为，不能替代题目质量。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.2 主流评估基准概览"
+          ],
+          "lineStart": 54,
+          "lineEnd": 70,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.003",
+      "knowledgePointIds": [
+        "ha.ch12.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Agent 每次都调用了工具却经常给错结果，应如何检查？",
+      "options": [
+        {
+          "id": "a",
+          "text": "分开核查工具选择、函数与参数是否符合任务"
+        },
+        {
+          "id": "b",
+          "text": "把有调用记录直接算作成功"
+        },
+        {
+          "id": "c",
+          "text": "只增加工具调用次数"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "调用存在不等于调用正确；选错函数或参数都会失败，增加调用次数也不会修复任务理解。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 163,
+          "lineEnd": 172,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.004",
+      "knowledgePointIds": [
+        "ha.ch12.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "两条函数调用只交换了命名参数顺序，评估器应怎样判断？",
+      "options": [
+        {
+          "id": "a",
+          "text": "解析调用结构并比较函数与参数语义"
+        },
+        {
+          "id": "b",
+          "text": "仅因字符串不同就判错"
+        },
+        {
+          "id": "c",
+          "text": "忽略函数名与参数值一律判对"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "结构匹配可容忍无关的顺序差异；纯字符串比较会误判，忽略名称和值又会漏掉真实错误。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 225,
+          "lineEnd": 229,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 247,
+          "lineEnd": 265,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.005",
+      "knowledgePointIds": [
+        "ha.ch12.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "总体工具调用准确率较高，但并行任务频繁失败，应如何报告？",
+      "options": [
+        {
+          "id": "a",
+          "text": "单列并行场景表现和失败原因"
+        },
+        {
+          "id": "b",
+          "text": "只保留总体均值"
+        },
+        {
+          "id": "c",
+          "text": "认定所有调用类别都已可靠"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "分类结果能暴露并行调用短板；总体均值可能掩盖它，不能推断每一类能力都良好。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 270,
+          "lineEnd": 299,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.006",
+      "knowledgePointIds": [
+        "ha.ch12.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "Agent 的函数调用全对，却无法完成跨文件研究任务，说明还应评估什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "多步推理、文件处理和结果整合"
+        },
+        {
+          "id": "b",
+          "text": "只再次核对函数名"
+        },
+        {
+          "id": "c",
+          "text": "仅统计调用工具的次数"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "工具准确率只覆盖调用环节；跨文件任务还依赖推理和整合，重复计数无法证明任务完成。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 988,
+          "lineEnd": 998,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.007",
+      "knowledgePointIds": [
+        "ha.ch12.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "答案只在大小写和空格上不同，且困难任务正确率下降，评估应怎样处理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "先归一化答案，再分别检查难度级别"
+        },
+        {
+          "id": "b",
+          "text": "直接按原字符串判错并只看总均值"
+        },
+        {
+          "id": "c",
+          "text": "忽略标准答案与难度分类"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "归一化避免形式差异误判；分级结果揭示困难任务退步，原样匹配和总均值都可能误导。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1038,
+          "lineEnd": 1053,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1139,
+          "lineEnd": 1157,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.008",
+      "knowledgePointIds": [
+        "ha.ch12.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "自动评分很高，但生成解答可能存在隐蔽逻辑错误，应补什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "结合参考比较和人工正确性审核"
+        },
+        {
+          "id": "b",
+          "text": "直接让自动评分替代全部审核"
+        },
+        {
+          "id": "c",
+          "text": "只增加生成数量"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "自动评分适合初筛但可能漏掉严格错误；相对比较与人工验证补足不同视角，数量不能替代质量。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1838,
+          "lineEnd": 1850,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1887,
+          "lineEnd": 1890,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.009",
+      "knowledgePointIds": [
+        "ha.ch12.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "生成题目表述清晰但答案错误，Judge 报告应怎样呈现？",
+      "options": [
+        {
+          "id": "a",
+          "text": "分别评价清晰度与正确性并解释差异"
+        },
+        {
+          "id": "b",
+          "text": "只给一个总分且不说明理由"
+        },
+        {
+          "id": "c",
+          "text": "因语言流畅就认定答案正确"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "多维评价能区分表达与正确性；总分或流畅度不足以解释具体错误，也不能证明答案无误。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1848,
+          "lineEnd": 1857,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.4 LLM Judge 评估工具"
+          ],
+          "lineStart": 2092,
+          "lineEnd": 2094,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.010",
+      "knowledgePointIds": [
+        "ha.ch12.s04.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "生成题目在一组参考题中胜出，团队下一步应怎样解释？",
+      "options": [
+        {
+          "id": "a",
+          "text": "说明参考样本与标准，再分析相对优势"
+        },
+        {
+          "id": "b",
+          "text": "认定生成器对所有题型都更好"
+        },
+        {
+          "id": "c",
+          "text": "把胜负结果当作绝对正确性证明"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "成对结果依赖所选参考与标准；局部胜出不能外推所有题型，也不能替代严格正确性验证。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1887,
+          "lineEnd": 1890,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.5 Win Rate 评估工具"
+          ],
+          "lineStart": 2176,
+          "lineEnd": 2178,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.011",
+      "knowledgePointIds": [
+        "ha.ch12.s04.kp04"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "人工审核发现自动高分题有错误，合理的处理是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "标记需修订或拒绝，汇总错误并改进生成"
+        },
+        {
+          "id": "b",
+          "text": "保留高分题且忽略人工意见"
+        },
+        {
+          "id": "c",
+          "text": "仅重算平均分而不检查内容"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "人工验证用于拦截严格错误并推动生成改进；自动高分和平均值都不能覆盖已确认的内容问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.6 人工验证界面"
+          ],
+          "lineStart": 2317,
+          "lineEnd": 2335,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.7 完整评估流程"
+          ],
+          "lineStart": 2404,
+          "lineEnd": 2406,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.012",
+      "knowledgePointIds": [
+        "ha.ch12.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "函数名正确但参数值错，结构化匹配应如何处理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "判为调用错误并定位参数值"
+        },
+        {
+          "id": "b",
+          "text": "只要函数名正确就判对"
+        },
+        {
+          "id": "c",
+          "text": "把所有参数差异当作顺序变化"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "参数值决定实际操作，错误值须判错；函数名正确不能掩盖它，参数顺序差异与值错误也不同。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 225,
+          "lineEnd": 229,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 247,
+          "lineEnd": 265,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch12.013",
+      "knowledgePointIds": [
+        "ha.ch12.s04.kp04"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "人工审核连续发现同类逻辑错误，下一轮生成应怎样改进？",
+      "options": [
+        {
+          "id": "a",
+          "text": "汇总错误模式、调整生成策略并重新评价"
+        },
+        {
+          "id": "b",
+          "text": "只删除人工审核记录"
+        },
+        {
+          "id": "c",
+          "text": "只展示原有自动总分"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "质量闭环需要把人工发现反馈到生成策略；删除记录或只展示总分都不会修复错误。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.6 人工验证界面"
+          ],
+          "lineStart": 2317,
+          "lineEnd": 2335,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.7 完整评估流程"
+          ],
+          "lineStart": 2404,
+          "lineEnd": 2406,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch12.001",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp01",
+        "ha.ch12.s02.kp01",
+        "ha.ch12.s02.kp03"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "改了工具提示词后，总体准确率提高但并行调用退步，评估结论是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "按调用类别分析并行失败，再比较改动前后"
+        },
+        {
+          "id": "b",
+          "text": "只看总分宣布全面提升"
+        },
+        {
+          "id": "c",
+          "text": "只确认 Agent 曾调用工具"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "系统评估应比较改动前后并定位类别退步；总体分数和调用记录都无法揭示并行错误。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.1 为何需要智能体评估"
+          ],
+          "lineStart": 46,
+          "lineEnd": 50,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 163,
+          "lineEnd": 172,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 270,
+          "lineEnd": 299,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "团队准备上线新版工具 Agent。"
+    },
+    {
+      "id": "ha.qt.ch12.002",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp02",
+        "ha.ch12.s02.kp02",
+        "ha.ch12.s03.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "助手的工具调用结构正确，却把文件中的答案写成不同大小写，如何评估？",
+      "options": [
+        {
+          "id": "a",
+          "text": "分别检查调用结构，并归一化最终答案再比较"
+        },
+        {
+          "id": "b",
+          "text": "只因字符串不同判所有环节失败"
+        },
+        {
+          "id": "c",
+          "text": "工具调用正确就跳过最终答案"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "调用和任务答案是不同对象；结构化匹配处理调用，答案归一化处理表面格式差异。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.2 主流评估基准概览"
+          ],
+          "lineStart": 54,
+          "lineEnd": 70,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 225,
+          "lineEnd": 229,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 247,
+          "lineEnd": 265,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1038,
+          "lineEnd": 1053,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1139,
+          "lineEnd": 1157,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "任务需要查询文件后回答。"
+    },
+    {
+      "id": "ha.qt.ch12.003",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp01",
+        "ha.ch12.s03.kp01",
+        "ha.ch12.s03.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "演示中的通用助手答对简单题，却常在多步文件任务失败，应怎样验收？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用完整任务并按难度分级查看表现"
+        },
+        {
+          "id": "b",
+          "text": "只重放成功演示"
+        },
+        {
+          "id": "c",
+          "text": "只统计工具调用次数"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "完整任务检验综合能力，分级结果显示困难任务退步；演示和调用次数都不足以证明可靠性。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.1 为何需要智能体评估"
+          ],
+          "lineStart": 46,
+          "lineEnd": 50,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 988,
+          "lineEnd": 998,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1038,
+          "lineEnd": 1053,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1139,
+          "lineEnd": 1157,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "验收要覆盖真实用户问题。"
+    },
+    {
+      "id": "ha.qt.ch12.004",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp02",
+        "ha.ch12.s04.kp01",
+        "ha.ch12.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "生成题目清晰但正确性存疑，自动初筛应怎么设计？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用多维 Judge 评分并保留正确性审核"
+        },
+        {
+          "id": "b",
+          "text": "只用语言流畅度替代正确性"
+        },
+        {
+          "id": "c",
+          "text": "把工具调用准确率当作题目质量"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "生成数据应按对应质量维度评估；Judge 能初筛，严格正确性仍需验证。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.2 主流评估基准概览"
+          ],
+          "lineStart": 54,
+          "lineEnd": 70,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1838,
+          "lineEnd": 1850,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1887,
+          "lineEnd": 1890,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1848,
+          "lineEnd": 1857,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.4 LLM Judge 评估工具"
+          ],
+          "lineStart": 2092,
+          "lineEnd": 2094,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "课程团队批量生成练习题。"
+    },
+    {
+      "id": "ha.qt.ch12.005",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp02",
+        "ha.ch12.s04.kp03",
+        "ha.ch12.s04.kp04"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "新题相对参考题胜出，但人工发现答案错误，下一步是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "标记需修订并反馈错误模式，再重新评价"
+        },
+        {
+          "id": "b",
+          "text": "只公布相对胜出结果"
+        },
+        {
+          "id": "c",
+          "text": "把 Judge 总分当作人工结论"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Win Rate 是相对比较，不能覆盖人工发现的严格错误；应进入修订与复评闭环。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.2 主流评估基准概览"
+          ],
+          "lineStart": 54,
+          "lineEnd": 70,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1887,
+          "lineEnd": 1890,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.5 Win Rate 评估工具"
+          ],
+          "lineStart": 2176,
+          "lineEnd": 2178,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.6 人工验证界面"
+          ],
+          "lineStart": 2317,
+          "lineEnd": 2335,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.7 完整评估流程"
+          ],
+          "lineStart": 2404,
+          "lineEnd": 2406,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "数据将用于训练。"
+    },
+    {
+      "id": "ha.qt.ch12.006",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp02",
+        "ha.ch12.s02.kp01",
+        "ha.ch12.s03.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于评估对象与任务设计，哪些判断成立？",
+      "options": [
+        {
+          "id": "a",
+          "text": "工具调用需检查函数与参数"
+        },
+        {
+          "id": "b",
+          "text": "通用助手还需检查多步任务完成"
+        },
+        {
+          "id": "c",
+          "text": "能力目标应先于指标选择"
+        },
+        {
+          "id": "d",
+          "text": "只要有工具调用就证明综合任务成功"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "前三项分别对齐调用、综合任务和评估设计；发生调用不等于完整任务已完成。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.2 主流评估基准概览"
+          ],
+          "lineStart": 54,
+          "lineEnd": 70,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 163,
+          "lineEnd": 172,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 988,
+          "lineEnd": 998,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch12.007",
+      "knowledgePointIds": [
+        "ha.ch12.s02.kp02",
+        "ha.ch12.s02.kp03",
+        "ha.ch12.s03.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "如何避免工具和答案评估中的误判？",
+      "options": [
+        {
+          "id": "a",
+          "text": "结构化比较可区分参数顺序与错误值"
+        },
+        {
+          "id": "b",
+          "text": "按类别报告工具调用短板"
+        },
+        {
+          "id": "c",
+          "text": "答案归一化后仍需看困难任务表现"
+        },
+        {
+          "id": "d",
+          "text": "总体平均值可以替代所有分类结果"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "结构、类别和难度分别处理不同误判；总体均值会掩盖局部失败模式。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 225,
+          "lineEnd": 229,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 247,
+          "lineEnd": 265,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 270,
+          "lineEnd": 299,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1038,
+          "lineEnd": 1053,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1139,
+          "lineEnd": 1157,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch12.008",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp02",
+        "ha.ch12.s04.kp01",
+        "ha.ch12.s04.kp03",
+        "ha.ch12.s04.kp04"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "对生成数据建立质量闭环，哪些做法合理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "自动多维评分用于初筛"
+        },
+        {
+          "id": "b",
+          "text": "与参考样本成对比较"
+        },
+        {
+          "id": "c",
+          "text": "人工审核严格错误并反馈生成"
+        },
+        {
+          "id": "d",
+          "text": "相对胜出可直接证明答案正确"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "自动评分、相对比较和人工审核互补；相对胜出仍可能包含逻辑错误。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.2 主流评估基准概览"
+          ],
+          "lineStart": 54,
+          "lineEnd": 70,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1838,
+          "lineEnd": 1850,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1887,
+          "lineEnd": 1890,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1887,
+          "lineEnd": 1890,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.5 Win Rate 评估工具"
+          ],
+          "lineStart": 2176,
+          "lineEnd": 2178,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.6 人工验证界面"
+          ],
+          "lineStart": 2317,
+          "lineEnd": 2335,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.7 完整评估流程"
+          ],
+          "lineStart": 2404,
+          "lineEnd": 2406,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch12.009",
+      "knowledgePointIds": [
+        "ha.ch12.s01.kp01",
+        "ha.ch12.s02.kp03",
+        "ha.ch12.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "总体分数不错却有关键复杂任务失败，最合适的下一步是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "拆分任务类别和难度，定位具体失败"
+        },
+        {
+          "id": "b",
+          "text": "只汇报总体分数"
+        },
+        {
+          "id": "c",
+          "text": "忽略困难任务并维持原评估"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "系统评估应找出局部可靠性风险；总分不能代替分类和难度分析。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.1 为何需要智能体评估"
+          ],
+          "lineStart": 46,
+          "lineEnd": 50,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.1 智能体评估基础",
+            "12.1.3 HelloAgents 评估体系设计"
+          ],
+          "lineStart": 91,
+          "lineEnd": 106,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 270,
+          "lineEnd": 299,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 988,
+          "lineEnd": 998,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch12.010",
+      "knowledgePointIds": [
+        "ha.ch12.s02.kp02",
+        "ha.ch12.s03.kp02",
+        "ha.ch12.s04.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "两个生成器的输出写法不同且都要与参考数据比较，应先保证什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "明确答案归一化规则与成对比较标准"
+        },
+        {
+          "id": "b",
+          "text": "只按原始字符串排序"
+        },
+        {
+          "id": "c",
+          "text": "不说明参考样本就公布胜率"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "归一化避免形式误判，比较标准决定相对结论；原始字符串和无参照胜率都不可靠。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 225,
+          "lineEnd": 229,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.2 BFCL：工具调用能力评估",
+            "12.2.1 BFCL 基准介绍"
+          ],
+          "lineStart": 247,
+          "lineEnd": 265,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1038,
+          "lineEnd": 1053,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.3 GAIA：通用 AI 助手能力评估",
+            "12.3.1 GAIA 基准介绍"
+          ],
+          "lineStart": 1139,
+          "lineEnd": 1157,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.1 评估方法概述"
+          ],
+          "lineStart": 1887,
+          "lineEnd": 1890,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter12/第十二章 智能体性能评估.md",
+          "sourceSha": "dd0f42d9ba3296a175a1cc60580349a1ec3e4fd8",
+          "headingPath": [
+            "第十二章 智能体性能评估",
+            "12.4 数据生成质量评估",
+            "12.4.5 Win Rate 评估工具"
+          ],
+          "lineStart": 2176,
+          "lineEnd": 2178,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    }
+  ]
+}

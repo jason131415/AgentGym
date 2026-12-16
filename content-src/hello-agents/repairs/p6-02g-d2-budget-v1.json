@@ -1,0 +1,44 @@
+{
+  "nature": "AUTHORIZED_APPEND_ONLY_TEACHING_ERRATUM",
+  "authorizedAt": "2026-10-14",
+  "authority": "Project owner D2 bounded append-only correction in current task",
+  "knowledgePointId": "ha.ch06.s05.kp02",
+  "cardId": "ha.ch06.s05.kp02.card01",
+  "oldBlockCount": 13,
+  "parentRawSha256": "1e81cd6b1230e1f83c5a65d36a7a889b2d543822a2d7b63f087070ea914adee0",
+  "parentCanonicalSha256": "50a565817d07f54c0176769d09c3ac3f07ad1a5e732d8e59c3d8a2a2e7275fb9",
+  "newContentVersion": "3.0+5caceca4e4c9.p6-02g-d2-budget1",
+  "originKind": "original_teaching",
+  "resultNature": "hypothetical_editorial_expected_result_not_model_run",
+  "supportingRefIndexes": [],
+  "authorNote": "自编条件路由纠错与边界演算。保留旧004及全旧前缀、sourceRefs和A17四块；不声称是LangGraph SDK代码、教材原文或模型实测。",
+  "N": 2,
+  "thinkingCountReason": "保留原预算恢复诊断的两个独立操作；新协议阅读和五行边界演算不是新增独立读者任务，不能虚增N。",
+  "appendedBlocks": [
+    {
+      "type": "callout",
+      "style": "warning",
+      "text": "D2教学纠错（2026-10-14）：前文004是为历史笔记和高亮保留的旧协议，其budget<=0先于验证成功的顺序不再作为本KP预算路由依据。005的“先消耗再算边”仅适用于已完成操作的结算，执行下一动作之前仍必须检查预算；006中“验收满足”和“预算到限”同时成立时按下述修订协议判断。合法完成可恰好耗尽预算，超支必须留作异常；取消优先停止，且不能抹掉已经发生的超支事实。请使用后面的修订协议与边界表。"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "code": "# 修订条件路由伪代码：本步已完成，结算按step_id只扣一次\nbudget = settle_once(step_id, remaining_before_step, actual_cost)\nif budget < 0: record_budget_anomaly(step_id, budget)\nif state.cancelled: return \"cancelled\"\nif budget < 0: return \"budget_violation\"\nif state.output_verified: return \"success\"\nif budget == 0: return \"needs_review\"\n# 下面各分支都是下一动作，必须先有非负成本上界\nif not has_known_nonnegative_cost_bound(next_step): return \"needs_review\"\nif expected_next_cost > budget: return \"needs_review\"\nif same_issue_without_new_evidence(state): return \"change_strategy\"\nif repairable_input_error(state): return \"repair_input\"\nif transient_error(state) and retry_allowed(state): return \"retry\"\nreturn \"blocked\""
+    },
+    {
+      "type": "table",
+      "headers": ["同时条件", "修订结果", "理由"],
+      "rows": [
+        ["取消，余额任意", "cancelled", "停止优先；若已超支仍保存异常"],
+        ["已验证，余额0", "success", "合法成功不需要保留多余预算"],
+        ["未验证，余额0", "needs_review", "无预算继续，保留部分结果待处理"],
+        ["未取消，余额负值", "budget_violation", "即使已验证也不能掩盖超支"],
+        ["未完成，余额2，下一动作上界3", "needs_review", "事前拒绝执行，不先花费再检查"]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "输入中remaining_before_step是本步执行前余额，actual_cost是同一步实际成本；settle_once抽象表示按step_id保存唯一结算结果，恢复加载该结果，不重复扣费。output_verified表示目标的业务验收确已满足，不能只凭工具返回或文本看似完整置真。余额非负且已验证才是合法success，与旧completed的合法完成含义一致；取消与负值分支先于成功。例：执行前余额2、实际成本2、已验证得到0并成功；同样成本但未验证则待处理；实际成本3得到-1，即使输出正确也记录违规。取消与超支同时发生时停止并保留审计，不再执行修复。预算单位须统一，可分别用调用次数、时间或动作数，不直接混加；下一动作采用已知成本上界，未知或超出余额时先止步，新增授权须入账。此处函数名是教学抽象，没有SDK执行保证；旧004的原文快照仍可追溯，本补充明确修正其优先级。"
+    }
+  ]
+}

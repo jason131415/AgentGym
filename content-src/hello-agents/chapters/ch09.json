@@ -1,0 +1,2670 @@
+{
+  "chapter": {
+    "id": "ha.ch09",
+    "title": "第九章 上下文工程",
+    "order": 9,
+    "summary": "理解有限上下文的构建、持久笔记、安全文件探索及长程协作。",
+    "sections": [
+      {
+        "id": "ha.ch09.s01",
+        "title": "什么是上下文工程",
+        "order": 1,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch09.s01.kp01",
+            "title": "Prompt Engineering 与 Context Engineering",
+            "summary": "提示工程组织指令；上下文工程管理推理时可见的整体信息。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s01.kp01.card01",
+                "title": "Prompt Engineering 与 Context Engineering",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "提示工程组织指令；上下文工程管理推理时可见的整体信息。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "整体信息包括系统指令、工具、外部数据和消息历史，也可以汇入记忆与检索结果。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "目标是在有限窗口内选择高价值信息，让每次推理看到足够且相关的状态。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.001"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.1 什么是上下文工程"
+                ],
+                "lineStart": 27,
+                "lineEnd": 44,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch09.s02",
+        "title": "为什么上下文工程重要",
+        "order": 2,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch09.s02.kp01",
+            "title": "有限注意力预算与 Context Rot",
+            "summary": "更长上下文可能降低信息定位效果，因此要提高信号密度。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s01.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s02.kp01.card01",
+                "title": "有限注意力预算与 Context Rot",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "更长上下文可能降低信息定位效果，因此要提高信号密度。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "教材用 context rot 描述窗口变长时准确回忆下降，把上下文视为有限资源。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "筛选高价值内容，比无节制追加材料更符合长期任务的注意力预算。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.002"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.2 为什么上下文工程重要"
+                ],
+                "lineStart": 48,
+                "lineEnd": 60,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch09.s02.kp02",
+            "title": "JIT Context 与 Progressive Disclosure",
+            "summary": "JIT 维护轻量引用，按需加载；探索结果引导下一步。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s02.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s02.kp02.card01",
+                "title": "JIT Context 与 Progressive Disclosure",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "JIT 维护轻量引用，按需加载；探索结果引导下一步。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "文件路径、查询和 URL 可作为引用，智能体运行时再用工具取得具体内容。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "渐进式披露让文件名、层级等发现指导后续探索；相对预索引，运行时探索也可能更慢。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.003"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.2 为什么上下文工程重要",
+                  "9.2.2 上下文检索与智能体式搜索"
+                ],
+                "lineStart": 83,
+                "lineEnd": 95,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch09.s02.kp03",
+            "title": "长时程上下文三类策略",
+            "summary": "Compaction 接力上下文，结构化笔记持久状态，子代理分离关注点。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s02.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s02.kp03.card01",
+                "title": "长时程上下文三类策略",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Compaction 接力上下文，结构化笔记持久状态，子代理分离关注点。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "压缩整合保留关键决策并开启新窗口；笔记把任务状态、结论和阻塞留在窗口外。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "子代理各自探索并回传凝练结果，适合可并行的复杂研究。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.004",
+                  "ha.q.ch09.013"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.2 为什么上下文工程重要",
+                  "9.2.3 面向长时程任务的上下文工程"
+                ],
+                "lineStart": 98,
+                "lineEnd": 121,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch09.s03",
+        "title": "在 Hello-Agents 中的实践：ContextBuilder",
+        "order": 3,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch09.s03.kp01",
+            "title": "ContextPacket、ContextConfig 与预算契约",
+            "summary": "ContextPacket 统一候选信息，ContextConfig 约束筛选和预算。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s02.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s03.kp01.card01",
+                "title": "ContextPacket、ContextConfig 与预算契约",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "ContextPacket 统一候选信息，ContextConfig 约束筛选和预算。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "候选包携带内容、时间、token 数、相关性和元数据，便于多来源信息进入同一流程。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "配置规定可用 token 等边界；超预算时应选择或压缩，而非无限堆叠。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.005"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+                  "9.3.2 核心数据结构"
+                ],
+                "lineStart": 147,
+                "lineEnd": 216,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch09.s03.kp02",
+            "title": "GSSC 流水线",
+            "summary": "Gather、Select、Structure、Compress 依次汇集、选择、组织、兜底压缩。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s03.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s03.kp02.card01",
+                "title": "GSSC 流水线",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Gather、Select、Structure、Compress 依次汇集、选择、组织、兜底压缩。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "Gather 从多来源收集候选；Select 在预算下挑选相关内容。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "Structure 把选中内容放入稳定区域；Compress 只处理剩余超限情况。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.006",
+                  "ha.q.ch09.014"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+                  "9.3.1 设计动机与目标"
+                ],
+                "lineStart": 129,
+                "lineEnd": 145,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+                  "9.3.3 GSSC 流水线详解"
+                ],
+                "lineStart": 217,
+                "lineEnd": 223,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+                  "9.3.3 GSSC 流水线详解"
+                ],
+                "lineStart": 312,
+                "lineEnd": 314,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+                  "9.3.3 GSSC 流水线详解"
+                ],
+                "lineStart": 450,
+                "lineEnd": 499,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch09.s03.kp03",
+            "title": "相关性、新近性与 Token Budget",
+            "summary": "系统指令优先保留，其他候选按相关性和新近性争取有限预算。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s03.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s03.kp03.card01",
+                "title": "相关性、新近性与 Token Budget",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "系统指令优先保留，其他候选按相关性和新近性争取有限预算。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "低相关资料会占用窗口且干扰回答；稳定分区可让来源和用途更清楚。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "当结构化结果仍超限时再压缩，不能把压缩当作无限扩容。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.007"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+                  "9.3.3 GSSC 流水线详解"
+                ],
+                "lineStart": 306,
+                "lineEnd": 314,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+                  "9.3.3 GSSC 流水线详解"
+                ],
+                "lineStart": 333,
+                "lineEnd": 343,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+                  "9.3.3 GSSC 流水线详解"
+                ],
+                "lineStart": 450,
+                "lineEnd": 499,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch09.s04",
+        "title": "NoteTool：结构化笔记",
+        "order": 4,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch09.s04.kp01",
+            "title": "结构化笔记作为持久上下文",
+            "summary": "Markdown 正文配合 YAML 元数据，保存可读、可检索的任务状态。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s03.kp03"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s04.kp01.card01",
+                "title": "结构化笔记作为持久上下文",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Markdown 正文配合 YAML 元数据，保存可读、可检索的任务状态。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "task_state、conclusion、blocker 和 action 等类型记录阶段状态、结论、问题与行动。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "纯文本方便人编辑和版本控制，可在跨会话任务中保持连续性。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.008"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.4 NoteTool：结构化笔记"
+                ],
+                "lineStart": 788,
+                "lineEnd": 818,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.4 NoteTool：结构化笔记",
+                  "9.4.2 存储格式详解"
+                ],
+                "lineStart": 881,
+                "lineEnd": 887,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch09.s04.kp02",
+            "title": "NoteTool 与 ContextBuilder 集成",
+            "summary": "先检索相关笔记，转换为 ContextPacket，再交给 ContextBuilder 选择。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s04.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s04.kp02.card01",
+                "title": "NoteTool 与 ContextBuilder 集成",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "先检索相关笔记，转换为 ContextPacket，再交给 ContextBuilder 选择。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "NoteTool 负责跨会话保留记录，检索结果可变成候选信息包。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "ContextBuilder 根据本轮问题与预算决定哪些笔记进入模型可见上下文。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.009"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.4 NoteTool：结构化笔记",
+                  "9.4.4 与 ContextBuilder 的深度集成"
+                ],
+                "lineStart": 1316,
+                "lineEnd": 1328,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.4 NoteTool：结构化笔记",
+                  "9.4.4 与 ContextBuilder 的深度集成"
+                ],
+                "lineStart": 1359,
+                "lineEnd": 1374,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch09.s05",
+        "title": "TerminalTool：即时文件系统访问",
+        "order": 5,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch09.s05.kp01",
+            "title": "JIT 文件探索与预索引的差异",
+            "summary": "TerminalTool 按需查看代码、日志和文件，提供即时上下文。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s04.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s05.kp01.card01",
+                "title": "JIT 文件探索与预索引的差异",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "TerminalTool 按需查看代码、日志和文件，提供即时上下文。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "预先索引全部文件可能昂贵且过时；运行时探索只读取当前问题需要的片段。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "读到的结果还能作为候选信息包进入 ContextBuilder。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.010"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.5 TerminalTool：即时文件系统访问"
+                ],
+                "lineStart": 1585,
+                "lineEnd": 1608,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.5 TerminalTool：即时文件系统访问",
+                  "9.5.4 与其他工具的协同"
+                ],
+                "lineStart": 1993,
+                "lineEnd": 2027,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "ha.ch09.s05.kp02",
+            "title": "命令执行的安全边界",
+            "summary": "命令白名单、工作区沙箱、超时和输出限制共同约束工具能力。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s05.kp01"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s05.kp02.card01",
+                "title": "命令执行的安全边界",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "命令白名单、工作区沙箱、超时和输出限制共同约束工具能力。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "白名单限定可调用命令，沙箱限定可访问路径；超时与输出大小限制控制资源消耗。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "这些边界让即时探索保持受控，不应为完成任务而关闭。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.011"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.5 TerminalTool：即时文件系统访问",
+                  "9.5.1 设计理念与安全机制"
+                ],
+                "lineStart": 1648,
+                "lineEnd": 1670,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.5 TerminalTool：即时文件系统访问",
+                  "9.5.1 设计理念与安全机制"
+                ],
+                "lineStart": 1678,
+                "lineEnd": 1696,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              },
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.5 TerminalTool：即时文件系统访问",
+                  "9.5.1 设计理念与安全机制"
+                ],
+                "lineStart": 1698,
+                "lineEnd": 1729,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ha.ch09.s06",
+        "title": "长程智能体实战：代码库维护助手",
+        "order": 6,
+        "knowledgePoints": [
+          {
+            "id": "ha.ch09.s06.kp01",
+            "title": "长程任务中的三层上下文组合",
+            "summary": "TerminalTool 即时探索，NoteTool 持久记录，ContextBuilder 选择本轮上下文。",
+            "estimatedMinutes": 6,
+            "difficulty": "intermediate",
+            "prerequisiteIds": [
+              "ha.ch09.s05.kp02"
+            ],
+            "tags": [
+              "hello-agents",
+              "chapter-09"
+            ],
+            "cards": [
+              {
+                "id": "ha.ch09.s06.kp01.card01",
+                "title": "长程任务中的三层上下文组合",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "TerminalTool 即时探索，NoteTool 持久记录，ContextBuilder 选择本轮上下文。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "代码库过大时只查当前文件；跨天的进度和阻塞写入结构化笔记。"
+                  },
+                  {
+                    "type": "paragraph",
+                    "text": "每轮再由 ContextBuilder 筛选相关探索结果与笔记，维持高信号密度。"
+                  }
+                ],
+                "checkpointQuestionIds": [
+                  "ha.q.ch09.012"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              {
+                "repository": "jason131415/hello-agents",
+                "path": "docs/chapter9/第九章 上下文工程.md",
+                "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+                "headingPath": [
+                  "第九章 上下文工程",
+                  "9.6 长程智能体实战：代码库维护助手"
+                ],
+                "lineStart": 2030,
+                "lineEnd": 2047,
+                "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+                "attribution": "Based on Hello-Agents by Datawhale contributors",
+                "license": "CC BY-NC-SA 4.0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "chapterTestQuestionIds": [
+      "ha.qt.ch09.001",
+      "ha.qt.ch09.002",
+      "ha.qt.ch09.003",
+      "ha.qt.ch09.004",
+      "ha.qt.ch09.005",
+      "ha.qt.ch09.006",
+      "ha.qt.ch09.007",
+      "ha.qt.ch09.008",
+      "ha.qt.ch09.009",
+      "ha.qt.ch09.010"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ha.q.ch09.001",
+      "knowledgePointIds": [
+        "ha.ch09.s01.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "只改系统提示措辞，却不管理工具结果和历史，遗漏了什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "本轮模型可见的完整信息集合"
+        },
+        {
+          "id": "b",
+          "text": "模型参数的训练过程"
+        },
+        {
+          "id": "c",
+          "text": "所有文件必须一次性加载"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材将提示工程聚焦指令写法，而上下文工程还要挑选工具、外部数据及历史等进入窗口的信息。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.1 什么是上下文工程"
+          ],
+          "lineStart": 27,
+          "lineEnd": 44,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.002",
+      "knowledgePointIds": [
+        "ha.ch09.s02.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "助手读入大量无关日志后难以找出关键错误，应先做什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "筛掉低价值内容并提高相关信息密度"
+        },
+        {
+          "id": "b",
+          "text": "继续无限追加日志"
+        },
+        {
+          "id": "c",
+          "text": "只调大输出字数"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材指出上下文增加会消耗注意力预算。无关日志挤占窗口，先筛选高信号片段才能改善定位。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要"
+          ],
+          "lineStart": 48,
+          "lineEnd": 60,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.003",
+      "knowledgePointIds": [
+        "ha.ch09.s02.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "大型代码库只知道目录和目标模块时，怎样构建 JIT 上下文？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保留路径引用，按当前问题逐步读取相关文件"
+        },
+        {
+          "id": "b",
+          "text": "启动时把整个代码库塞进窗口"
+        },
+        {
+          "id": "c",
+          "text": "禁止根据第一次探索调整下一步"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "JIT 先保留轻量引用，再按需调用工具。渐进式披露用每次发现缩小下一次读取范围，避免预加载全部文件。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要",
+            "9.2.2 上下文检索与智能体式搜索"
+          ],
+          "lineStart": 83,
+          "lineEnd": 95,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.004",
+      "knowledgePointIds": [
+        "ha.ch09.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "跨多天任务需要保留阶段结论与阻塞，首选什么机制？",
+      "options": [
+        {
+          "id": "a",
+          "text": "结构化笔记持久记录并在后续按需取回"
+        },
+        {
+          "id": "b",
+          "text": "每轮只依赖当前模型窗口"
+        },
+        {
+          "id": "c",
+          "text": "把全部工具输出永远留在提示里"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "结构化笔记把阶段状态放在上下文外，后续再检索。压缩主要用于窗口接力，子代理主要用于关注点分离。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要",
+            "9.2.3 面向长时程任务的上下文工程"
+          ],
+          "lineStart": 98,
+          "lineEnd": 121,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.005",
+      "knowledgePointIds": [
+        "ha.ch09.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "要把笔记与检索片段放进同一选择流程，应先统一什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "把内容和相关元数据表示为 ContextPacket"
+        },
+        {
+          "id": "b",
+          "text": "只保留纯文本而丢弃来源类型"
+        },
+        {
+          "id": "c",
+          "text": "取消 token 预算"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "候选信息包让不同来源具有可比较的内容、时间和 token 属性。预算由配置约束，不能靠忽略成本解决。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.2 核心数据结构"
+          ],
+          "lineStart": 147,
+          "lineEnd": 216,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.006",
+      "knowledgePointIds": [
+        "ha.ch09.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "候选信息已经汇集，但窗口预算不足，下一步最关键的阶段是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Select 按价值与预算挑选信息"
+        },
+        {
+          "id": "b",
+          "text": "跳过选择直接无限追加"
+        },
+        {
+          "id": "c",
+          "text": "先删除系统指令"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Gather 只负责汇集。Select 才根据相关性、新近性和 token 预算决定进入本轮上下文的内容。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.1 设计动机与目标"
+          ],
+          "lineStart": 129,
+          "lineEnd": 145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 217,
+          "lineEnd": 223,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 312,
+          "lineEnd": 314,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 450,
+          "lineEnd": 499,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.007",
+      "knowledgePointIds": [
+        "ha.ch09.s03.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "构建上下文时系统指令和大量低相关历史竞争预算，应如何处理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保留系统指令并筛选高价值历史"
+        },
+        {
+          "id": "b",
+          "text": "平均分配 token 给全部历史"
+        },
+        {
+          "id": "c",
+          "text": "把系统指令删掉保留旧日志"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材在选择阶段先留系统指令，再对其他包评分并受预算约束。低相关历史不应挤占本轮关键区域。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 306,
+          "lineEnd": 314,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 333,
+          "lineEnd": 343,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 450,
+          "lineEnd": 499,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.008",
+      "knowledgePointIds": [
+        "ha.ch09.s04.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "重构任务跨周推进，想保留阻塞和下一步行动，何种记录最合适？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用 NoteTool 保存结构化 Markdown 笔记"
+        },
+        {
+          "id": "b",
+          "text": "只依赖当前会话的临时上下文"
+        },
+        {
+          "id": "c",
+          "text": "把阶段状态放进文档检索索引后不再更新"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "NoteTool 专门面向长期项目状态。笔记类型可区分 blocker 与 action，文本格式便于后续修改和回注。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记"
+          ],
+          "lineStart": 788,
+          "lineEnd": 818,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记",
+            "9.4.2 存储格式详解"
+          ],
+          "lineStart": 881,
+          "lineEnd": 887,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.009",
+      "knowledgePointIds": [
+        "ha.ch09.s04.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "笔记已保存多年，但本轮只需少数相关记录，哪一层负责筛选？",
+      "options": [
+        {
+          "id": "a",
+          "text": "ContextBuilder 从笔记候选中选择本轮内容"
+        },
+        {
+          "id": "b",
+          "text": "NoteTool 把全部笔记强制塞入窗口"
+        },
+        {
+          "id": "c",
+          "text": "TerminalTool 删除旧笔记"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "案例先由 NoteTool 找相关笔记并转换为信息包，再由 ContextBuilder 构建本轮上下文。保存与选择是两个步骤。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记",
+            "9.4.4 与 ContextBuilder 的深度集成"
+          ],
+          "lineStart": 1316,
+          "lineEnd": 1328,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记",
+            "9.4.4 与 ContextBuilder 的深度集成"
+          ],
+          "lineStart": 1359,
+          "lineEnd": 1374,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.010",
+      "knowledgePointIds": [
+        "ha.ch09.s05.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "日志持续变化，助手需要追踪当前错误，哪种方式贴近教材的 JIT 设计？",
+      "options": [
+        {
+          "id": "a",
+          "text": "按当前问题即时查看相关日志片段"
+        },
+        {
+          "id": "b",
+          "text": "只相信很久前的全量索引"
+        },
+        {
+          "id": "c",
+          "text": "把全部日志一次性塞入提示"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "TerminalTool 在任务发生时探索文件系统，可取得当前日志片段。预索引可能过时，全量预加载也会浪费窗口。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问"
+          ],
+          "lineStart": 1585,
+          "lineEnd": 1608,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.4 与其他工具的协同"
+          ],
+          "lineStart": 1993,
+          "lineEnd": 2027,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.011",
+      "knowledgePointIds": [
+        "ha.ch09.s05.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "TerminalTool 需读取工作区内文件，同时防止越界，哪种约束必需？",
+      "options": [
+        {
+          "id": "a",
+          "text": "命令白名单与工作区沙箱"
+        },
+        {
+          "id": "b",
+          "text": "允许任意命令访问系统全部路径"
+        },
+        {
+          "id": "c",
+          "text": "关闭超时并保留无限输出"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材把允许执行什么和能访问哪里分别交给白名单与沙箱。超时及输出限制再避免单次探索耗尽资源。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.1 设计理念与安全机制"
+          ],
+          "lineStart": 1648,
+          "lineEnd": 1670,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.1 设计理念与安全机制"
+          ],
+          "lineStart": 1678,
+          "lineEnd": 1696,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.1 设计理念与安全机制"
+          ],
+          "lineStart": 1698,
+          "lineEnd": 1729,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.012",
+      "knowledgePointIds": [
+        "ha.ch09.s06.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "维护助手跨天接手新模块，三种工具该怎样协作？",
+      "options": [
+        {
+          "id": "a",
+          "text": "TerminalTool 探索当前文件，NoteTool 留存进度，ContextBuilder 筛选本轮信息"
+        },
+        {
+          "id": "b",
+          "text": "每次加载全库并丢弃旧状态"
+        },
+        {
+          "id": "c",
+          "text": "只做摘要而不再查看当前代码"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材案例分别用即时探索解决文件体量、笔记解决跨会话状态、上下文构建解决本轮相关性。三层缺一会暴露不同问题。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.6 长程智能体实战：代码库维护助手"
+          ],
+          "lineStart": 2030,
+          "lineEnd": 2047,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.013",
+      "knowledgePointIds": [
+        "ha.ch09.s02.kp03"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "复杂研究可并行探索，哪种长时程策略适用？",
+      "options": [
+        {
+          "id": "a",
+          "text": "子代理分别探索并回传凝练结果"
+        },
+        {
+          "id": "b",
+          "text": "把所有搜索输出永久放在主窗口"
+        },
+        {
+          "id": "c",
+          "text": "仅靠扩大历史消息数量"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "子代理用独立上下文分担探索，再把要点送回主代理；这样主窗口集中于综合，而非容纳全部搜索过程。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要",
+            "9.2.3 面向长时程任务的上下文工程"
+          ],
+          "lineStart": 98,
+          "lineEnd": 121,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.q.ch09.014",
+      "knowledgePointIds": [
+        "ha.ch09.s03.kp02"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "GSSC 中 Structure 的主要作用是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "把已选信息放入稳定分区"
+        },
+        {
+          "id": "b",
+          "text": "收集所有外部数据而不筛选"
+        },
+        {
+          "id": "c",
+          "text": "替代所有 token 预算"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Structure 把选中的证据和历史组织为清楚的区域，便于理解和调试。收集与预算选择分别属于前面的阶段。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.1 设计动机与目标"
+          ],
+          "lineStart": 129,
+          "lineEnd": 145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 217,
+          "lineEnd": 223,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 312,
+          "lineEnd": 314,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 450,
+          "lineEnd": 499,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 60
+    },
+    {
+      "id": "ha.qt.ch09.001",
+      "knowledgePointIds": [
+        "ha.ch09.s01.kp01",
+        "ha.ch09.s02.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "工具输出和历史越来越长，模型遗漏关键约束，优先调整什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "审视整个可见信息集合并筛掉低信号内容"
+        },
+        {
+          "id": "b",
+          "text": "只改一句提示词而不处理其他内容"
+        },
+        {
+          "id": "c",
+          "text": "继续加入全部旧日志"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "上下文工程管理的不仅是提示语，还包括工具和历史。教材指出长窗口可能出现 context rot，因此应提高相关信息密度。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.1 什么是上下文工程"
+          ],
+          "lineStart": 27,
+          "lineEnd": 44,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要"
+          ],
+          "lineStart": 48,
+          "lineEnd": 60,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "一个长期运行的助手持续追加日志。"
+    },
+    {
+      "id": "ha.qt.ch09.002",
+      "knowledgePointIds": [
+        "ha.ch09.s02.kp02",
+        "ha.ch09.s05.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "代码库经常变化，助手只需当前模块信息，怎样获取上下文？",
+      "options": [
+        {
+          "id": "a",
+          "text": "保留路径引用并用 TerminalTool 按需探索"
+        },
+        {
+          "id": "b",
+          "text": "每轮加载全部旧索引和文件"
+        },
+        {
+          "id": "c",
+          "text": "禁止根据发现改变搜索方向"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "JIT 保留轻量引用，运行时再取具体内容。TerminalTool 可查看当前文件，渐进探索也减少陈旧索引占据窗口。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要",
+            "9.2.2 上下文检索与智能体式搜索"
+          ],
+          "lineStart": 83,
+          "lineEnd": 95,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问"
+          ],
+          "lineStart": 1585,
+          "lineEnd": 1608,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.4 与其他工具的协同"
+          ],
+          "lineStart": 1993,
+          "lineEnd": 2027,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "仓库文件每天更新。"
+    },
+    {
+      "id": "ha.qt.ch09.003",
+      "knowledgePointIds": [
+        "ha.ch09.s02.kp03",
+        "ha.ch09.s04.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "多天重构任务需要持续记录结论和阻塞，哪种组合最贴切？",
+      "options": [
+        {
+          "id": "a",
+          "text": "结构化笔记在窗口外保存状态，后续按需回取"
+        },
+        {
+          "id": "b",
+          "text": "只保留一次性聊天历史"
+        },
+        {
+          "id": "c",
+          "text": "把全部历史永久塞入当前窗口"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "结构化笔记把阶段状态持久化，NoteTool 的笔记类型可标记结论和阻塞。仅靠当前窗口无法跨多次重置稳定保留它们。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要",
+            "9.2.3 面向长时程任务的上下文工程"
+          ],
+          "lineStart": 98,
+          "lineEnd": 121,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记"
+          ],
+          "lineStart": 788,
+          "lineEnd": 818,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记",
+            "9.4.2 存储格式详解"
+          ],
+          "lineStart": 881,
+          "lineEnd": 887,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "团队分阶段修复代码。"
+    },
+    {
+      "id": "ha.qt.ch09.004",
+      "knowledgePointIds": [
+        "ha.ch09.s03.kp01",
+        "ha.ch09.s04.kp02"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "保存了很多笔记但本轮预算有限，如何让它们进入模型？",
+      "options": [
+        {
+          "id": "a",
+          "text": "转成 ContextPacket，再由 ContextBuilder 选择"
+        },
+        {
+          "id": "b",
+          "text": "强制把全部笔记拼接进提示"
+        },
+        {
+          "id": "c",
+          "text": "取消 token 预算"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "NoteTool 检索记录后转成候选信息包；ContextBuilder 按本轮问题和预算选择。保存笔记不意味着每条都要进入窗口。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.2 核心数据结构"
+          ],
+          "lineStart": 147,
+          "lineEnd": 216,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记",
+            "9.4.4 与 ContextBuilder 的深度集成"
+          ],
+          "lineStart": 1316,
+          "lineEnd": 1328,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记",
+            "9.4.4 与 ContextBuilder 的深度集成"
+          ],
+          "lineStart": 1359,
+          "lineEnd": 1374,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "项目助手有大量历史笔记。"
+    },
+    {
+      "id": "ha.qt.ch09.005",
+      "knowledgePointIds": [
+        "ha.ch09.s03.kp03",
+        "ha.ch09.s05.kp02",
+        "ha.ch09.s06.kp01"
+      ],
+      "type": "scenario",
+      "difficulty": "medium",
+      "stem": "维护助手要读取当前文件、保留跨天阻塞并控制本轮信息量，怎样分工？",
+      "options": [
+        {
+          "id": "a",
+          "text": "TerminalTool 即时探索、NoteTool 记录、ContextBuilder 筛选"
+        },
+        {
+          "id": "b",
+          "text": "关闭安全限制后全量读取系统文件"
+        },
+        {
+          "id": "c",
+          "text": "仅用一次压缩替代文件探索与笔记"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "教材案例把即时文件探索、长期状态记录和本轮上下文选择分开。安全限制仍需保留，压缩也无法替代新证据获取。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 306,
+          "lineEnd": 314,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 333,
+          "lineEnd": 343,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 450,
+          "lineEnd": 499,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.1 设计理念与安全机制"
+          ],
+          "lineStart": 1648,
+          "lineEnd": 1670,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.1 设计理念与安全机制"
+          ],
+          "lineStart": 1678,
+          "lineEnd": 1696,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.1 设计理念与安全机制"
+          ],
+          "lineStart": 1698,
+          "lineEnd": 1729,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.6 长程智能体实战：代码库维护助手"
+          ],
+          "lineStart": 2030,
+          "lineEnd": 2047,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75,
+      "scenarioContext": "重构任务进入下一阶段。"
+    },
+    {
+      "id": "ha.qt.ch09.006",
+      "knowledgePointIds": [
+        "ha.ch09.s02.kp01",
+        "ha.ch09.s03.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于注意力预算和 GSSC，哪些做法正确？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gather 汇集候选信息"
+        },
+        {
+          "id": "b",
+          "text": "Select 按预算选高价值内容"
+        },
+        {
+          "id": "c",
+          "text": "Structure 组织稳定区域"
+        },
+        {
+          "id": "d",
+          "text": "Compress 能无限增加窗口容量"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Gather、Select 和 Structure 分别解决汇集、筛选与组织问题。Compress 只对超限内容兜底处理，不能消除窗口约束。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要"
+          ],
+          "lineStart": 48,
+          "lineEnd": 60,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.1 设计动机与目标"
+          ],
+          "lineStart": 129,
+          "lineEnd": 145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 217,
+          "lineEnd": 223,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 312,
+          "lineEnd": 314,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 450,
+          "lineEnd": 499,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch09.007",
+      "knowledgePointIds": [
+        "ha.ch09.s02.kp02",
+        "ha.ch09.s02.kp03",
+        "ha.ch09.s06.kp01"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "长时程任务中，哪些策略有教材依据？",
+      "options": [
+        {
+          "id": "a",
+          "text": "JIT 可按引用加载所需文件"
+        },
+        {
+          "id": "b",
+          "text": "结构化笔记能保存阶段状态"
+        },
+        {
+          "id": "c",
+          "text": "子代理可分离探索关注点"
+        },
+        {
+          "id": "d",
+          "text": "预加载全部信息必然最优"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "JIT 控制本轮读取范围，笔记保留阶段状态，子代理分担探索。教材也指出运行时探索有成本，因此不存在全量预加载必然最优的结论。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要",
+            "9.2.2 上下文检索与智能体式搜索"
+          ],
+          "lineStart": 83,
+          "lineEnd": 95,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.2 为什么上下文工程重要",
+            "9.2.3 面向长时程任务的上下文工程"
+          ],
+          "lineStart": 98,
+          "lineEnd": 121,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.6 长程智能体实战：代码库维护助手"
+          ],
+          "lineStart": 2030,
+          "lineEnd": 2047,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch09.008",
+      "knowledgePointIds": [
+        "ha.ch09.s04.kp01",
+        "ha.ch09.s05.kp02"
+      ],
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "stem": "关于 NoteTool 与 TerminalTool，哪些陈述成立？",
+      "options": [
+        {
+          "id": "a",
+          "text": "笔记可记录 blocker 和 action"
+        },
+        {
+          "id": "b",
+          "text": "文件探索必须受工作区沙箱限制"
+        },
+        {
+          "id": "c",
+          "text": "命令执行应有超时与输出限制"
+        },
+        {
+          "id": "d",
+          "text": "为探索效率可关闭白名单"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "NoteTool 保存结构化任务状态；TerminalTool 通过沙箱、超时和输出限制控制访问与资源。关闭白名单会越过教材要求的能力边界。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记"
+          ],
+          "lineStart": 788,
+          "lineEnd": 818,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.4 NoteTool：结构化笔记",
+            "9.4.2 存储格式详解"
+          ],
+          "lineStart": 881,
+          "lineEnd": 887,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.1 设计理念与安全机制"
+          ],
+          "lineStart": 1648,
+          "lineEnd": 1670,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.1 设计理念与安全机制"
+          ],
+          "lineStart": 1678,
+          "lineEnd": 1696,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.5 TerminalTool：即时文件系统访问",
+            "9.5.1 设计理念与安全机制"
+          ],
+          "lineStart": 1698,
+          "lineEnd": 1729,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch09.009",
+      "knowledgePointIds": [
+        "ha.ch09.s01.kp01",
+        "ha.ch09.s03.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "把不同来源的数据统一纳入上下文选择，应使用什么表示？",
+      "options": [
+        {
+          "id": "a",
+          "text": "ContextPacket 作为候选信息单元"
+        },
+        {
+          "id": "b",
+          "text": "只改 Prompt 的标点"
+        },
+        {
+          "id": "c",
+          "text": "把各来源直接写入模型权重"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "上下文工程要管理整体信息，ContextPacket 用统一字段承载候选资料，使多来源内容可以进入同一选择流程。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.1 什么是上下文工程"
+          ],
+          "lineStart": 27,
+          "lineEnd": 44,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.2 核心数据结构"
+          ],
+          "lineStart": 147,
+          "lineEnd": 216,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    },
+    {
+      "id": "ha.qt.ch09.010",
+      "knowledgePointIds": [
+        "ha.ch09.s03.kp02",
+        "ha.ch09.s06.kp01"
+      ],
+      "type": "single_choice",
+      "difficulty": "medium",
+      "stem": "代码库维护助手已经收集候选信息，本轮只能容纳一部分，关键步骤是什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Select 按任务相关性和预算决定保留内容"
+        },
+        {
+          "id": "b",
+          "text": "把所有内容无条件加入窗口"
+        },
+        {
+          "id": "c",
+          "text": "直接跳过结构化和来源区分"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "案例依赖 ContextBuilder 控制本轮信息质量；GSSC 的 Select 负责在预算下筛选，单纯汇集不会解决窗口限制。",
+      "sourceRefs": [
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.1 设计动机与目标"
+          ],
+          "lineStart": 129,
+          "lineEnd": 145,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 217,
+          "lineEnd": 223,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 312,
+          "lineEnd": 314,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+            "9.3.3 GSSC 流水线详解"
+          ],
+          "lineStart": 450,
+          "lineEnd": 499,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "repository": "jason131415/hello-agents",
+          "path": "docs/chapter9/第九章 上下文工程.md",
+          "sourceSha": "311817b07ade3e3806a14be573da5414e7c08f98",
+          "headingPath": [
+            "第九章 上下文工程",
+            "9.6 长程智能体实战：代码库维护助手"
+          ],
+          "lineStart": 2030,
+          "lineEnd": 2047,
+          "url": "https://github.com/jason131415/hello-agents/blob/5caceca4e4c9a3d25cd14627881436953f4d6912/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md",
+          "attribution": "Based on Hello-Agents by Datawhale contributors",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedBy": "AgentGym-P4-03-QA",
+      "version": 1,
+      "shuffleOptions": true,
+      "estimatedSeconds": 75
+    }
+  ]
+}

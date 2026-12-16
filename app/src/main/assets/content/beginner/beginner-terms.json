@@ -1,0 +1,2581 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "id": "term.ha.beg.p1.环境",
+      "term": "环境",
+      "en": "Environment",
+      "definition": "智能体所处的“外部世界”。扫地机器人的环境是你家房间：地板、桌椅、灰尘、宠物。对软件助手来说，环境可以是代码仓库、网页、数据库——环境不一定非得是物理世界。",
+      "knowledgePointId": "ha.beg.p1",
+      "knowledgePointTitle": "什么是智能体——从一台扫地机器人说起"
+    },
+    {
+      "id": "term.ha.beg.p1.传感器",
+      "term": "传感器",
+      "en": "Sensors",
+      "definition": "获取环境信息的**入口**。扫地机器人靠碰撞传感器、摄像头“看”世界；软件助手靠日志查询、接口返回来“看”——一切“信息进来”的入口都算传感器，不一定是摄像头。",
+      "knowledgePointId": "ha.beg.p1",
+      "knowledgePointTitle": "什么是智能体——从一台扫地机器人说起"
+    },
+    {
+      "id": "term.ha.beg.p1.执行器",
+      "term": "执行器",
+      "en": "Actuators",
+      "definition": "对环境施加影响的**动作出口**。扫地机器人的轮子和刷子；软件助手的执行器是“调用命令、写文件”这类真正会改变东西的动作。",
+      "knowledgePointId": "ha.beg.p1",
+      "knowledgePointTitle": "什么是智能体——从一台扫地机器人说起"
+    },
+    {
+      "id": "term.ha.beg.p1.自主性",
+      "term": "自主性",
+      "en": "Autonomy",
+      "definition": "根据感知到的信息和自己掌握的状态，**独立选择**下一步行动。同样“看到桌腿”，是绕开还是停下，由它自己决定——不是每一步都等你遥控。做决定的可以是规则、搜索程序，也可以是大语言模型，形式不限。",
+      "knowledgePointId": "ha.beg.p1",
+      "knowledgePointTitle": "什么是智能体——从一台扫地机器人说起"
+    },
+    {
+      "id": "term.ha.beg.ch01.k02.简单反射智能体",
+      "term": "简单反射智能体",
+      "en": "Simple Reflex Agent",
+      "definition": "只根据**当前感知**查表行动，不记历史、不设目标。空调第一代、感应门、恒温器都属于这类。它最简单、最好测试，但环境一复杂就应付不来。",
+      "knowledgePointId": "ha.beg.ch01.k02",
+      "knowledgePointTitle": "从“只会开关”到“会权衡”——智能体决策能力的五级台阶"
+    },
+    {
+      "id": "term.ha.beg.ch01.k02.基于模型的反射智能体",
+      "term": "基于模型的反射智能体",
+      "en": "Model-based Reflex Agent",
+      "definition": "在当前感知之外，维护一份**内部状态**（“压缩机刚运行过”“刚才用户说过什么”），相当于记住了一小段历史，能避免自相矛盾的行为。这里的“模型”指它对世界变化规律的内部记录，不是大语言模型。",
+      "knowledgePointId": "ha.beg.ch01.k02",
+      "knowledgePointTitle": "从“只会开关”到“会权衡”——智能体决策能力的五级台阶"
+    },
+    {
+      "id": "term.ha.beg.ch01.k02.基于目标的智能体",
+      "term": "基于目标的智能体",
+      "en": "Goal-based Agent",
+      "definition": "拿到一个**显式目标**，比较“现在在哪”和“要去哪”，再决定采取什么行动。行动不再写死，同一个目标在不同处境下可以对应不同做法。",
+      "knowledgePointId": "ha.beg.ch01.k02",
+      "knowledgePointTitle": "从“只会开关”到“会权衡”——智能体决策能力的五级台阶"
+    },
+    {
+      "id": "term.ha.beg.ch01.k02.基于效用的智能体",
+      "term": "基于效用的智能体",
+      "en": "Utility-based Agent",
+      "definition": "当目标不止一个（快、省、安静）时，用一个**效用函数**给每个候选行动的结果打综合分，选分最高的。效用就是“满意程度的量化”。",
+      "knowledgePointId": "ha.beg.ch01.k02",
+      "knowledgePointTitle": "从“只会开关”到“会权衡”——智能体决策能力的五级台阶"
+    },
+    {
+      "id": "term.ha.beg.ch01.k02.学习型智能体",
+      "term": "学习型智能体",
+      "en": "Learning Agent",
+      "definition": "能根据经验**改进自己**的任何一级智能体——改规则、调参数、更新习惯都算。学习不是第六种决策方式，而是叠在前面任何一级之上的能力。",
+      "knowledgePointId": "ha.beg.ch01.k02",
+      "knowledgePointTitle": "从“只会开关”到“会权衡”——智能体决策能力的五级台阶"
+    },
+    {
+      "id": "term.ha.beg.p2.大语言模型",
+      "term": "大语言模型",
+      "en": "Large Language Model，缩写 LLM",
+      "definition": "用海量文本训练出来的模型，能理解并生成自然语言。可以把它想成一位“读过很多书、什么话题都能聊、但不了解你此刻具体处境”的顾问。ChatGPT、文心一言背后的模型都属于这一类。",
+      "knowledgePointId": "ha.beg.p2",
+      "knowledgePointTitle": "当大语言模型成为“大脑”——它能干什么、不能干什么"
+    },
+    {
+      "id": "term.ha.beg.p2.上下文",
+      "term": "上下文",
+      "en": "Context",
+      "definition": "模型在某一次对话中“看得见”的全部内容：你的要求、之前的对话、工具返回的结果。模型只能基于上下文判断，看不到没给它的东西。",
+      "knowledgePointId": "ha.beg.p2",
+      "knowledgePointTitle": "当大语言模型成为“大脑”——它能干什么、不能干什么"
+    },
+    {
+      "id": "term.ha.beg.p2.工具",
+      "term": "工具",
+      "en": "Tool",
+      "definition": "程序开放给模型使用的外部能力，比如“查天气”“查订单”。工具规定好输入输出格式，由外围程序实际执行。",
+      "knowledgePointId": "ha.beg.p2",
+      "knowledgePointTitle": "当大语言模型成为“大脑”——它能干什么、不能干什么"
+    },
+    {
+      "id": "term.ha.beg.p2.提示词",
+      "term": "提示词",
+      "en": "Prompt",
+      "definition": "写给模型的指令文本，说明目标、可用工具和限制条件。",
+      "knowledgePointId": "ha.beg.p2",
+      "knowledgePointTitle": "当大语言模型成为“大脑”——它能干什么、不能干什么"
+    },
+    {
+      "id": "term.ha.beg.p3.P — Performance",
+      "term": "P — Performance",
+      "en": "性能度量",
+      "definition": "如何衡量“做得好不好”。关键要求：**可检查**。“表现良好”不行，“湿度保持在 40%–60%”才行。",
+      "knowledgePointId": "ha.beg.p3",
+      "knowledgePointTitle": "开工之前先说清楚——用 PEAS 给智能体“立规矩”"
+    },
+    {
+      "id": "term.ha.beg.p3.E — Environment",
+      "term": "E — Environment",
+      "en": "环境",
+      "definition": "智能体所面对的外部世界，以及这个世界里会发生哪些变化。比如浇花装置的 E 包括花盆土壤、天气和季节——它们都是装置之外、又会影响任务的东西。",
+      "knowledgePointId": "ha.beg.p3",
+      "knowledgePointTitle": "开工之前先说清楚——用 PEAS 给智能体“立规矩”"
+    },
+    {
+      "id": "term.ha.beg.p3.A — Actuators",
+      "term": "A — Actuators",
+      "en": "执行器",
+      "definition": "允许它采取哪些动作。注意是“允许”——动作清单本身就是权限边界。",
+      "knowledgePointId": "ha.beg.p3",
+      "knowledgePointTitle": "开工之前先说清楚——用 PEAS 给智能体“立规矩”"
+    },
+    {
+      "id": "term.ha.beg.p3.S — Sensors",
+      "term": "S — Sensors",
+      "en": "传感器",
+      "definition": "它能取得哪些证据。注意：传感器只描述访问入口，一次读取不代表看到了环境的全部。",
+      "knowledgePointId": "ha.beg.p3",
+      "knowledgePointTitle": "开工之前先说清楚——用 PEAS 给智能体“立规矩”"
+    },
+    {
+      "id": "term.ha.beg.ch01.k05.Agent Loop",
+      "term": "Agent Loop",
+      "en": "智能体循环",
+      "definition": "智能体推进任务的基本节奏：**感知 → 思考 → 行动 → 观察**，转完一圈再转下一圈，直到任务完成或满足终止条件。也叫“感知-思考-行动循环”（Sense–Think–Act）。",
+      "knowledgePointId": "ha.beg.ch01.k05",
+      "knowledgePointTitle": "智能体怎么“干活”——感知、思考、行动、观察的循环"
+    },
+    {
+      "id": "term.ha.beg.ch01.k06.交互协议",
+      "term": "交互协议",
+      "en": "Interaction Protocol",
+      "definition": "模型与外围程序之间事先约定的**输出格式规范**：模型把“想做什么”写成固定结构的文本，程序按格式解析执行，再把结果按固定格式送回。协议保证双方不需要猜测对方的意思。",
+      "knowledgePointId": "ha.beg.ch01.k06",
+      "knowledgePointTitle": "大脑和双手怎么对话——Thought / Action / Observation 协议"
+    },
+    {
+      "id": "term.ha.beg.ch01.k06.Thought（思考）",
+      "term": "Thought（思考）",
+      "en": "Thought",
+      "definition": "模型写出的**推理过程**：我现在知道什么、缺什么、下一步打算做什么。它主要供人和程序检视，是“透明度”所在。",
+      "knowledgePointId": "ha.beg.ch01.k06",
+      "knowledgePointTitle": "大脑和双手怎么对话——Thought / Action / Observation 协议"
+    },
+    {
+      "id": "term.ha.beg.ch01.k06.Action（行动）",
+      "term": "Action（行动）",
+      "en": "Action",
+      "definition": "模型发出的**结构化指令**：用哪个工具、参数是什么。注意它是“指令”不是“执行”——真正动手的永远是程序。格式必须严格固定（通常是 JSON），否则无法解析。",
+      "knowledgePointId": "ha.beg.ch01.k06",
+      "knowledgePointTitle": "大脑和双手怎么对话——Thought / Action / Observation 协议"
+    },
+    {
+      "id": "term.ha.beg.ch01.k06.Observation（观察）",
+      "term": "Observation（观察）",
+      "en": "Observation",
+      "definition": "程序把工具执行结果**整理后**送回模型的形式：不是原始日志直接粘贴，而是整理成模型能读、和任务相关的内容。它进入下一轮的上下文，驱动下一个 Thought。",
+      "knowledgePointId": "ha.beg.ch01.k06",
+      "knowledgePointTitle": "大脑和双手怎么对话——Thought / Action / Observation 协议"
+    },
+    {
+      "id": "term.ha.beg.ch01.k06.Parser（解析器）",
+      "term": "Parser（解析器）",
+      "en": "Parser",
+      "definition": "外围程序里负责**读取模型输出、识别其中的 Action、校验后触发工具调用**的组件。它是协议的执法者：格式不对就拒绝执行，工具不存在就报错，参数不合法就打回。",
+      "knowledgePointId": "ha.beg.ch01.k06",
+      "knowledgePointTitle": "大脑和双手怎么对话——Thought / Action / Observation 协议"
+    },
+    {
+      "id": "term.ha.beg.ch01.k07.工具型协作",
+      "term": "工具型协作",
+      "en": "Tool-mode Collaboration",
+      "definition": "人**保持流程主导**，智能体处理其中的局部任务（润色一段、算一列、翻译一句）。每个动作由人触发、人验收。典型形态：编辑器里的 AI 按钮、表格里的 AI 公式。",
+      "knowledgePointId": "ha.beg.ch01.k07",
+      "knowledgePointTitle": "你用它，还是它替你——工具型与自主协作者"
+    },
+    {
+      "id": "term.ha.beg.ch01.k07.自主协作者",
+      "term": "自主协作者",
+      "en": "Autonomous Collaborator",
+      "definition": "人只给出**高层目标**和边界条件，智能体自己规划步骤、执行、并根据反馈迭代推进。人从“逐步指挥”退到“目标委托 + 关键节点把关”。",
+      "knowledgePointId": "ha.beg.ch01.k07",
+      "knowledgePointTitle": "你用它，还是它替你——工具型与自主协作者"
+    },
+    {
+      "id": "term.ha.beg.ch01.k07.检查点",
+      "term": "检查点",
+      "en": "Checkpoint",
+      "definition": "自主协作流程中**预先约定必须由人确认**的节点：发送给外部之前、执行不可逆操作之前、置信度不足时。检查点越密，人越累但越可控；越稀，越省事但风险越大。",
+      "knowledgePointId": "ha.beg.ch01.k07",
+      "knowledgePointTitle": "你用它，还是它替你——工具型与自主协作者"
+    },
+    {
+      "id": "term.ha.beg.ch01.k08.Workflow",
+      "term": "Workflow",
+      "en": "工作流",
+      "definition": "**预先定义好**的步骤序列和条件分支。每一步做什么、下一步走哪条边，都在运行前写死。它确定、可审计、好测试，代价是无法处理没预设过的情况。",
+      "knowledgePointId": "ha.beg.ch01.k08",
+      "knowledgePointTitle": "写死的流程与会思考的助手——Workflow 与 Agent"
+    },
+    {
+      "id": "term.ha.beg.ch01.k08.Agent",
+      "term": "Agent",
+      "en": "智能体",
+      "definition": "围绕**目标**动态决定下一步行动的系统。步骤在运行中生成，根据环境反馈调整。它能处理开放性任务，代价是行为不完全可预测，需要协议和边界来约束（见前面几课）。",
+      "knowledgePointId": "ha.beg.ch01.k08",
+      "knowledgePointTitle": "写死的流程与会思考的助手——Workflow 与 Agent"
+    },
+    {
+      "id": "term.ha.beg.ch01.k08.混合架构",
+      "term": "混合架构",
+      "en": "Hybrid Architecture",
+      "definition": "把**确定性步骤**放进 Workflow 骨架，把**需要理解和判断的节点**交给受约束的 Agent 处理，两者通过第 6 课的交互协议衔接。它同时拿到 Workflow 的可控和 Agent 的灵活。",
+      "knowledgePointId": "ha.beg.ch01.k08",
+      "knowledgePointTitle": "写死的流程与会思考的助手——Workflow 与 Agent"
+    },
+    {
+      "id": "term.ha.beg.p4.符号",
+      "term": "符号",
+      "en": "Symbol",
+      "definition": "用来代表现实事物的记号：文字、编号、关系式都算。便签上的“牛奶 2 盒”是符号，真正的牛奶不是。程序只能处理符号，就像你只能处理便签、不能隔空管理冰箱里的牛奶。",
+      "knowledgePointId": "ha.beg.p4",
+      "knowledgePointTitle": "智能是“会算符号”吗？——一场跨越数十年的路线之争"
+    },
+    {
+      "id": "term.ha.beg.p4.符号主义",
+      "term": "符号主义",
+      "en": "Symbolism",
+      "definition": "早期 AI 的主流研究路线，主张：把世界的关键事实写成符号记录（知识表示），把推理写成对这些记录的操作规则（推理引擎），智能就从“查记录 + 用规则”中产生。代表成果有专家系统、下棋程序等。",
+      "knowledgePointId": "ha.beg.p4",
+      "knowledgePointTitle": "智能是“会算符号”吗？——一场跨越数十年的路线之争"
+    },
+    {
+      "id": "term.ha.beg.p4.物理符号系统假说",
+      "term": "物理符号系统假说",
+      "en": "Physical Symbol System Hypothesis，缩写 PSSH",
+      "definition": "1970 年代由纽厄尔（Newell）和西蒙（Simon）提出的著名主张，由“充分性”和“必要性”两个方向的论断组成。它把“智能能不能靠摆弄符号得到”变成了一句可以被讨论、被检验的明确命题，影响了几十年的 AI 研究。",
+      "knowledgePointId": "ha.beg.p4",
+      "knowledgePointTitle": "智能是“会算符号”吗？——一场跨越数十年的路线之争"
+    },
+    {
+      "id": "term.ha.beg.p4.充分性",
+      "term": "充分性",
+      "en": "Sufficiency",
+      "definition": "“有它就够了”。菜谱版：拿着这份菜谱，就能做出一桌好菜。对应假说的说法：物理符号系统具有产生通用智能行为的充分手段——只要把符号系统做对，就能产生智能行为。",
+      "knowledgePointId": "ha.beg.p4",
+      "knowledgePointTitle": "智能是“会算符号”吗？——一场跨越数十年的路线之争"
+    },
+    {
+      "id": "term.ha.beg.p4.必要性",
+      "term": "必要性",
+      "en": "Necessity",
+      "definition": "“非它不可”。菜谱版：凡是能做出一桌好菜的人，靠的都是这份菜谱。对应假说的说法：展现通用智能行为的系统，本质上必是物理符号系统——任何智能都逃不出这一套。",
+      "knowledgePointId": "ha.beg.p4",
+      "knowledgePointTitle": "智能是“会算符号”吗？——一场跨越数十年的路线之争"
+    },
+    {
+      "id": "term.ha.beg.ch02.k02.专家系统",
+      "term": "专家系统",
+      "en": "Expert System",
+      "definition": "符号主义的标志性成果：把某个领域专家的经验写成大量“如果…那么…”规则存进**知识库**，再由**推理机**根据已知事实套用规则推出结论。1970–80 年代的代表如医疗诊断系统 MYCIN、地质探矿系统 PROSPECTOR。",
+      "knowledgePointId": "ha.beg.ch02.k02",
+      "knowledgePointTitle": "规则系统的辉煌与脆弱——专家系统、SHRDLU 和它们撞上的墙"
+    },
+    {
+      "id": "term.ha.beg.ch02.k02.知识库与推理机",
+      "term": "知识库与推理机",
+      "en": "Knowledge Base & Inference Engine",
+      "definition": "专家系统的两大部件，职责严格分开：**知识库**只存规则和事实（“若体温高于 39 度且咳嗽，则疑似流感”），**推理机**只负责依据当前事实挑选和应用规则。分开的好处：换一个领域，换知识库即可，推理机不动。",
+      "knowledgePointId": "ha.beg.ch02.k02",
+      "knowledgePointTitle": "规则系统的辉煌与脆弱——专家系统、SHRDLU 和它们撞上的墙"
+    },
+    {
+      "id": "term.ha.beg.ch02.k02.SHRDLU",
+      "term": "SHRDLU",
+      "en": "",
+      "definition": "1970 年 Terry Winograd 开发的对话系统：在一个由彩色积木组成的虚拟世界里，它能听懂“把红色方块挪到金字塔上面”，会先挪开挡路的大方块，还能解释自己为什么这么做。它集成了语言理解、规划和记忆，是符号智能的巅峰演示之一。",
+      "knowledgePointId": "ha.beg.ch02.k02",
+      "knowledgePointTitle": "规则系统的辉煌与脆弱——专家系统、SHRDLU 和它们撞上的墙"
+    },
+    {
+      "id": "term.ha.beg.ch02.k02.知识获取瓶颈",
+      "term": "知识获取瓶颈",
+      "en": "Knowledge Acquisition Bottleneck",
+      "definition": "把人类专家的经验转写成规则时撞上的成本墙：专家说不清自己是怎么判断的、规则之间互相冲突、现实总有规则覆盖不到的新情况。规则系统的上限，被“把知识写全”这件事的成本死死压住。",
+      "knowledgePointId": "ha.beg.ch02.k02",
+      "knowledgePointTitle": "规则系统的辉煌与脆弱——专家系统、SHRDLU 和它们撞上的墙"
+    },
+    {
+      "id": "term.ha.beg.ch02.k03.ELIZA",
+      "term": "ELIZA",
+      "en": "",
+      "definition": "1966 年魏泽鲍姆编写的对话程序，符号主义的著名演示。它不理解任何一句话，只做关键词识别和句式转换，却让很多用户产生了“它懂我”的强烈错觉。名字来自萧伯纳戏剧《卖花女》里通过学习谈吐跻身上流社会的卖花女 Eliza。",
+      "knowledgePointId": "ha.beg.ch02.k03",
+      "knowledgePointTitle": "“我懂你的感受”——1966 年的 ELIZA 如何让人泪流满面"
+    },
+    {
+      "id": "term.ha.beg.ch02.k03.DOCTOR 脚本",
+      "term": "DOCTOR 脚本",
+      "en": "DOCTOR Script",
+      "definition": "ELIZA 扮演心理治疗师时使用的“角色剧本”：一组关键词、对应的回应模板和转换规则。换个脚本，同一个 ELIZA 就扮演别的角色——机制不变，人设随脚本换。",
+      "knowledgePointId": "ha.beg.ch02.k03",
+      "knowledgePointTitle": "“我懂你的感受”——1966 年的 ELIZA 如何让人泪流满面"
+    },
+    {
+      "id": "term.ha.beg.ch02.k03.ELIZA 效应",
+      "term": "ELIZA 效应",
+      "en": "ELIZA Effect",
+      "definition": "人们不自觉地把理解和情感投射给只做句式变换的对话程序的心理倾向。它的强度超出直觉：即使**被告知**“这只是模式匹配”，很多用户的信任感依然不会立刻消失。",
+      "knowledgePointId": "ha.beg.ch02.k03",
+      "knowledgePointTitle": "“我懂你的感受”——1966 年的 ELIZA 如何让人泪流满面"
+    },
+    {
+      "id": "term.ha.beg.ch02.k04.关键词优先级",
+      "term": "关键词优先级",
+      "en": "Keyword Rank",
+      "definition": "规则库里给每个关键词预先编好的**优先级分数**。一句话通常命中多个关键词（例句里 am、sad、job 都可能命中），ELIZA 按分数挑出**一个**关键词，用它的规则处理，其余的暂时无视。不是随机，不是都答，是查表。",
+      "knowledgePointId": "ha.beg.ch02.k04",
+      "knowledgePointTitle": "四步把一句话变个样——ELIZA 的模式匹配管道"
+    },
+    {
+      "id": "term.ha.beg.ch02.k04.分解",
+      "term": "分解",
+      "en": "Decomposition",
+      "definition": "按关键词规则里写好的**切割模式**，把句子切成片段。`sad` 的模式比如（0 I am 1）：意思是“第 0 段随便什么 + 固定的 I am + 第 1 段随便什么”。例句被切成：**空** + **I am** + **sad about my job**。",
+      "knowledgePointId": "ha.beg.ch02.k04",
+      "knowledgePointTitle": "四步把一句话变个样——ELIZA 的模式匹配管道"
+    },
+    {
+      "id": "term.ha.beg.ch02.k04.代词转换",
+      "term": "代词转换",
+      "en": "Pronoun Transformation",
+      "definition": "把片段里的人称代词互换（I↔you、my↔your……），为“接着你的话说”做准备。**sad about my job** 变成 **sad about your job**。这一步只认词表，不知道谁是说话人——它换来的是对话指向的连贯，不是理解。",
+      "knowledgePointId": "ha.beg.ch02.k04",
+      "knowledgePointTitle": "四步把一句话变个样——ELIZA 的模式匹配管道"
+    },
+    {
+      "id": "term.ha.beg.ch02.k04.重组",
+      "term": "重组",
+      "en": "Reassembly",
+      "definition": "把转换后的片段填进关键词规则预设的**回应模板**。`sad` 的模板比如（Why do you think you are 1?）——把第 1 段填进去，得到：**Why do you think you are sad about your job?**（你为什么觉得自己为工作难过？）",
+      "knowledgePointId": "ha.beg.ch02.k04",
+      "knowledgePointTitle": "四步把一句话变个样——ELIZA 的模式匹配管道"
+    },
+    {
+      "id": "term.ha.beg.ch02.k05.涌现",
+      "term": "涌现",
+      "en": "Emergence",
+      "definition": "大量简单单元按局部规则交互时，**整体**表现出任何单个单元都不具备、也没有被任何单元“计划过”的性质。蚁群的最短路径、鸟群的队形、市场的价格，都是涌现的例子。关键判据：把任何一只蚂蚁单独拎出来研究，都找不到“最短路径知识”。",
+      "knowledgePointId": "ha.beg.ch02.k05",
+      "knowledgePointTitle": "没有谁在指挥——心智社会：智能从协作中涌现"
+    },
+    {
+      "id": "term.ha.beg.ch02.k05.心智社会",
+      "term": "心智社会",
+      "en": "Society of Mind",
+      "definition": "明斯基 1986 年出版的书名，也是他提出的智能理论：心智是**成千上万个专门化的、本身不会思考的简单单元（他叫它们 agent）**组成的社会。每个单元只会干一小件事（识别一条边、维持一个目标、阻断一个动作），智能行为由它们的局部协作涌现。",
+      "knowledgePointId": "ha.beg.ch02.k05",
+      "knowledgePointTitle": "没有谁在指挥——心智社会：智能从协作中涌现"
+    },
+    {
+      "id": "term.ha.beg.ch02.k06.联结主义",
+      "term": "联结主义",
+      "en": "Connectionism",
+      "definition": "与符号主义相对的路线：用大量简单单元（类似神经元）连成网络，知识不写成规则，而是**分布在连接强度（权重）里**，通过样本不断调整权重来学习。人工神经网络是它的标准实现。",
+      "knowledgePointId": "ha.beg.ch02.k06",
+      "knowledgePointTitle": "不写规则，给例子——联结主义怎么让机器“学会”"
+    },
+    {
+      "id": "term.ha.beg.ch02.k06.权重",
+      "term": "权重",
+      "en": "Weight",
+      "definition": "网络中两个单元之间连接的强度数值，可以粗略理解为“这条连接有多重要”。识别猫的网络里，没有任何一个权重代表“有没有胡须”——**单个权重没有对应人类概念的含义**，概念由成千上万个权重共同的模式来表达。",
+      "knowledgePointId": "ha.beg.ch02.k06",
+      "knowledgePointTitle": "不写规则，给例子——联结主义怎么让机器“学会”"
+    },
+    {
+      "id": "term.ha.beg.ch02.k06.分布式表示",
+      "term": "分布式表示",
+      "en": "Distributed Representation",
+      "definition": "知识的存放方式：一个概念（比如“猫”）对应一大片权重的**共同模式**，而不是某一条明确的规则或某一个存储格。好比一首歌的记忆不在某个琴键上，而在整个琴键组合的弹奏方式里。",
+      "knowledgePointId": "ha.beg.ch02.k06",
+      "knowledgePointTitle": "不写规则，给例子——联结主义怎么让机器“学会”"
+    },
+    {
+      "id": "term.ha.beg.p5.状态",
+      "term": "状态",
+      "en": "State",
+      "definition": "此刻的情况。小狗那里是“听到口令、看到你的手势”；仓库机器人那里是“自己的位置 + 剩余电量”。",
+      "knowledgePointId": "ha.beg.p5",
+      "knowledgePointTitle": "从奖惩中学会做事——强化学习是怎么一回事"
+    },
+    {
+      "id": "term.ha.beg.p5.行动",
+      "term": "行动",
+      "en": "Action",
+      "definition": "它在当前状态下可选的动作。小狗：坐下 / 打滚 / 原地不动；机器人：向相邻区域移动。",
+      "knowledgePointId": "ha.beg.p5",
+      "knowledgePointTitle": "从奖惩中学会做事——强化学习是怎么一回事"
+    },
+    {
+      "id": "term.ha.beg.p5.奖励",
+      "term": "奖励",
+      "en": "Reward",
+      "definition": "环境在行动后给出的**即时反馈分数**。零食 +1；机器人：碰撞 −10，交货 +100。",
+      "knowledgePointId": "ha.beg.p5",
+      "knowledgePointTitle": "从奖惩中学会做事——强化学习是怎么一回事"
+    },
+    {
+      "id": "term.ha.beg.p5.策略",
+      "term": "策略",
+      "en": "Policy",
+      "definition": "它学出来的一套“什么情况下做什么”的做事方法。就像小狗最终形成的“听到‘坐’就坐下”的条件反射，只不过策略可以复杂得多。",
+      "knowledgePointId": "ha.beg.p5",
+      "knowledgePointTitle": "从奖惩中学会做事——强化学习是怎么一回事"
+    },
+    {
+      "id": "term.ha.beg.ch02.k08.预训练",
+      "term": "预训练",
+      "en": "Pre-training",
+      "definition": "在**海量通用文本**（网页、书籍、代码……数万亿词）上训练模型的阶段。产出是一个“通识底座”：广泛的世界知识、语言规律、推理模式。它贵、慢、只做一次，是各大模型厂商的核心投入。",
+      "knowledgePointId": "ha.beg.ch02.k08",
+      "knowledgePointTitle": "先读万卷书，再上岗——预训练如何造就 LLM 智能体"
+    },
+    {
+      "id": "term.ha.beg.ch02.k08.自监督学习",
+      "term": "自监督学习",
+      "en": "Self-supervised Learning",
+      "definition": "预训练用的训练法：**不需要人工标注答案**，训练目标从文本自身构造——最经典的是“预测下一个词”。遮住后半句让模型补，补错就算出差距、调整权重（上一课的“猜-比-调”三环节）。海量文本天然自带无穷无尽的“题目”。",
+      "knowledgePointId": "ha.beg.ch02.k08",
+      "knowledgePointTitle": "先读万卷书，再上岗——预训练如何造就 LLM 智能体"
+    },
+    {
+      "id": "term.ha.beg.ch02.k08.微调",
+      "term": "微调",
+      "en": "Fine-tuning",
+      "definition": "在预训练底座上，用**较小规模的针对性数据**继续训练，让模型适配特定任务或风格（更像医疗顾问、更像客服）。对应新员工的“岗位适配”：底子不变，往行业里再深耕一层。要改权重，成本中等。",
+      "knowledgePointId": "ha.beg.ch02.k08",
+      "knowledgePointTitle": "先读万卷书，再上岗——预训练如何造就 LLM 智能体"
+    },
+    {
+      "id": "term.ha.beg.ch02.k08.上下文学习",
+      "term": "上下文学习",
+      "en": "In-context Learning",
+      "definition": "**不改任何权重**，把任务说明、示例、参考资料放进上下文（输入），模型当场照着做。对应“带上客户材料开工”：脑子没变，手边资料变了。零成本、随放随取，是智能体使用模型的主要方式。",
+      "knowledgePointId": "ha.beg.ch02.k08",
+      "knowledgePointTitle": "先读万卷书，再上岗——预训练如何造就 LLM 智能体"
+    },
+    {
+      "id": "term.ha.beg.ch03.k01.N-gram",
+      "term": "N-gram",
+      "en": "",
+      "definition": "最古老的统计语言模型：只看前面 **N-1 个词**来预测第 N 个词。比如二元模型（bigram）只看前一个词——“真”后面最常跟“好”，就猜“好”。N 是窗口大小，典型取 2 到 5。",
+      "knowledgePointId": "ha.beg.ch03.k01",
+      "knowledgePointTitle": "“猜下一个词”的进化史——从数词频到循环网络"
+    },
+    {
+      "id": "term.ha.beg.ch03.k01.统计近邻假设",
+      "term": "统计近邻假设",
+      "en": "Statistical Locality Assumption",
+      "definition": "N-gram 背后的工作假设：**邻近的几个词已经携带了预测下一个词所需的大部分信息**，可以近似代替完整前文。它是“用有限窗口近似完整条件概率”的妥协——不完美，但让统计估计在有限语料下变得可操作。",
+      "knowledgePointId": "ha.beg.ch03.k01",
+      "knowledgePointTitle": "“猜下一个词”的进化史——从数词频到循环网络"
+    },
+    {
+      "id": "term.ha.beg.ch03.k01.词向量",
+      "term": "词向量",
+      "en": "Word Embedding",
+      "definition": "把每个词表示成一串数字（向量），让**意思相近的词在空间里离得近**。“猫”和“狗”的向量很近，“猫”和“螺丝刀”很远。有了向量，“语义相似”就变成了“数学上可计算”——这是从数词频走向学语义的关键一步。",
+      "knowledgePointId": "ha.beg.ch03.k01",
+      "knowledgePointTitle": "“猜下一个词”的进化史——从数词频到循环网络"
+    },
+    {
+      "id": "term.ha.beg.ch03.k01.循环神经网络",
+      "term": "循环神经网络",
+      "en": "Recurrent Neural Network，缩写 RNN",
+      "definition": "按顺序逐词读入句子、每读一个词就**更新一次内部状态**的网络。这个状态像一份不断改写的“读后摘要”，理论上能携带任意长的前文信息——正是 N-gram 缺的长记忆。",
+      "knowledgePointId": "ha.beg.ch03.k01",
+      "knowledgePointTitle": "“猜下一个词”的进化史——从数词频到循环网络"
+    },
+    {
+      "id": "term.ha.beg.ch03.k02.注意力机制",
+      "term": "注意力机制",
+      "en": "Attention",
+      "definition": "让序列中每个位置**直接与其他所有位置计算相关度**、按相关度加权汇总信息的机制。可以概括为三步：每个词发出“我在找什么”的查询，亮出“我有什么”的键，再交出“我的内容”的值；查询和键匹配度越高，这个位置的值被拿走的权重就越大。",
+      "knowledgePointId": "ha.beg.ch03.k02",
+      "knowledgePointTitle": "注意力：让每个词直接看见所有词——Transformer 架构"
+    },
+    {
+      "id": "term.ha.beg.ch03.k02.编码器",
+      "term": "编码器",
+      "en": "Encoder",
+      "definition": "Transformer 的理解侧：读入整段输入，让每个位置的表示都吸收全句信息，输出一组“读懂了”的向量。翻译任务里，编码器消化原文。",
+      "knowledgePointId": "ha.beg.ch03.k02",
+      "knowledgePointTitle": "注意力：让每个词直接看见所有词——Transformer 架构"
+    },
+    {
+      "id": "term.ha.beg.ch03.k02.解码器",
+      "term": "解码器",
+      "en": "Decoder",
+      "definition": "Transformer 的生成侧：在编码器理解的基础上，逐个词生成输出序列。翻译任务里，解码器写译文。",
+      "knowledgePointId": "ha.beg.ch03.k02",
+      "knowledgePointTitle": "注意力：让每个词直接看见所有词——Transformer 架构"
+    },
+    {
+      "id": "term.ha.beg.ch03.k03.Decoder-Only",
+      "term": "Decoder-Only",
+      "en": "",
+      "definition": "只保留 Transformer 解码器（生成侧）的架构选择：整个模型只有一个任务——**根据前文预测下一个词**。GPT 系列、以及今天绝大多数对话模型都是 Decoder-Only。",
+      "knowledgePointId": "ha.beg.ch03.k03",
+      "knowledgePointTitle": "一次猜一个词，猜完接着猜——Decoder-Only 与自回归生成"
+    },
+    {
+      "id": "term.ha.beg.ch03.k03.自回归",
+      "term": "自回归",
+      "en": "Autoregression",
+      "definition": "用**自己已经生成的输出**作为下一步输入，逐个产出的生成方式。auto（自己）+ regression（回归/预测）：拿自己的历史预测自己的未来。语言模型的形态：预测下一个词 → 把它拼进前缀 → 基于新前缀再预测。",
+      "knowledgePointId": "ha.beg.ch03.k03",
+      "knowledgePointTitle": "一次猜一个词，猜完接着猜——Decoder-Only 与自回归生成"
+    },
+    {
+      "id": "term.ha.beg.ch03.k03.因果掩码",
+      "term": "因果掩码",
+      "en": "Causal Mask",
+      "definition": "训练 Decoder-Only 模型时的遮罩：预测第 5 个词时，把第 5 个词**之后**的所有位置遮住，只允许看前 4 个。因为预测目标就是第 5 个词本身——不遮住等于对着答案做题，考试全对，实战全废。",
+      "knowledgePointId": "ha.beg.ch03.k03",
+      "knowledgePointTitle": "一次猜一个词，猜完接着猜——Decoder-Only 与自回归生成"
+    },
+    {
+      "id": "term.ha.beg.ch03.k04.提示工程",
+      "term": "提示工程",
+      "en": "Prompt Engineering",
+      "definition": "设计和优化发给模型的指令文本的实践。核心不是咒语和黑话，而是把需求**说明白**：任务是什么、给什么背景、有什么约束、要什么格式。",
+      "knowledgePointId": "ha.beg.ch03.k04",
+      "knowledgePointTitle": "会问才会答——提示工程与采样温度"
+    },
+    {
+      "id": "term.ha.beg.ch03.k04.温度",
+      "term": "温度",
+      "en": "Temperature",
+      "definition": "采样时对概率分布的“锐化/钝化”旋钮。**低温**：分布更陡，高概率词更占优势，输出更确定、更保守；**高温**：分布更平，冷门词有机会入选，输出更多样、更有创意（也更冒险）。",
+      "knowledgePointId": "ha.beg.ch03.k04",
+      "knowledgePointTitle": "会问才会答——提示工程与采样温度"
+    },
+    {
+      "id": "term.ha.beg.ch03.k05.词元",
+      "term": "词元",
+      "en": "Token",
+      "definition": "模型处理文本的最小单位。一个词元可能是一个完整的词、半个词、一两个字，或者一个标点——具体怎么切，由分词器决定。上下文窗口、API 计费、生成长度，单位都是词元而不是字。",
+      "knowledgePointId": "ha.beg.ch03.k05",
+      "knowledgePointTitle": "模型眼里的文字——Tokenization 与子词切分"
+    },
+    {
+      "id": "term.ha.beg.ch03.k05.分词器",
+      "term": "分词器",
+      "en": "Tokenizer",
+      "definition": "把文字切成词元、并把词元映射成整数 ID 的双向部件。编码：文字 → ID 序列（进模型前）；解码：ID 序列 → 文字（出模型后）。它有一张固定的**词表**——所有能直接表示的词元清单。",
+      "knowledgePointId": "ha.beg.ch03.k05",
+      "knowledgePointTitle": "模型眼里的文字——Tokenization 与子词切分"
+    },
+    {
+      "id": "term.ha.beg.ch03.k05.未登录词",
+      "term": "未登录词",
+      "en": "Out-of-Vocabulary，缩写 OOV",
+      "definition": "词表里没有的词——按词切分的方案遇到它就傻眼：没有 ID，无法处理。只能用一个统一的「UNK（未知）」符号顶替，而 UNK 一多，模型等于在读一堆“某物”。",
+      "knowledgePointId": "ha.beg.ch03.k05",
+      "knowledgePointTitle": "模型眼里的文字——Tokenization 与子词切分"
+    },
+    {
+      "id": "term.ha.beg.ch03.k05.子词切分",
+      "term": "子词切分",
+      "en": "Subword Tokenization",
+      "definition": "折中方案：**常见词整体保留**（“的”“the”“银行”），**罕见词拆成较小片段**（“人机情未了”→“人机”+“情”+“未”+“了”；“unhappiness”→“un”+“happi”+“ness”）。词表不大，却几乎没有未登录词——总有办法拼出来。",
+      "knowledgePointId": "ha.beg.ch03.k05",
+      "knowledgePointTitle": "模型眼里的文字——Tokenization 与子词切分"
+    },
+    {
+      "id": "term.ha.beg.ch03.k05.BPE",
+      "term": "BPE",
+      "en": "Byte Pair Encoding，字节对编码",
+      "definition": "最常用的子词算法。训练过程一句话：从**基本字符**出发，反复**统计语料中频率最高的相邻词元对，把它合并成一个新词元**，加进词表，重复几万次。高频组合（“机器”“学习”）逐渐被合并成整体，低频词保持碎片状态。",
+      "knowledgePointId": "ha.beg.ch03.k05",
+      "knowledgePointTitle": "模型眼里的文字——Tokenization 与子词切分"
+    },
+    {
+      "id": "term.ha.beg.ch03.k06.开源模型",
+      "term": "开源模型",
+      "en": "Open-weight Model",
+      "definition": "权重公开可下载的模型（如 Llama、Qwen、DeepSeek 系列），可以拉到自己的机器上运行。注意措辞：开源≠随便商用——每个模型有自己的**许可证**，商用条款要看清楚。",
+      "knowledgePointId": "ha.beg.ch03.k06",
+      "knowledgePointTitle": "开源模型怎么用、怎么选——本地调用与选型权衡"
+    },
+    {
+      "id": "term.ha.beg.ch03.k06.模型选型",
+      "term": "模型选型",
+      "en": "Model Selection",
+      "definition": "为任务挑选模型的结构化决策。核心维度四个：**能力**（这个任务做得好不好）、**成本**（调用费/显卡投入）、**延迟**（首字多快、整体多快）、**部署方式**（API / 本地 / 混合）。",
+      "knowledgePointId": "ha.beg.ch03.k06",
+      "knowledgePointTitle": "开源模型怎么用、怎么选——本地调用与选型权衡"
+    },
+    {
+      "id": "term.ha.beg.ch03.k07.缩放法则",
+      "term": "缩放法则",
+      "en": "Scaling Laws",
+      "definition": "关于模型规模的经验定量规律：**参数量、训练数据量、计算量按一定方式增大时，损失（预测下一词的错误程度）以幂律（曲线越来越缓地）下降**。换句话说：投入更多资源，模型稳定变好，但边际收益递减。",
+      "knowledgePointId": "ha.beg.ch03.k07",
+      "knowledgePointTitle": "多大才算够大——缩放法则与资源配比"
+    },
+    {
+      "id": "term.ha.beg.ch03.k07.Chinchilla（缩放配比结论）",
+      "term": "Chinchilla（缩放配比结论）",
+      "en": "",
+      "definition": "2022 年 DeepMind 的研究结论（论文以动物 Chinchilla 毛丝鼠命名）：在**固定计算预算**下，最优策略是让参数量和数据量**大致等比例增长**——只堆参数、不喂够数据，模型吃不饱；数据和参数配平，同样算力得到明显更好的模型。",
+      "knowledgePointId": "ha.beg.ch03.k07",
+      "knowledgePointTitle": "多大才算够大——缩放法则与资源配比"
+    },
+    {
+      "id": "term.ha.beg.ch03.k08.幻觉",
+      "term": "幻觉",
+      "en": "Hallucination",
+      "definition": "模型生成的内容**不符合事实或不符合给定输入**的现象。注意定义的两个分支——它既可以错在“世界”（编造不存在的东西），也可以错在“眼前”（和你刚给它的材料矛盾）。",
+      "knowledgePointId": "ha.beg.ch03.k08",
+      "knowledgePointTitle": "一本正经地胡说——模型幻觉与缓解"
+    },
+    {
+      "id": "term.ha.beg.ch03.k08.内在幻觉",
+      "term": "内在幻觉",
+      "en": "Intrinsic Hallucination",
+      "definition": "生成内容与**输入本身**直接矛盾。你给它一篇财报让它总结，它总结出“营收增长”而原文写的是“营收下滑”——材料就在眼前，它还能说反。",
+      "knowledgePointId": "ha.beg.ch03.k08",
+      "knowledgePointTitle": "一本正经地胡说——模型幻觉与缓解"
+    },
+    {
+      "id": "term.ha.beg.ch03.k08.外在幻觉",
+      "term": "外在幻觉",
+      "en": "Extrinsic Hallucination",
+      "definition": "生成内容无法由输入验证，且与**世界事实**冲突。让它介绍某学者，它编出一篇不存在的论文、一个查无此人的导师——输入里没有这个信息，它自己“补”的，补错了。",
+      "knowledgePointId": "ha.beg.ch03.k08",
+      "knowledgePointTitle": "一本正经地胡说——模型幻觉与缓解"
+    },
+    {
+      "id": "term.ha.beg.ch04.k01.运行环境",
+      "term": "运行环境",
+      "en": "Runtime Environment",
+      "definition": "代码执行的载体：Python 解释器 + 依赖库（模型 SDK 等）。教材示例用 pip 安装固定版本的依赖，保证“在我机器上能跑”变成“在哪台机器上都照着装就能跑”。",
+      "knowledgePointId": "ha.beg.ch04.k01",
+      "knowledgePointTitle": "开工前的工地整理——运行环境与基础组件"
+    },
+    {
+      "id": "term.ha.beg.ch04.k01.模型客户端",
+      "term": "模型客户端",
+      "en": "LLM Client",
+      "definition": "统一封装模型调用的代码对象（教材示例名为 HelloAgentsLLM）：输入消息，返回模型回复。配置一次，处处复用——它处理模型标识、服务地址、参数等细节，让上层代码只关心“发什么、收什么”。",
+      "knowledgePointId": "ha.beg.ch04.k01",
+      "knowledgePointTitle": "开工前的工地整理——运行环境与基础组件"
+    },
+    {
+      "id": "term.ha.beg.ch04.k01.环境变量",
+      "term": "环境变量",
+      "en": "Environment Variables",
+      "definition": "操作系统级别的配置仓库。最典型用途：存 **API 密钥**。程序运行时从环境读取，而不是写死在代码里——代码可以开源、可以提交，密钥永远留在自己机器的环境变量中。",
+      "knowledgePointId": "ha.beg.ch04.k01",
+      "knowledgePointTitle": "开工前的工地整理——运行环境与基础组件"
+    },
+    {
+      "id": "term.ha.beg.ch04.k02.消息列表",
+      "term": "消息列表",
+      "en": "Messages",
+      "definition": "对话历史的标准表示：一串带角色的消息 [{\"role\": \"system\", ...}, {\"role\": \"user\", ...}, {\"role\": \"assistant\", ...}]。system 定人设和规则，user 是用户/任务输入，assistant 是模型历史回复。智能体的“记忆”首先就是这个列表的不断追加。",
+      "knowledgePointId": "ha.beg.ch04.k02",
+      "knowledgePointTitle": "把“打电话”这件事包起来——基础 LLM 调用封装"
+    },
+    {
+      "id": "term.ha.beg.ch04.k03.ReAct",
+      "term": "ReAct",
+      "en": "Reason + Act",
+      "definition": "推理与行动交替的经典智能体范式：模型先写一段 Thought（推理），再产出 Action（工具调用指令），程序执行后把 Observation（观察结果）写回历史，循环直到给出最终答案。2022 年由同名论文提出，是绝大多数 LLM 智能体框架的底层结构。",
+      "knowledgePointId": "ha.beg.ch04.k03",
+      "knowledgePointTitle": "ReAct 范式：想一步、做一步、看一步"
+    },
+    {
+      "id": "term.ha.beg.ch04.k04.工具清单",
+      "term": "工具清单",
+      "en": "Tool Registry",
+      "definition": "程序侧维护的工具登记表，并同步告知模型：每个工具的**名称、功能描述、参数格式**。模型只能从清单里选（Parser 会拒绝未注册的工具名，第 1 章讲过）；清单不写的，模型既做不到、也不知道有。",
+      "knowledgePointId": "ha.beg.ch04.k04",
+      "knowledgePointTitle": "ReAct 的工具边界——模型与外部世界的合同"
+    },
+    {
+      "id": "term.ha.beg.ch04.k05.轨迹日志",
+      "term": "轨迹日志",
+      "en": "Trajectory Log",
+      "definition": "每一轮循环的完整现场记录：发出的提示、模型的原始输出、解析结果、工具返回的观察。它是 ReAct 智能体的“黑匣子”——排错看它、统计看它、优化提示还是看它。",
+      "knowledgePointId": "ha.beg.ch04.k05",
+      "knowledgePointTitle": "ReAct 调试实录：当格式崩了、循环停不下来"
+    },
+    {
+      "id": "term.ha.beg.ch04.k06.Plan-and-Solve",
+      "term": "Plan-and-Solve",
+      "en": "先规划后求解",
+      "definition": "两阶段范式：**Planning（规划）**——模型先把完整问题分解成一份清晰、有序的子任务计划；**Solving（求解）**——再按计划逐步执行每个子任务。源自对思维链提示的改进研究（先列计划再解题，比直接开答错误率更低）。",
+      "knowledgePointId": "ha.beg.ch04.k06",
+      "knowledgePointTitle": "Plan-and-Solve 范式：先画路线图，再出发"
+    },
+    {
+      "id": "term.ha.beg.ch04.k07.Executor（执行器）",
+      "term": "Executor（执行器）",
+      "en": "",
+      "definition": "Plan-and-Solve 第二阶段的执行组件：按计划逐个执行子任务。教材强调它的信息依赖：执行第 N 步时，需要**原始问题、完整计划、前 N-1 步的结果、当前步骤说明**四样齐备。",
+      "knowledgePointId": "ha.beg.ch04.k07",
+      "knowledgePointTitle": "Executor 的记性——状态传递为什么是执行器的命根"
+    },
+    {
+      "id": "term.ha.beg.ch04.k08.Reflection（反思范式）",
+      "term": "Reflection（反思范式）",
+      "en": "",
+      "definition": "事后自我修正的范式：**执行**（生成初稿）→ **反思**（评审初稿、找问题）→ **优化**（根据反馈生成修订稿），循环往复。与 ReAct 的区别：ReAct 在行动间反思（边走边看），Reflection 在任务后反思（写完再审）。",
+      "knowledgePointId": "ha.beg.ch04.k08",
+      "knowledgePointTitle": "Reflection 范式：写完先别交，自己过一遍"
+    },
+    {
+      "id": "term.ha.beg.ch04.k09.短期记忆（轨迹）",
+      "term": "短期记忆（轨迹）",
+      "en": "Trajectory / Short-term Memory",
+      "definition": "Reflection 循环中保存的完整过程记录：每一轮的**初稿、反思意见、修订稿**。关键在“每轮都留”——不是只留最新版本。它是反思范式的账本，与上一课 Executor 的步骤账本同构。",
+      "knowledgePointId": "ha.beg.ch04.k09",
+      "knowledgePointTitle": "反思的记性——为什么必须保存执行与反馈轨迹"
+    },
+    {
+      "id": "term.ha.beg.ch04.k10.质量门与预算门",
+      "term": "质量门与预算门",
+      "en": "Quality Gate / Budget Gate",
+      "definition": "迭代式范式的两个终止条件：质量门——本轮评审不再发现新问题，正常收敛出口；预算门——达到预设的最大轮次，强制熔断出口。任何会循环的范式都必须同时配这两道门。",
+      "knowledgePointId": "ha.beg.ch04.k10",
+      "knowledgePointTitle": "多花两次调用值不值——Reflection 的成本收益账"
+    },
+    {
+      "id": "term.ha.beg.ch05.k01.低代码平台",
+      "term": "低代码平台",
+      "en": "Low-code Platform",
+      "definition": "把智能体开发的共性技术细节封装为**可拖拽、可连接的节点或模块**，主要靠可视化界面完成搭建的开发平台。典型代表：Coze、Dify、FastGPT、n8n——本章的主角们。",
+      "knowledgePointId": "ha.beg.ch05.k01",
+      "knowledgePointTitle": "不用造轮子也能拼出车——低代码平台的抽象价值"
+    },
+    {
+      "id": "term.ha.beg.ch05.k02.选型三问",
+      "term": "选型三问",
+      "en": "",
+      "definition": "比较低代码平台的三个起点问题：**核心需求**（要解决什么问题——快速搭 Agent？知识问答？跨系统自动化？）、**技术背景**（团队会不会自部署、能不能写代码）、**项目目标**（数据隐私要求、部署方式、扩展预期）。",
+      "knowledgePointId": "ha.beg.ch05.k02",
+      "knowledgePointTitle": "四个平台怎么选——选型三问与适配场景"
+    },
+    {
+      "id": "term.ha.beg.ch05.k03.角色设定",
+      "term": "角色设定",
+      "en": "Persona / 角色人设",
+      "definition": "给 Agent 的身份说明：你是谁、说话什么风格、服务对象是谁。写在系统提示（人设与回复逻辑）里。好的角色设定同时约束**能力边界**（只做什么）和**表达风格**（怎么说），是行为稳定的第一道闸。",
+      "knowledgePointId": "ha.beg.ch05.k03",
+      "knowledgePointTitle": "Coze 上手：像配助理一样配一个简报 Agent"
+    },
+    {
+      "id": "term.ha.beg.ch05.k03.模块化构建",
+      "term": "模块化构建",
+      "en": "Modular Building",
+      "definition": "把 Agent 的能力拆成独立的可视化单元（模块/节点）分别配置、再组合使用的搭建方式。改一个模块不影响其他模块——这是低代码平台的通用思想，Coze 是最典型的代表。",
+      "knowledgePointId": "ha.beg.ch05.k03",
+      "knowledgePointTitle": "Coze 上手：像配助理一样配一个简报 Agent"
+    },
+    {
+      "id": "term.ha.beg.ch05.k04.插件",
+      "term": "插件",
+      "en": "Plugin",
+      "definition": "连接**外部数据与服务**的标准化接口模块：新闻检索、天气查询、网页读取……对应第 1 章的传感器与执行器在平台层的实现。没有插件，Agent 就与外部世界断联。",
+      "knowledgePointId": "ha.beg.ch05.k04",
+      "knowledgePointTitle": "插件、工作流、知识库——Coze 三件套的协同"
+    },
+    {
+      "id": "term.ha.beg.ch05.k04.工作流（平台语境）",
+      "term": "工作流（平台语境）",
+      "en": "Workflow",
+      "definition": "把多个处理步骤**按顺序和条件编排**成流程图的模块：每一步接收上一步的输出，产出给下一步。和第 1 章 Workflow 概念同名同义——预定义流程；区别只是从“写代码”变成“拖节点连线”。",
+      "knowledgePointId": "ha.beg.ch05.k04",
+      "knowledgePointTitle": "插件、工作流、知识库——Coze 三件套的协同"
+    },
+    {
+      "id": "term.ha.beg.ch05.k04.知识库（平台语境）",
+      "term": "知识库（平台语境）",
+      "en": "Knowledge Base",
+      "definition": "存放**私有资料**（文档、FAQ、制度）的模块：回答前先从中检索相关片段，作为上下文提供给模型。它是 RAG（检索增强生成，第 8 章专题）的平台化封装——本课先用起来，第 8 章拆开讲原理。",
+      "knowledgePointId": "ha.beg.ch05.k04",
+      "knowledgePointTitle": "插件、工作流、知识库——Coze 三件套的协同"
+    },
+    {
+      "id": "term.ha.beg.ch05.k05.分层架构",
+      "term": "分层架构",
+      "en": "Layered Architecture",
+      "definition": "把系统按职责切分成层、层与层之间用标准接口通信的组织方式。Dify 大致分为：**数据层**（知识库、对话与运营数据）、**开发层**（应用构建、提示编排）、**编排层**（工作流、模型调用调度）和**基础层**（模型接入、基础设施）。层的价值：一层变化不殃及其他层。",
+      "knowledgePointId": "ha.beg.ch05.k05",
+      "knowledgePointTitle": "Dify 的骨架：分层架构与模型中立"
+    },
+    {
+      "id": "term.ha.beg.ch05.k05.模型中立",
+      "term": "模型中立",
+      "en": "Model-neutral / 模型无关",
+      "definition": "平台用**统一接口**对接多家模型供应商（OpenAI、本地开源模型、各家国产模型……），应用层只面对统一抽象，不面对具体某家的 SDK。换模型 = 改一个配置项，而不是重写应用。",
+      "knowledgePointId": "ha.beg.ch05.k05",
+      "knowledgePointTitle": "Dify 的骨架：分层架构与模型中立"
+    },
+    {
+      "id": "term.ha.beg.ch05.k06.RAG（先行版）",
+      "term": "RAG（先行版）",
+      "en": "Retrieval-Augmented Generation，检索增强生成",
+      "definition": "回答前先**检索**相关资料片段、放入上下文、再让模型**生成**答案的模式。第 8 章会拆开每个环节；本课只需记住它在平台里的位置：知识库节点负责检索，把片段交给后续节点用。",
+      "knowledgePointId": "ha.beg.ch05.k06",
+      "knowledgePointTitle": "Dify 的流水线：工作流、RAG 与部署选择"
+    },
+    {
+      "id": "term.ha.beg.ch05.k06.私有部署",
+      "term": "私有部署",
+      "en": "Self-hosted / Private Deployment",
+      "definition": "把平台软件部署在**自己的服务器或内网**环境里，数据全程不出边界。代价：自己负责安装、升级、运维、故障处理。",
+      "knowledgePointId": "ha.beg.ch05.k06",
+      "knowledgePointTitle": "Dify 的流水线：工作流、RAG 与部署选择"
+    },
+    {
+      "id": "term.ha.beg.ch05.k07.数据导入",
+      "term": "数据导入",
+      "en": "Ingestion",
+      "definition": "把原始资料（PDF、Word、网页、表格）收进知识库的步骤。要关注的事：格式能不能被正确解析（扫描版 PDF 里的文字能不能提出来？）、重复与过期版本怎么处理。",
+      "knowledgePointId": "ha.beg.ch05.k07",
+      "knowledgePointTitle": "FastGPT 的看家本领——知识库 RAG 链路四步走"
+    },
+    {
+      "id": "term.ha.beg.ch05.k07.分块",
+      "term": "分块",
+      "en": "Chunking",
+      "definition": "把长文档切成适当大小的片段（chunk），检索以块为单位。块太大：一块里混多个主题，检索精度低；块太小：上下文不完整，答案断章取义。**切在哪里、切多大，直接决定检索质量的上限。**",
+      "knowledgePointId": "ha.beg.ch05.k07",
+      "knowledgePointTitle": "FastGPT 的看家本领——知识库 RAG 链路四步走"
+    },
+    {
+      "id": "term.ha.beg.ch05.k07.检索",
+      "term": "检索",
+      "en": "Retrieval",
+      "definition": "用户提问时，从所有块里**找出最相关的少数几块**。主流做法：把问题和块都变成向量、按语义相似度排序（向量检索，第 8 章细讲）。检索不到相关内容 = 生成环节拿不到依据。",
+      "knowledgePointId": "ha.beg.ch05.k07",
+      "knowledgePointTitle": "FastGPT 的看家本领——知识库 RAG 链路四步走"
+    },
+    {
+      "id": "term.ha.beg.ch05.k07.生成",
+      "term": "生成",
+      "en": "Generation",
+      "definition": "把检索到的片段和用户问题一起交给模型，生成有依据的回答。到这一步，模型的通识 + 你给的资料 = 有据可答；资料里没有的，诚实说没有（理想行为，需要提示词配合）。",
+      "knowledgePointId": "ha.beg.ch05.k07",
+      "knowledgePointTitle": "FastGPT 的看家本领——知识库 RAG 链路四步走"
+    },
+    {
+      "id": "term.ha.beg.ch05.k08.Flow",
+      "term": "Flow",
+      "en": "可视化流程编排",
+      "definition": "FastGPT 里把知识检索、对话生成、条件分支、外部调用等步骤连成流程图的编排能力。和 Coze/Dify 的工作流同族：节点有输入输出、连线定义顺序——第 1 章 Workflow 概念的又一实现。",
+      "knowledgePointId": "ha.beg.ch05.k08",
+      "knowledgePointTitle": "从问答到助手——用 Flow 编排知识助手的后续动作"
+    },
+    {
+      "id": "term.ha.beg.ch05.k09.节点",
+      "term": "节点",
+      "en": "Node",
+      "definition": "n8n 中一个标准化的操作单元：**有明确的输入和输出**。读一封邮件是一个节点（输入：邮箱连接；输出：邮件数据），调一次模型也是节点。节点的职责单一化，是整条流程可组合、可排错的基础。",
+      "knowledgePointId": "ha.beg.ch05.k09",
+      "knowledgePointTitle": "n8n 的世界观：万物皆节点，连接即流程"
+    },
+    {
+      "id": "term.ha.beg.ch05.k09.触发节点",
+      "term": "触发节点",
+      "en": "Trigger Node",
+      "definition": "工作流的启动器：**满足条件时自动开始执行整条流程**。常见触发：时间到了（定时）、邮件到了（事件）、表单提交了（Webhook）、上游节点调用了（被别的流程调用）。没有触发节点的工作流永远不会自己跑。",
+      "knowledgePointId": "ha.beg.ch05.k09",
+      "knowledgePointTitle": "n8n 的世界观：万物皆节点，连接即流程"
+    },
+    {
+      "id": "term.ha.beg.ch05.k09.连接",
+      "term": "连接",
+      "en": "Connection",
+      "definition": "节点之间的连线，表达**执行顺序和数据流向**：上游节点的输出，作为下游节点的输入。看一张 n8n 流程图，连线就是数据流的河道——设计流程 = 设计数据怎么流。",
+      "knowledgePointId": "ha.beg.ch05.k09",
+      "knowledgePointTitle": "n8n 的世界观：万物皆节点，连接即流程"
+    },
+    {
+      "id": "term.ha.beg.ch05.k10.无人值守自动化",
+      "term": "无人值守自动化",
+      "en": "Unattended Automation",
+      "definition": "没有人在旁边盯着、由触发器自动启动并跑完的流程。它的设计纪律：每个可能出错的环节都要有预案（重试、降级、告警），关键动作要有护栏（高危路由、权限最小化）——因为出错时没有人在场纠正。",
+      "knowledgePointId": "ha.beg.ch05.k10",
+      "knowledgePointTitle": "AI 进驻流水线——邮件助手的自动化集成"
+    },
+    {
+      "id": "term.ha.beg.ch06.k01.智能体框架",
+      "term": "智能体框架",
+      "en": "Agent Framework",
+      "definition": "把智能体开发的共性工作（主循环、工具调用、消息传递、状态管理、日志）抽象成标准组件的代码库。代表：AutoGen、AgentScope、CAMEL、LangGraph——本章后四节的主角。",
+      "knowledgePointId": "ha.beg.ch06.k01",
+      "knowledgePointTitle": "为什么需要框架——复用、解耦与状态管理"
+    },
+    {
+      "id": "term.ha.beg.ch06.k01.状态管理",
+      "term": "状态管理",
+      "en": "State Management",
+      "definition": "对任务历史、中间结果、当前进度的持续维护。长时运行的任务（几十轮循环、多个协作角色）里，状态是一切的基础：谁说过什么、做到哪步、失败了要不要重试——都从状态里读。",
+      "knowledgePointId": "ha.beg.ch06.k01",
+      "knowledgePointTitle": "为什么需要框架——复用、解耦与状态管理"
+    },
+    {
+      "id": "term.ha.beg.ch06.k02.协作模型",
+      "term": "协作模型",
+      "en": "Collaboration Model",
+      "definition": "多智能体（或人机）之间怎么配合干活的组织方式：谁先说话、消息怎么传、步骤谁定。框架选型的第一问——你的任务需要哪种协作形态。",
+      "knowledgePointId": "ha.beg.ch06.k02",
+      "knowledgePointTitle": "四个框架，四条路——框架选型的协作与控制视角"
+    },
+    {
+      "id": "term.ha.beg.ch06.k02.控制需求",
+      "term": "控制需求",
+      "en": "Control Requirements",
+      "definition": "框架选型的第二问：你需要多**显式**的流程控制？要能精确指定“下一步必须去哪、什么条件回退”，还是要“让它们自己聊，聊完算完”。",
+      "knowledgePointId": "ha.beg.ch06.k02",
+      "knowledgePointTitle": "四个框架，四条路——框架选型的协作与控制视角"
+    },
+    {
+      "id": "term.ha.beg.ch06.k03.对话驱动",
+      "term": "对话驱动",
+      "en": "Conversation-driven",
+      "definition": "AutoGen 的核心模型：把任务的执行表示为**多个角色 Agent 的多轮对话**——每个 Agent 的回复都进入**共享对话上下文**，所有人（所有角色）都读得到。任务状态就存在这个不断增长的消息流里。",
+      "knowledgePointId": "ha.beg.ch06.k03",
+      "knowledgePointTitle": "AutoGen：让任务变成一场多方会谈"
+    },
+    {
+      "id": "term.ha.beg.ch06.k03.角色协作",
+      "term": "角色协作",
+      "en": "Role Collaboration",
+      "definition": "给不同 Agent 分配互补职责（需求方/实现方/审查方/协调方），每个角色有自己的系统提示（人设+职责+边界）。分工的价值不在名字，在于**各自看到不同的目标约束，互相牵制**。",
+      "knowledgePointId": "ha.beg.ch06.k03",
+      "knowledgePointTitle": "AutoGen：让任务变成一场多方会谈"
+    },
+    {
+      "id": "term.ha.beg.ch06.k04.Team（顺序协作）",
+      "term": "Team（顺序协作）",
+      "en": "",
+      "definition": "AutoGen 管理多 Agent 协作的机制：成员按**预设顺序轮流发言**（比如 需求方 → 实现方 → 审查方 一轮），循环推进。秩序来自配置，不靠 Agent 自觉。",
+      "knowledgePointId": "ha.beg.ch06.k04",
+      "knowledgePointTitle": "AutoGen 的 Team：轮流发言、终止条件与人的入口"
+    },
+    {
+      "id": "term.ha.beg.ch06.k04.终止条件",
+      "term": "终止条件",
+      "en": "Termination Condition",
+      "definition": "结束协作的条件，两类常用：**轮次上限**（最多聊 N 轮，硬熔断）和**判定条件**（某成员宣布“任务完成”，软收敛）。生产环境必须两个都配——和第 4 章 Reflection 的质量门+预算门一模一样。",
+      "knowledgePointId": "ha.beg.ch06.k04",
+      "knowledgePointTitle": "AutoGen 的 Team：轮流发言、终止条件与人的入口"
+    },
+    {
+      "id": "term.ha.beg.ch06.k04.UserProxyAgent（用户代理）",
+      "term": "UserProxyAgent（用户代理）",
+      "en": "",
+      "definition": "AutoGen 里**代表人类**的特殊 Agent：它替人发起任务、在对话中传达人的意图和决定，还可以替人执行工具（带人来把关或直接执行）。它是 Human-in-the-loop（人在环中）的框架入口。",
+      "knowledgePointId": "ha.beg.ch06.k04",
+      "knowledgePointTitle": "AutoGen 的 Team：轮流发言、终止条件与人的入口"
+    },
+    {
+      "id": "term.ha.beg.ch06.k05.消息驱动",
+      "term": "消息驱动",
+      "en": "Message-driven",
+      "definition": "AgentScope 的核心模型：Agent 之间的**一切交互都抽象为消息的发送与接收**——发消息的和收消息的互不直接调用、互不等待。就像寄信：寄出后你的生活继续，回信到了再处理。",
+      "knowledgePointId": "ha.beg.ch06.k05",
+      "knowledgePointTitle": "AgentScope：一切协作皆是消息"
+    },
+    {
+      "id": "term.ha.beg.ch06.k05.异步执行",
+      "term": "异步执行",
+      "en": "Asynchronous Execution",
+      "definition": "发出请求后**不必原地等待回复**，先去干别的，回复到达时再处理。与之相对的同步执行：发一个请求、等一个回复、期间啥也不干。区别在等待时间被谁利用。",
+      "knowledgePointId": "ha.beg.ch06.k05",
+      "knowledgePointTitle": "AgentScope：一切协作皆是消息"
+    },
+    {
+      "id": "term.ha.beg.ch06.k06.MsgHub",
+      "term": "MsgHub",
+      "en": "Message Hub",
+      "definition": "AgentScope 中负责**消息路由和状态管理**的协作设施：加入同一个 Hub 的 Agent 互发消息由 Hub 分发；Hub 同时维护协作的共享状态。相当于同时提供了“会议室”（消息空间）和“主持人”（路由规则）。",
+      "knowledgePointId": "ha.beg.ch06.k06",
+      "knowledgePointTitle": "MsgHub、Pipeline 与生命周期——消息系统的工程化"
+    },
+    {
+      "id": "term.ha.beg.ch06.k06.Pipeline",
+      "term": "Pipeline",
+      "en": "",
+      "definition": "AgentScope 的流程组织原语，两种形态：**顺序管道**（A 的输出接 B 的输入，像流水线）和**并发扇出**（同一个输入同时交给多个 Agent，结果汇聚）。上一课“同步循环 vs 异步扇出”的两种形态，在 Pipeline 里各有一个名字。",
+      "knowledgePointId": "ha.beg.ch06.k06",
+      "knowledgePointTitle": "MsgHub、Pipeline 与生命周期——消息系统的工程化"
+    },
+    {
+      "id": "term.ha.beg.ch06.k06.生命周期管理",
+      "term": "生命周期管理",
+      "en": "Lifecycle Management",
+      "definition": "对 Agent 从创建、运行、暂停到销毁全程的管理：配置怎么加载、崩溃怎么恢复、资源怎么释放、下线怎么通知。单脚本的 Agent 不需要这些；**长期运行的多 Agent 系统**离开这些无法生产。",
+      "knowledgePointId": "ha.beg.ch06.k06",
+      "knowledgePointTitle": "MsgHub、Pipeline 与生命周期——消息系统的工程化"
+    },
+    {
+      "id": "term.ha.beg.ch06.k07.Role-Playing（角色扮演协作）",
+      "term": "Role-Playing（角色扮演协作）",
+      "en": "",
+      "definition": "CAMEL 的核心机制：两个 Agent 扮演互补角色——**AI 用户**（任务发起方：提出目标、下达步骤指令、对结果给反馈）和 **AI 助理**（执行方：按指令完成任务步骤、给出回应）。任务在“指令-回应-再指令”的节奏里推进。",
+      "knowledgePointId": "ha.beg.ch06.k07",
+      "knowledgePointTitle": "CAMEL：两个角色一台戏——Role-Playing 协作"
+    },
+    {
+      "id": "term.ha.beg.ch06.k08.Inception Prompting",
+      "term": "Inception Prompting",
+      "en": "引导性提示",
+      "definition": "协作开始前写给各角色的**开局设定**，一次性约定三件事：各自的角色与职责边界、双方共同的目标、沟通的协议（说话顺序、指令格式、完成信号）。它决定了整场协作的基本盘——开局提示的质量上限就是协作质量的上限。",
+      "knowledgePointId": "ha.beg.ch06.k08",
+      "knowledgePointTitle": "开场先立规矩——Inception Prompting 与协作边界"
+    },
+    {
+      "id": "term.ha.beg.ch06.k08.一步一事",
+      "term": "一步一事",
+      "en": "One Step at a Time",
+      "definition": "用户角色**每轮只下达一个明确步骤的指令**，不一口气提五个要求。理由：单步指令可验收（做没做到一目了然）、反馈可命中（错了只错一步，纠正成本低）。一口气五连发，执行方只能糊弄着全接。",
+      "knowledgePointId": "ha.beg.ch06.k08",
+      "knowledgePointTitle": "开场先立规矩——Inception Prompting 与协作边界"
+    },
+    {
+      "id": "term.ha.beg.ch06.k08.完成信号",
+      "term": "完成信号",
+      "en": "Completion Signal",
+      "definition": "预先约定的**任务完成标志**——通常是用户角色输出某个特定语句（如 CAMEL 任务的完成标记）。没有完成信号的协作不知道何时收场：要么无限继续，要么中途烂尾。它是 Reflection 质量门在角色协作里的对应物。",
+      "knowledgePointId": "ha.beg.ch06.k08",
+      "knowledgePointTitle": "开场先立规矩——Inception Prompting 与协作边界"
+    },
+    {
+      "id": "term.ha.beg.ch06.k09.State（共享状态）",
+      "term": "State（共享状态）",
+      "en": "",
+      "definition": "图中所有节点共享的数据结构：任务历史、中间结果、当前进度都存在这里。每个节点的工作方式：**读 State → 计算 → 写回 State**。它就是第 4 章“账本”（轨迹/步骤结果）的框架化升级——账本由框架保管，节点按约定读写。",
+      "knowledgePointId": "ha.beg.ch06.k09",
+      "knowledgePointTitle": "LangGraph：把流程画成图——State、Node、Edge"
+    },
+    {
+      "id": "term.ha.beg.ch06.k09.Node（节点）",
+      "term": "Node（节点）",
+      "en": "",
+      "definition": "图中的计算单元：一段函数或一次 Agent 调用（调模型、执行工具、做判断）。节点之间**不直接传数据**——它们都只和 State 打交道。这让节点可以任意增删重组，只要读写 State 的约定不变。",
+      "knowledgePointId": "ha.beg.ch06.k09",
+      "knowledgePointTitle": "LangGraph：把流程画成图——State、Node、Edge"
+    },
+    {
+      "id": "term.ha.beg.ch06.k09.Edge（边）",
+      "term": "Edge（边）",
+      "en": "",
+      "definition": "节点之间的跳转关系：普通边（固定顺序：A 完必到 B）和条件边（下一课的主角：按 State 的当前内容选择去向）。**边是流程的骨架**——改流程不用改节点，改边就行。",
+      "knowledgePointId": "ha.beg.ch06.k09",
+      "knowledgePointTitle": "LangGraph：把流程画成图——State、Node、Edge"
+    },
+    {
+      "id": "term.ha.beg.ch06.k10.条件边",
+      "term": "条件边",
+      "en": "Conditional Edge",
+      "definition": "带判断的跳转：**读取当前 State 的内容，按预设规则选择下一个节点**。同一个节点出发可以有多条条件边（审查通过 → 收尾；不通过 → 回生成；轮次耗尽 → 强制收尾）——路径在运行时按状态决定，但规则是你预先写的。",
+      "knowledgePointId": "ha.beg.ch06.k10",
+      "knowledgePointTitle": "条件边、循环与那张权衡表——可控性的价格"
+    },
+    {
+      "id": "term.ha.beg.ch06.k10.修正循环",
+      "term": "修正循环",
+      "en": "Correction Loop",
+      "definition": "条件边**指回前序节点**形成的环：生成→审查→（不过）→生成→审查→……直到通过或熔断。图不必是无环的单向链——环是重试、反思、回退这些“迭代改进”模式的结构表达。",
+      "knowledgePointId": "ha.beg.ch06.k10",
+      "knowledgePointTitle": "条件边、循环与那张权衡表——可控性的价格"
+    },
+    {
+      "id": "term.ha.beg.ch07.k01.自建框架",
+      "term": "自建框架",
+      "en": "In-house Framework",
+      "definition": "为特定目的自己实现的轻量框架。核心价值不是功能更多，而是**透明**——把智能体的思考过程、工具调用和模块设计全部摊在你能读懂的代码里——以及**适配**——按自己的任务定制结构与行为，而不是迁就通用框架的假设。",
+      "knowledgePointId": "ha.beg.ch07.k01",
+      "knowledgePointTitle": "从使用者到建造者——为什么要亲手造一个框架"
+    },
+    {
+      "id": "term.ha.beg.ch07.k02.万物皆工具",
+      "term": "万物皆工具",
+      "en": "Everything as a Tool",
+      "definition": "框架设计原则：只保留 Agent 这一个核心抽象，Agent 之外的一切能力——记忆（Memory）、检索增强（RAG）、搜索、计算——一律封装成统一的工具接口接入。调用关系只剩一种：Agent 决策，工具执行。",
+      "knowledgePointId": "ha.beg.ch07.k02",
+      "knowledgePointTitle": "一个插座通到底——“万物皆工具”的设计原则"
+    },
+    {
+      "id": "term.ha.beg.ch07.k03.Provider（提供商适配层）",
+      "term": "Provider（提供商适配层）",
+      "en": "Provider",
+      "definition": "多提供商模型客户端内部的服务商配置与适配层：登记每家的服务地址（base_url）、默认模型名、凭证的环境变量名等差异；对上只暴露统一的模型调用接口。调用方指定（或由自动检测推断）provider 名字，其余差异由这一层吸收。",
+      "knowledgePointId": "ha.beg.ch07.k03",
+      "knowledgePointTitle": "换服务商，不改业务代码——provider 与多提供商统一接口"
+    },
+    {
+      "id": "term.ha.beg.ch07.k04.OpenAI 兼容接口",
+      "term": "OpenAI 兼容接口",
+      "en": "OpenAI-compatible API",
+      "definition": "业界事实标准的模型服务接口形状：同样的请求路径、字段与响应结构。主流本地推理引擎普遍提供这种兼容模式，使原本面向某家云服务的客户端，只需改一个服务地址就能调用本地模型。",
+      "knowledgePointId": "ha.beg.ch07.k04",
+      "knowledgePointTitle": "把自家发电机接进原有插座——本地模型与 OpenAI 兼容接口"
+    },
+    {
+      "id": "term.ha.beg.ch07.k05.自动检测",
+      "term": "自动检测",
+      "en": "Auto-detection",
+      "definition": "在未显式配置服务商时，框架依据环境线索推断 provider 的机制。判断顺序：先查各服务商专属的环境变量，再参考服务地址 base_url，最后才把密钥格式当作辅助线索。",
+      "knowledgePointId": "ha.beg.ch07.k05",
+      "knowledgePointTitle": "先看证件、再看地址、最后才猜——自动检测与凭证解析"
+    },
+    {
+      "id": "term.ha.beg.ch07.k05.凭证解析",
+      "term": "凭证解析",
+      "en": "Credential Resolution",
+      "definition": "确定 provider 之后，从其声明的来源（环境变量、配置文件）读取真实凭证与服务参数、并处理缺失与格式错误的过程。检测解决“用哪家”，解析解决“拿什么连”。",
+      "knowledgePointId": "ha.beg.ch07.k05",
+      "knowledgePointTitle": "先看证件、再看地址、最后才猜——自动检测与凭证解析"
+    },
+    {
+      "id": "term.ha.beg.ch07.k06.Message（消息）",
+      "term": "Message（消息）",
+      "en": "Message",
+      "definition": "统一对话信息的最小单元：角色（system / user / assistant）+ 内容，可附元信息。对话历史就是一个 Message 列表；Agent、LLM 客户端、工具之间传递的信息，都以它为统一格式。",
+      "knowledgePointId": "ha.beg.ch07.k06",
+      "knowledgePointTitle": "台词单与参数单——Message 和 Config 数据契约"
+    },
+    {
+      "id": "term.ha.beg.ch07.k06.Config（配置）",
+      "term": "Config（配置）",
+      "en": "Config",
+      "definition": "集中管理模型与运行参数的对象：provider 与模型名、温度、最大循环步数等。一处定义、处处引用；调整系统行为时改配置，不动业务代码。",
+      "knowledgePointId": "ha.beg.ch07.k06",
+      "knowledgePointTitle": "台词单与参数单——Message 和 Config 数据契约"
+    },
+    {
+      "id": "term.ha.beg.ch07.k07.抽象基类",
+      "term": "抽象基类",
+      "en": "Abstract Base Class",
+      "definition": "只规定子类必须具备的属性与方法签名、不实现具体业务逻辑的类。在框架里，它列出“凡是智能体就必须提供什么”，其余细节留给子类。子类不补齐约定的方法就无法实例化——接口由此获得强制力。",
+      "knowledgePointId": "ha.beg.ch07.k07",
+      "knowledgePointTitle": "一张驾照开遍所有车——Agent 抽象基类与统一接口"
+    },
+    {
+      "id": "term.ha.beg.ch07.k08.范式统一封装",
+      "term": "范式统一封装",
+      "en": "Unified Paradigm Encapsulation",
+      "definition": "把各范式纳入共同的基类与公共机制——统一的初始化、历史管理、运行入口与可配置提示词——同时把各自的执行逻辑保留在子类中的框架层设计。公共事务上收，招牌菜自留。",
+      "knowledgePointId": "ha.beg.ch07.k08",
+      "knowledgePointTitle": "把三家路边摊搬进美食城——范式的统一封装"
+    },
+    {
+      "id": "term.ha.beg.ch07.k09.控制机制",
+      "term": "控制机制",
+      "en": "Control Mechanism",
+      "definition": "范式内部驱动循环的专属逻辑——决定“下一步做什么、什么时候停”的那套规则。框架统一的是接口与配置入口，从不统一控制机制；它是每个范式子类的核心资产。",
+      "knowledgePointId": "ha.beg.ch07.k09",
+      "knowledgePointTitle": "同一套行车记录仪，三种开车风格——三范式的框架化差异"
+    },
+    {
+      "id": "term.ha.beg.ch07.k10.Function Calling（函数调用）",
+      "term": "Function Calling（函数调用）",
+      "en": "Function Calling",
+      "definition": "模型服务原生支持的工具调用机制：请求时附上工具的名称、描述与参数 schema；模型决定调用某工具时，直接返回结构化的函数名与参数对象，而非自由文本。它把“模型怎么表达调用意图”从文本约定升级为原生通道。",
+      "knowledgePointId": "ha.beg.ch07.k10",
+      "knowledgePointTitle": "从口头喊话到正规处方——Function Calling 与工具调用"
+    },
+    {
+      "id": "term.ha.beg.ch07.k10.Schema（模式）",
+      "term": "Schema（模式）",
+      "en": "Schema",
+      "definition": "描述数据应当长什么样的规范：字段名、类型、是否必填、默认值。工具的 schema 就是“处方笺的栏目定义”——模型照栏填写，程序照栏核对。",
+      "knowledgePointId": "ha.beg.ch07.k10",
+      "knowledgePointTitle": "从口头喊话到正规处方——Function Calling 与工具调用"
+    },
+    {
+      "id": "term.ha.beg.ch07.k11.Tool（工具接口）",
+      "term": "Tool（工具接口）",
+      "en": "Tool",
+      "definition": "每个工具必须提供的两样东西：**执行**——接收参数、返回结果；**自描述**——报上名称、功能描述与参数要求。只会执行不会自述的工具，等于一本没编目的书：能力存在，但无人知道、无人能用。",
+      "knowledgePointId": "ha.beg.ch07.k11",
+      "knowledgePointTitle": "会自我介绍的图书馆——Tool、ToolParameter 与 ToolRegistry"
+    },
+    {
+      "id": "term.ha.beg.ch07.k11.ToolParameter（工具参数）",
+      "term": "ToolParameter（工具参数）",
+      "en": "ToolParameter",
+      "definition": "参数的元描述：名称、类型、是否必填、默认值。它一鱼两吃：拼进 schema 给模型看（第 10 课——模型据此填参数），运行时供框架校验参数（类型对不对、必填齐不齐）。",
+      "knowledgePointId": "ha.beg.ch07.k11",
+      "knowledgePointTitle": "会自我介绍的图书馆——Tool、ToolParameter 与 ToolRegistry"
+    },
+    {
+      "id": "term.ha.beg.ch07.k11.ToolRegistry（工具注册表）",
+      "term": "ToolRegistry（工具注册表）",
+      "en": "ToolRegistry",
+      "definition": "工具的登记处兼调度台，管三件事：**注册**（新工具登记入册）、**发现**（把所有工具的自描述汇成清单，交给 Agent 和模型）、**执行**（按名字查到工具并调用）。第 4 章第 4 课讲过的“工具清单”在这里落成代码。",
+      "knowledgePointId": "ha.beg.ch07.k11",
+      "knowledgePointTitle": "会自我介绍的图书馆——Tool、ToolParameter 与 ToolRegistry"
+    },
+    {
+      "id": "term.ha.beg.ch07.k12.工具链",
+      "term": "工具链",
+      "en": "Tool Chaining",
+      "definition": "把多个工具按步骤组织成流水线：前一步的输出作为后一步的输入——搜索、摘要、翻译依次传递。步骤间的交接依赖统一的数据契约（第 6 课）；格式不统一，链条每一节都要重新转接。",
+      "knowledgePointId": "ha.beg.ch07.k12",
+      "knowledgePointTitle": "体检中心式的调度——工具链、异步执行与容错安全"
+    },
+    {
+      "id": "term.ha.beg.ch07.k12.异步执行",
+      "term": "异步执行",
+      "en": "Asynchronous Execution",
+      "definition": "把耗时的工具调用提交给执行器（线程池或事件循环），主流程不原地干等；多个互不依赖的调用可同时发起，完成后汇集结果。等待网络返回的那几秒，主流程可以干别的。",
+      "knowledgePointId": "ha.beg.ch07.k12",
+      "knowledgePointTitle": "体检中心式的调度——工具链、异步执行与容错安全"
+    },
+    {
+      "id": "term.ha.beg.ch08.k01.无状态调用",
+      "term": "无状态调用",
+      "en": "Stateless Call",
+      "definition": "大语言模型的每次 API 请求都**独立完成**：输入（提示 + 历史）进来，输出算完，这次计算就结束，不依赖也不改变“上一次”的任何计算状态。注意区分两件事：**推理无状态**说的是计算过程；服务商完全可能在服务器端留存对话记录（用于风控、审计或改进产品）——但那些记录不会自动进入你的下一次请求。所谓“多轮对话”，是调用方反复重发完整历史制造出来的效果。",
+      "knowledgePointId": "ha.beg.ch08.k01",
+      "knowledgePointTitle": "「每次都当初次见面」——模型为什么天生没有记性"
+    },
+    {
+      "id": "term.ha.beg.ch08.k01.上下文窗口",
+      "term": "上下文窗口",
+      "en": "Context Window",
+      "definition": "模型单次请求能处理的输入长度上限。窗口内的内容它看得见；一旦历史被挤出窗口，对模型而言那些话**从未发生过**。窗口内是“当下”，窗口外是“虚无”。",
+      "knowledgePointId": "ha.beg.ch08.k01",
+      "knowledgePointTitle": "「每次都当初次见面」——模型为什么天生没有记性"
+    },
+    {
+      "id": "term.ha.beg.ch08.k01.外部记忆",
+      "term": "外部记忆",
+      "en": "External Memory",
+      "definition": "在模型之外持久化保存**交互状态与经验**（用户偏好、事实约定、过往事件）的存储与取回机制。每次请求时，由程序把相关记忆取回、注入上下文——相当于在纸条背后贴上从档案柜里查出的便签。",
+      "knowledgePointId": "ha.beg.ch08.k01",
+      "knowledgePointTitle": "「每次都当初次见面」——模型为什么天生没有记性"
+    },
+    {
+      "id": "term.ha.beg.ch08.k02.智能体记忆",
+      "term": "智能体记忆",
+      "en": "Memory",
+      "definition": "保存**交互状态与经验**的组件：用户偏好、事实约定、过往事件、任务进展。特征：在交互中产生、随交互演化、通常按用户隔离——本质是“个人史”。",
+      "knowledgePointId": "ha.beg.ch08.k02",
+      "knowledgePointTitle": "记住你，和知道事——记忆与检索的职责边界"
+    },
+    {
+      "id": "term.ha.beg.ch08.k02.知识库",
+      "term": "知识库",
+      "en": "Knowledge Base",
+      "definition": "预先导入的**外部资料集合**（文档、手册、法规、FAQ），供检索组件按问题取出相关片段作为回答依据。特征：成批导入、随资料版本更新、对所有用户共享——本质是“公共书架”。",
+      "knowledgePointId": "ha.beg.ch08.k02",
+      "knowledgePointTitle": "记住你，和知道事——记忆与检索的职责边界"
+    },
+    {
+      "id": "term.ha.beg.ch08.k03.记忆编码",
+      "term": "记忆编码",
+      "en": "Encoding",
+      "definition": "把交互中的原始输入（对话、行为、工具结果）**转换成可存储形式**的环节：识别值得记的内容、结构化、标注元信息（谁、何时、来自哪次交互）。编码质量决定后面所有环节的上限——记错了，后面全错。",
+      "knowledgePointId": "ha.beg.ch08.k03",
+      "knowledgePointTitle": "一条记忆的一生——编码、存储、检索、整合与遗忘"
+    },
+    {
+      "id": "term.ha.beg.ch08.k03.记忆整合",
+      "term": "记忆整合",
+      "en": "Consolidation",
+      "definition": "把多条**短期、零散**的记忆内容合并、提炼，沉淀为**长期、稳定**记忆的过程：事件沉淀为规律，多条偏好合并成一条画像。对应人脑睡眠中“短期记忆转长期”的机制。",
+      "knowledgePointId": "ha.beg.ch08.k03",
+      "knowledgePointTitle": "一条记忆的一生——编码、存储、检索、整合与遗忘"
+    },
+    {
+      "id": "term.ha.beg.ch08.k03.遗忘",
+      "term": "遗忘",
+      "en": "Forgetting",
+      "definition": "主动**删除或降权不重要、过时信息**的环节。遗忘不是故障，是记忆系统的保洁：没有它，新信息会被淹没在过期信息的噪音里。",
+      "knowledgePointId": "ha.beg.ch08.k03",
+      "knowledgePointTitle": "一条记忆的一生——编码、存储、检索、整合与遗忘"
+    },
+    {
+      "id": "term.ha.beg.ch08.k04.工作记忆",
+      "term": "工作记忆",
+      "en": "Working Memory",
+      "definition": "保存**当前会话的临时上下文**：本轮任务的中间状态、刚产生的计划与工具结果。生命周期最短——会话结束即失效，服务“此刻正在做的事”。",
+      "knowledgePointId": "ha.beg.ch08.k04",
+      "knowledgePointTitle": "工作台、日记本、笔记册、相册——四种记忆各管一摊"
+    },
+    {
+      "id": "term.ha.beg.ch08.k04.情景记忆",
+      "term": "情景记忆",
+      "en": "Episodic Memory",
+      "definition": "留存**具体交互事件**：“3 月 2 日用户询问了退货”“上上周他抱怨过加载慢”。以事件为单位、带时间与情境，服务“发生过什么”。",
+      "knowledgePointId": "ha.beg.ch08.k04",
+      "knowledgePointTitle": "工作台、日记本、笔记册、相册——四种记忆各管一摊"
+    },
+    {
+      "id": "term.ha.beg.ch08.k04.语义记忆",
+      "term": "语义记忆",
+      "en": "Semantic Memory",
+      "definition": "留存**抽象概念与规则**：用户长期偏好（“回复要简洁”）、领域事实（“本公司财年从 4 月起算”）。从多次交互中提炼、相对稳定，服务“什么是常态”。",
+      "knowledgePointId": "ha.beg.ch08.k04",
+      "knowledgePointTitle": "工作台、日记本、笔记册、相册——四种记忆各管一摊"
+    },
+    {
+      "id": "term.ha.beg.ch08.k04.感知记忆",
+      "term": "感知记忆",
+      "en": "Perceptual Memory",
+      "definition": "处理**图像、音频等多模态信息**：用户上传的故障照片、语音留言。为多模态内容的存储、检索与理解服务。",
+      "knowledgePointId": "ha.beg.ch08.k04",
+      "knowledgePointTitle": "工作台、日记本、笔记册、相册——四种记忆各管一摊"
+    },
+    {
+      "id": "term.ha.beg.ch08.k05.MemoryTool",
+      "term": "MemoryTool",
+      "en": "Memory Tool",
+      "definition": "记忆系统的**统一操作入口**，以工具形式暴露给智能体（模型）调用。动作集：**添加、检索、更新、遗忘、整合**——调用方按动作使用统一接口，完全不接触底层记忆模块。",
+      "knowledgePointId": "ha.beg.ch08.k05",
+      "knowledgePointTitle": "一个前台，一间库房——MemoryTool 与 MemoryManager"
+    },
+    {
+      "id": "term.ha.beg.ch08.k05.MemoryManager",
+      "term": "MemoryManager",
+      "en": "Memory Manager",
+      "definition": "记忆系统的**管理中枢**：管理多个记忆模块（四种类型各归其位），负责底层调度与核心管理逻辑——决定一次“添加”落到哪个模块、检索时查哪些库、何时触发整合与清理。",
+      "knowledgePointId": "ha.beg.ch08.k05",
+      "knowledgePointTitle": "一个前台，一间库房——MemoryTool 与 MemoryManager"
+    },
+    {
+      "id": "term.ha.beg.ch08.k06.检索增强生成",
+      "term": "检索增强生成",
+      "en": "Retrieval-Augmented Generation, RAG",
+      "definition": "一种回答架构：**回答前先从外部知识库检索相关片段，把片段注入上下文，再让模型基于片段生成答案**。模型从“闭卷默写”变成“开卷阅读理解”——它不需要记住文档，每次都有证据摆在眼前。",
+      "knowledgePointId": "ha.beg.ch08.k06",
+      "knowledgePointTitle": "先建图书馆，再开卷答题——RAG 的两阶段"
+    },
+    {
+      "id": "term.ha.beg.ch08.k06.上下文增强",
+      "term": "上下文增强",
+      "en": "Context Augmentation",
+      "definition": "把检索到的相关片段**组织并注入提示上下文**的动作——通常是“问题 + 片段清单 + 作答要求（仅依据资料回答）”的固定拼装。它是检索与生成之间的传送带。",
+      "knowledgePointId": "ha.beg.ch08.k06",
+      "knowledgePointTitle": "先建图书馆，再开卷答题——RAG 的两阶段"
+    },
+    {
+      "id": "term.ha.beg.ch08.k07.嵌入",
+      "term": "嵌入",
+      "en": "Embedding",
+      "definition": "用嵌入模型把一段文本映射成一个**高维数值向量**（比如 1024 个数）。关键性质：训练让它学会了**语义几何**——意思相近的文本，向量方向相近；意思无关，方向疏远。文本从此有了“语义坐标”。",
+      "knowledgePointId": "ha.beg.ch08.k07",
+      "knowledgePointTitle": "给每段文字发一个语义坐标——分块、嵌入、相似度与重排"
+    },
+    {
+      "id": "term.ha.beg.ch08.k07.余弦相似度",
+      "term": "余弦相似度",
+      "en": "Cosine Similarity",
+      "definition": "用两个向量**夹角的余弦**衡量相似程度：接近 1 表示方向几乎相同（高度相似），接近 0 表示基本无关。文本检索里最常用的语义距离度量——比字面比对多出的那部分，就是“意思”的几何。",
+      "knowledgePointId": "ha.beg.ch08.k07",
+      "knowledgePointTitle": "给每段文字发一个语义坐标——分块、嵌入、相似度与重排"
+    },
+    {
+      "id": "term.ha.beg.ch08.k07.向量检索",
+      "term": "向量检索",
+      "en": "Vector Search",
+      "definition": "把问题与库里所有片段都变成向量，逐一计算相似度、排序，取**最相关的前若干条**（top-k）——这一步常被称为**召回**。向量库就是为“在几十万个向量里快速找邻居”优化过的存储。",
+      "knowledgePointId": "ha.beg.ch08.k07",
+      "knowledgePointTitle": "给每段文字发一个语义坐标——分块、嵌入、相似度与重排"
+    },
+    {
+      "id": "term.ha.beg.ch08.k07.重排",
+      "term": "重排",
+      "en": "Reranking",
+      "definition": "召回之后再精排序的环节：用**重排模型**把问题与每个候选片段**放在一起联合打分**，从粗召回的几十条里挑出最相关的几条交给生成。与向量检索“问题和文档各自独立编码”不同，重排能看见两者的细粒度交互，因此更准，但也更慢。",
+      "knowledgePointId": "ha.beg.ch08.k07",
+      "knowledgePointTitle": "给每段文字发一个语义坐标——分块、嵌入、相似度与重排"
+    },
+    {
+      "id": "term.ha.beg.ch08.k08.召回率",
+      "term": "召回率",
+      "en": "Recall",
+      "definition": "检索质量的核心指标：**该找到的内容中，真正被找到的比例**。知识问答的第一道命门——第 5 章第 7 课说过它是核心指标；召回率上不去，后面的重排、生成都是无米之炊。",
+      "knowledgePointId": "ha.beg.ch08.k08",
+      "knowledgePointTitle": "问法和写法对不上——查询扩展与 HyDE"
+    },
+    {
+      "id": "term.ha.beg.ch08.k08.多查询扩展",
+      "term": "多查询扩展",
+      "en": "Multi-Query Expansion, MQE",
+      "definition": "让模型先把用户问题**改写成多个语义相关、措辞不同**的查询（“违约条款 / 合同解除 责任 / 违约 赔偿”），逐个检索，再**合并去重**结果。一种问法漏掉的，由另一种问法补上。",
+      "knowledgePointId": "ha.beg.ch08.k08",
+      "knowledgePointTitle": "问法和写法对不上——查询扩展与 HyDE"
+    },
+    {
+      "id": "term.ha.beg.ch08.k08.假设性文档嵌入",
+      "term": "假设性文档嵌入",
+      "en": "Hypothetical Document Embeddings, HyDE",
+      "definition": "先让模型针对问题**生成一段假设性的答案段落**（允许细节不准），再把这段“像文档的文本”向量化去检索**真实文档**。问句与文档的向量错位，但“假答案”与“真文档”同属文档世界，天然对齐。",
+      "knowledgePointId": "ha.beg.ch08.k08",
+      "knowledgePointTitle": "问法和写法对不上——查询扩展与 HyDE"
+    },
+    {
+      "id": "term.ha.beg.ch08.k09.检索沉淀",
+      "term": "检索沉淀",
+      "en": "Retrieval Consolidation",
+      "definition": "把检索与回答过程中产生的**用户侧事实**（学过什么、常查什么、对什么困惑）提炼写入记忆的动作。沉淀的是“人与知识的关系”，不是知识本体——本体永远留在知识库里，等下一次检索。",
+      "knowledgePointId": "ha.beg.ch08.k09",
+      "knowledgePointTitle": "一个懂你，一个有据——文档问答里的记忆与检索协作"
+    },
+    {
+      "id": "term.ha.beg.ch08.k10.有依据生成",
+      "term": "有依据生成",
+      "en": "Grounded Generation",
+      "definition": "生成的回答**显式建立在检索到的外部依据之上**的问答方式：有依据则回答并标注来源，无依据则如实说明——冒充有据（编造出处、引用不存在或不相干的内容）是最严重的缺陷。",
+      "knowledgePointId": "ha.beg.ch08.k10",
+      "knowledgePointTitle": "每句话都要有出处——有依据问答的完整链路"
+    },
+    {
+      "id": "term.ha.beg.ch09.k01.提示工程",
+      "term": "提示工程",
+      "en": "Prompt Engineering",
+      "definition": "组织**指令**的艺术：任务描述怎么写、约束怎么给、示例怎么配、格式怎么定——第 3 章学过的领域。它的对象是“你对模型说的话”。",
+      "knowledgePointId": "ha.beg.ch09.k01",
+      "knowledgePointTitle": "写给模型的每一句话——提示工程之上是上下文工程"
+    },
+    {
+      "id": "term.ha.beg.ch09.k01.上下文工程",
+      "term": "上下文工程",
+      "en": "Context Engineering",
+      "definition": "管理**推理时模型可见的整体信息集合**的工程：系统指令、对话历史、工具返回结果、检索到的外部资料——哪些进窗口、以什么形态进、占多少预算。提示工程是它的一个子问题（指令也是上下文的一部分）。",
+      "knowledgePointId": "ha.beg.ch09.k01",
+      "knowledgePointTitle": "写给模型的每一句话——提示工程之上是上下文工程"
+    },
+    {
+      "id": "term.ha.beg.ch09.k02.注意力预算",
+      "term": "注意力预算",
+      "en": "Attention Budget",
+      "definition": "模型每轮推理时对上下文内容的**有效处理能力**——它不随窗口容量线性增长。预算有限意味着：每一段无关内容都在稀释关键内容被“看见”的概率，信息越多不等于效果越好。",
+      "knowledgePointId": "ha.beg.ch09.k02",
+      "knowledgePointTitle": "窗口大了，脑子没大——注意力预算与 Context Rot"
+    },
+    {
+      "id": "term.ha.beg.ch09.k02.Context Rot（上下文腐烂）",
+      "term": "Context Rot（上下文腐烂）",
+      "en": "",
+      "definition": "上下文过长导致的性能退化现象：信息定位效果随长度下降（关键内容被无关内容淹没）、位置敏感（同样的信息放在不同位置效果不同）、无关内容干扰推理。窗口越大、管理越差，Rot 越重。",
+      "knowledgePointId": "ha.beg.ch09.k02",
+      "knowledgePointTitle": "窗口大了，脑子没大——注意力预算与 Context Rot"
+    },
+    {
+      "id": "term.ha.beg.ch09.k02.信号密度",
+      "term": "信号密度",
+      "en": "Signal Density",
+      "definition": "上下文中**与当前任务相关的信息占比**。上下文工程的核心目标：在预算内最大化信号密度——删无关（筛）、压冗长（缩）、按需取（省）。它是比“上下文长度”重要得多的质量指标。",
+      "knowledgePointId": "ha.beg.ch09.k02",
+      "knowledgePointTitle": "窗口大了，脑子没大——注意力预算与 Context Rot"
+    },
+    {
+      "id": "term.ha.beg.ch09.k03.JIT Context（即时上下文）",
+      "term": "JIT Context（即时上下文）",
+      "en": "Just-In-Time Context",
+      "definition": "按需加载的上下文策略，两要素：**持轻量引用**（不装内容本身，装“它存在、在哪、是什么”的索引——目录结构、文件路径、笔记标题），**按需加载**（当前问题需要哪个，再读哪个进来）。内容生活在窗口外，引用常驻窗口内。",
+      "knowledgePointId": "ha.beg.ch09.k03",
+      "knowledgePointTitle": "用到再拿——JIT Context 与渐进式披露"
+    },
+    {
+      "id": "term.ha.beg.ch09.k03.渐进式披露",
+      "term": "渐进式披露",
+      "en": "Progressive Disclosure",
+      "definition": "JIT 的动态维度：**每次加载的结果决定下一次加载什么**——读了配置文件发现相关模块名，去读那个模块，发现引用的常量，再去读常量定义。上下文随着探索逐步“生长”，每一步都由已有证据引导——探索是决策树，不是清单。",
+      "knowledgePointId": "ha.beg.ch09.k03",
+      "knowledgePointTitle": "用到再拿——JIT Context 与渐进式披露"
+    },
+    {
+      "id": "term.ha.beg.ch09.k04.Compaction（压缩接力）",
+      "term": "Compaction（压缩接力）",
+      "en": "",
+      "definition": "窗口内续命的策略：当历史逼近预算上限时，把已完成部分的对话**压缩成摘要**（保留结论、决策、关键事实，丢弃过程细节），用摘要替代原文继续对话——旧窗口“接力”给新窗口。适合**单次会话内**的长任务。",
+      "knowledgePointId": "ha.beg.ch09.k04",
+      "knowledgePointTitle": "跨天干活的三种活法——Compaction、笔记与子代理"
+    },
+    {
+      "id": "term.ha.beg.ch09.k04.结构化笔记",
+      "term": "结构化笔记",
+      "en": "Structured Notes",
+      "definition": "跨会话持久的策略：把任务的关键状态（阶段结论、阻塞、下一步、决策依据）写成**结构化文档**存于窗口外（文件/数据库），新会话按需检索回注。它管的是**跨多天/多会话**的任务——窗口会清空，笔记不灭。第 8–9 课的 NoteTool 是它的工程化。",
+      "knowledgePointId": "ha.beg.ch09.k04",
+      "knowledgePointTitle": "跨天干活的三种活法——Compaction、笔记与子代理"
+    },
+    {
+      "id": "term.ha.beg.ch09.k04.子代理",
+      "term": "子代理",
+      "en": "Sub-agent",
+      "definition": "并行的策略：把独立的探索/子任务派给**拥有独立上下文**的子代理，它们各自在自己的窗口里消化大量原始信息，只把**凝练的结果**（结论、要点、引用）回传主代理——主窗口只装精华，不装过程。适合**可并行、体量大**的探索。",
+      "knowledgePointId": "ha.beg.ch09.k04",
+      "knowledgePointTitle": "跨天干活的三种活法——Compaction、笔记与子代理"
+    },
+    {
+      "id": "term.ha.beg.ch09.k05.ContextPacket（候选信息包）",
+      "term": "ContextPacket（候选信息包）",
+      "en": "",
+      "definition": "候选进入上下文的信息的**统一表示**：不管来源是笔记、检索片段、工具结果还是历史——都封装为带标准字段的对象：**内容**（文本本体）、**来源与类型**（谁产的、什么性质）、**时间**（新鲜度依据）、**token 数**（预算核算依据）。选择流程面对的不再是杂乱信息，而是一批可比的包。",
+      "knowledgePointId": "ha.beg.ch09.k05",
+      "knowledgePointTitle": "先统一货币，再谈预算——ContextPacket 与 ContextConfig"
+    },
+    {
+      "id": "term.ha.beg.ch09.k05.ContextConfig（上下文配置）",
+      "term": "ContextConfig（上下文配置）",
+      "en": "",
+      "definition": "上下文构建的**规则契约**：声明保留规则（系统指令必留、历史最近 N 轮保底）、优先级偏好（相关性权重、新近性权重）、预算上限（本轮总 token、各类别的配额）。它把“怎么选”从散落代码里的魔法数字变成显式声明——可配置、可审计、可调优。",
+      "knowledgePointId": "ha.beg.ch09.k05",
+      "knowledgePointTitle": "先统一货币，再谈预算——ContextPacket 与 ContextConfig"
+    },
+    {
+      "id": "term.ha.beg.ch09.k06.GSSC 流水线",
+      "term": "GSSC 流水线",
+      "en": "Gather–Select–Structure–Compress",
+      "definition": "上下文构建的四道工序：**Gather 汇集**（把候选信息收齐为 ContextPacket——只管收不管选）、**Select 选择**（按相关性、新近性与 token 预算挑选进本轮的包）、**Structure 组织**（把选中的内容放入稳定分区——指令区/历史区/证据区）、**Compress 压缩**（预算仍不足时的兜底——对已选内容压缩降损）。",
+      "knowledgePointId": "ha.beg.ch09.k06",
+      "knowledgePointTitle": "四道工序的流水线——GSSC：汇集、选择、组织、兜底"
+    },
+    {
+      "id": "term.ha.beg.ch09.k06.Structure（组织分区）",
+      "term": "Structure（组织分区）",
+      "en": "",
+      "definition": "把已选内容放入**稳定分区**的工序：系统指令区（任务与规则）、证据区（检索/笔记/工具结果）、历史区（近期对话）。分区稳定的价值：模型对“哪类信息在哪”形成稳定预期（位置敏感的缓解）、调试时可按区检查（少了哪类一目了然）。",
+      "knowledgePointId": "ha.beg.ch09.k06",
+      "knowledgePointTitle": "四道工序的流水线——GSSC：汇集、选择、组织、兜底"
+    },
+    {
+      "id": "term.ha.beg.ch09.k07.系统指令优先",
+      "term": "系统指令优先",
+      "en": "System Prompt Priority",
+      "definition": "Select 的第一铁律：任务定义、规则约束（系统指令）**无条件保留**——它是“本轮在干什么”的定义，删它等于船没了船长。所有预算竞争都在指令保留之后进行。",
+      "knowledgePointId": "ha.beg.ch09.k07",
+      "knowledgePointTitle": "谁先上船——相关性、新近性与系统指令优先"
+    },
+    {
+      "id": "term.ha.beg.ch09.k07.相关性与新近性",
+      "term": "相关性与新近性",
+      "en": "Relevance & Recency",
+      "definition": "其余候选包的两个主评分维度：**相关性**（与当前任务/问题的关联程度——检索分数、主题匹配）、**新近性**（信息的时间新鲜度——昨天的报错比上月的优先、最新的工具结果优先）。加权合成为包的竞争力分数。",
+      "knowledgePointId": "ha.beg.ch09.k07",
+      "knowledgePointTitle": "谁先上船——相关性、新近性与系统指令优先"
+    },
+    {
+      "id": "term.ha.beg.ch09.k08.结构化笔记",
+      "term": "结构化笔记",
+      "en": "Structured Notes",
+      "definition": "持久任务状态的标准载体：**Markdown 正文**（人类可读可编辑的正文——状态、结论、待办）+ **YAML 元数据**（机器可检索的头部——类型、日期、涉及对象、关键词）。两种格式一体两面：人读正文，机读元数据。",
+      "knowledgePointId": "ha.beg.ch09.k08",
+      "knowledgePointTitle": "给任务建档案——NoteTool 与结构化笔记"
+    },
+    {
+      "id": "term.ha.beg.ch09.k09.NoteTool 集成",
+      "term": "NoteTool 集成",
+      "en": "",
+      "definition": "笔记接入上下文构建的标准链路：**第一步检索转包**——NoteTool 按当前问题检索相关笔记（宁多勿漏），把每条转为 ContextPacket（带来源 note、时间、token 数）；**第二步统一选择**——笔记包与其他来源包（检索、工具、历史）一起进 ContextBuilder 的 GSSC，按相关性与预算统一裁决。",
+      "knowledgePointId": "ha.beg.ch09.k09",
+      "knowledgePointTitle": "笔记接入流水线——NoteTool 与 ContextBuilder 的集成"
+    },
+    {
+      "id": "term.ha.beg.ch09.k10.TerminalTool（终端工具）",
+      "term": "TerminalTool（终端工具）",
+      "en": "",
+      "definition": "让智能体在任务现场**即时探索文件系统**的工具：按当前问题执行查看类命令（列目录、读文件片段、查日志尾部、搜索关键词），把即时上下文带回窗口。它是第 3 课 JIT Context 的执行载体——轻量引用（目录结构）+ 按需加载（问题相关的文件与日志）。",
+      "knowledgePointId": "ha.beg.ch09.k10",
+      "knowledgePointTitle": "现场取证——TerminalTool 与 JIT 文件探索"
+    },
+    {
+      "id": "term.ha.beg.ch09.k11.命令白名单",
+      "term": "命令白名单",
+      "en": "Command Allowlist",
+      "definition": "约束一（能做什么）：只允许执行**明确列出的查看类命令**（ls、cat/grep/sed 的读取形态、find 等）——不在名单上的一律拒绝。写操作（rm、mv、写入）默认排除，需要时单独审批。",
+      "knowledgePointId": "ha.beg.ch09.k11",
+      "knowledgePointTitle": "递给模型一把受限的钥匙——命令执行的安全边界"
+    },
+    {
+      "id": "term.ha.beg.ch09.k11.工作区沙箱",
+      "term": "工作区沙箱",
+      "en": "Workspace Sandbox",
+      "definition": "约束二（能去哪里）：文件访问被限制在**指定工作区目录内**——路径越界（../ 逃逸、绝对路径跳转、软链接出圈）被拒绝。模型看得见项目，看不见系统其他部分。",
+      "knowledgePointId": "ha.beg.ch09.k11",
+      "knowledgePointTitle": "递给模型一把受限的钥匙——命令执行的安全边界"
+    },
+    {
+      "id": "term.ha.beg.ch09.k12.三层上下文组合",
+      "term": "三层上下文组合",
+      "en": "Three-layer Context Stack",
+      "definition": "长程任务的上下文架构：**TerminalTool 管即时**（现场取证——文件/日志/代码的当下状态）、**NoteTool 管持久**（跨会话档案——结论/阻塞/决策的任务状态）、**ContextBuilder 管本轮**（筛选组合——GSSC 把前两者与历史统一裁决成这一轮的窗口）。三层各治一种“看不见”。",
+      "knowledgePointId": "ha.beg.ch09.k12",
+      "knowledgePointTitle": "三件工具一台戏——长程任务的上下文组合"
+    },
+    {
+      "id": "term.ha.beg.ch10.k01.适配器",
+      "term": "适配器",
+      "en": "Adapter",
+      "definition": "把两个接口不匹配的系统接到一起的中间代码：处理连接方式、鉴权、参数格式、错误码这些细节。适配器本身不实现业务能力，只做“翻译”——它是必要的，但同样的翻译做十二遍就是浪费。",
+      "knowledgePointId": "ha.beg.ch10.k01",
+      "knowledgePointTitle": "每接一个服务就重写一遍胶水代码？——为什么需要标准化通信协议"
+    },
+    {
+      "id": "term.ha.beg.ch10.k01.标准化通信协议",
+      "term": "标准化通信协议",
+      "en": "Standardized Communication Protocol",
+      "definition": "通信双方事先约定的统一接口规范：能力如何描述、如何被发现、请求和响应长什么样。协议不是某个软件，是一份大家共同遵守的约定——就像 USB-C 不是一根线，是一份接口规范。",
+      "knowledgePointId": "ha.beg.ch10.k01",
+      "knowledgePointTitle": "每接一个服务就重写一遍胶水代码？——为什么需要标准化通信协议"
+    },
+    {
+      "id": "term.ha.beg.ch10.k02.MCP",
+      "term": "MCP",
+      "en": "Model Context Protocol",
+      "definition": "模型上下文协议。解决智能体如何连接**外部工具与资源**：能力怎么描述、怎么被发现、怎么被调用。数据库、文件、查询接口，都是它的辖区——对应“借工具”。",
+      "knowledgePointId": "ha.beg.ch10.k02",
+      "knowledgePointTitle": "借工具、请帮手、找店家——MCP、A2A、ANP 的三条车道"
+    },
+    {
+      "id": "term.ha.beg.ch10.k02.A2A",
+      "term": "A2A",
+      "en": "Agent-to-Agent Protocol",
+      "definition": "智能体间协议。解决**独立智能体之间**的任务协作：一个智能体把任务委托给另一个智能体，跟踪进度，收回成果。对面不是死工具，是能自己推理、持续推进的同行——对应“请帮手”。",
+      "knowledgePointId": "ha.beg.ch10.k02",
+      "knowledgePointTitle": "借工具、请帮手、找店家——MCP、A2A、ANP 的三条车道"
+    },
+    {
+      "id": "term.ha.beg.ch10.k02.ANP",
+      "term": "ANP",
+      "en": "Agent Network Protocol",
+      "definition": "智能体网络协议。面向**大规模、动态变化**的智能体网络：节点随时加入退出，先解决“谁在网络上、有什么能力、怎么连上”——即服务发现与连接——对应“找店家”。",
+      "knowledgePointId": "ha.beg.ch10.k02",
+      "knowledgePointTitle": "借工具、请帮手、找店家——MCP、A2A、ANP 的三条车道"
+    },
+    {
+      "id": "term.ha.beg.ch10.k03.协议实现层",
+      "term": "协议实现层",
+      "en": "Protocol Layer",
+      "definition": "最底下的一层，处理具体协议的连接、握手、消息格式、传输细节。MCP 的 SDK、A2A 的客户端库都住在这层。它存在的意义，就是让上面两层**不必知道**这些细节。",
+      "knowledgePointId": "ha.beg.ch10.k03",
+      "knowledgePointTitle": "电线藏在墙里，电器随时能换——协议分层与统一工具边界"
+    },
+    {
+      "id": "term.ha.beg.ch10.k03.Tool 封装层",
+      "term": "Tool 封装层",
+      "en": "Tool Abstraction Layer",
+      "definition": "中间层，把各种协议接进来的能力统一包装成同一形状的工具入口——名称、参数描述、调用方式一个模子。上层看到的不叫“某个 MCP 工具”或“某个 A2A 服务”，就叫“工具”。",
+      "knowledgePointId": "ha.beg.ch10.k03",
+      "knowledgePointTitle": "电线藏在墙里，电器随时能换——协议分层与统一工具边界"
+    },
+    {
+      "id": "term.ha.beg.ch10.k04.MCP Host",
+      "term": "MCP Host",
+      "en": "MCP Host",
+      "definition": "面向用户的一端：管理对话界面或应用进程，接收用户的问题，驱动大模型推理，决定何时需要外部能力。你的 AI 编辑器、聊天客户端里跑的那个“总管”，就是 Host。",
+      "knowledgePointId": "ha.beg.ch10.k04",
+      "knowledgePointTitle": "前台、联络员与车间——MCP 的 Host、Client、Server 三角色"
+    },
+    {
+      "id": "term.ha.beg.ch10.k04.MCP Client",
+      "term": "MCP Client",
+      "en": "MCP Client",
+      "definition": "Host 里的通信专员：负责与某个 Server 建立连接、发送请求、接收响应。一个 Host 可以带多个 Client，分别对接不同的 Server。它不实现能力、不懂业务，只管把请求可靠地送过去、把结果带回来。",
+      "knowledgePointId": "ha.beg.ch10.k04",
+      "knowledgePointTitle": "前台、联络员与车间——MCP 的 Host、Client、Server 三角色"
+    },
+    {
+      "id": "term.ha.beg.ch10.k04.MCP Server",
+      "term": "MCP Server",
+      "en": "MCP Server",
+      "definition": "能力的提供方：把某种具体能力（查数据库、读文件、调外部接口）按 MCP 规范暴露出来，收到请求后执行实际逻辑并返回结果。它不知道谁在调用它，也不参与用户的对话。",
+      "knowledgePointId": "ha.beg.ch10.k04",
+      "knowledgePointTitle": "前台、联络员与车间——MCP 的 Host、Client、Server 三角色"
+    },
+    {
+      "id": "term.ha.beg.ch10.k05.MCP Tools",
+      "term": "MCP Tools",
+      "en": "MCP Tools",
+      "definition": "可被智能体**主动调用执行**的操作：下单、改状态、发通知、执行计算。调用就有副作用或产出新结果，因此由模型在推理中决定何时调用、传什么参数——对应“主动执行”。",
+      "knowledgePointId": "ha.beg.ch10.k05",
+      "knowledgePointTitle": "会动手的、给资料的、教方法的——MCP Server 的三类能力"
+    },
+    {
+      "id": "term.ha.beg.ch10.k05.MCP Resources",
+      "term": "MCP Resources",
+      "en": "MCP Resources",
+      "definition": "**被动读取**的数据：文件内容、数据库快照、配置信息。智能体读取它来补充上下文，但不会通过它改变任何东西——对应“被动读取”。",
+      "knowledgePointId": "ha.beg.ch10.k05",
+      "knowledgePointTitle": "会动手的、给资料的、教方法的——MCP Server 的三类能力"
+    },
+    {
+      "id": "term.ha.beg.ch10.k05.MCP Prompts",
+      "term": "MCP Prompts",
+      "en": "MCP Prompts",
+      "definition": "**可复用的任务模板**：把某类任务的标准做法（审阅文档的步骤、周报的格式）封装成现成的提示词，用户或智能体选用后展开使用——对应“指导性上下文”。",
+      "knowledgePointId": "ha.beg.ch10.k05",
+      "knowledgePointTitle": "会动手的、给资料的、教方法的——MCP Server 的三类能力"
+    },
+    {
+      "id": "term.ha.beg.ch10.k06.能力发现",
+      "term": "能力发现",
+      "en": "Capability Discovery",
+      "definition": "Client 连接 Server 后，获取对方暴露的能力描述清单——每个工具叫什么、干什么、要哪些参数。发现是调用的前提：没见过菜单，点单就是瞎猜。",
+      "knowledgePointId": "ha.beg.ch10.k06",
+      "knowledgePointTitle": "先取菜单，再点菜——MCP 的连接、能力发现与调用闭环"
+    },
+    {
+      "id": "term.ha.beg.ch10.k07.A2A 任务协作",
+      "term": "A2A 任务协作",
+      "en": "A2A Task Collaboration",
+      "definition": "Agent-to-Agent 的核心交互方式：一个智能体（委托方）把任务连同说明交给另一个智能体（受托方），受托方自主推进，双方围绕**任务对象**交换进度与结果，直到交付完成。",
+      "knowledgePointId": "ha.beg.ch10.k07",
+      "knowledgePointTitle": "把整个任务外包出去——A2A 的委托、进度与交付"
+    },
+    {
+      "id": "term.ha.beg.ch10.k07.工件",
+      "term": "工件",
+      "en": "Artifact",
+      "definition": "A2A 里交付成果的称呼：受托方产出的东西——一份报告、一张表、一段代码。委托方最终收到的是可检查的工件，而不只是一句“做完了”。",
+      "knowledgePointId": "ha.beg.ch10.k07",
+      "knowledgePointTitle": "把整个任务外包出去——A2A 的委托、进度与交付"
+    },
+    {
+      "id": "term.ha.beg.ch10.k08.协调者",
+      "term": "协调者",
+      "en": "Coordinator",
+      "definition": "负责组织协作的智能体：理解总目标、把目标拆成子任务、按能力把子任务委托给专业智能体、跟踪进度、把各方成果整合成最终结果。它贡献的是组织力，不是每项专业技能。",
+      "knowledgePointId": "ha.beg.ch10.k08",
+      "knowledgePointTitle": "主编、研究员、撰稿人、编辑——多智能体分工与协调者"
+    },
+    {
+      "id": "term.ha.beg.ch10.k08.专业智能体",
+      "term": "专业智能体",
+      "en": "Specialist Agent",
+      "definition": "只深耕一项技能的智能体：研究、撰写、编辑、审校各管一段。能力边界清晰是分工的前提——研究员不管排版，编辑不重写全文。",
+      "knowledgePointId": "ha.beg.ch10.k08",
+      "knowledgePointTitle": "主编、研究员、撰稿人、编辑——多智能体分工与协调者"
+    },
+    {
+      "id": "term.ha.beg.ch10.k09.服务注册",
+      "term": "服务注册",
+      "en": "Service Registration",
+      "definition": "节点加入网络时，把“我是谁、我提供什么能力、怎么连到我”登记到可查询的地方；下线或能力变更时更新注销。注册是动态网络的入场动作：不注册，等于开店不挂招牌。",
+      "knowledgePointId": "ha.beg.ch10.k09",
+      "knowledgePointTitle": "城市天天在变，黄页天天要更新——ANP 的注册、发现与动态连接"
+    },
+    {
+      "id": "term.ha.beg.ch10.k09.服务发现",
+      "term": "服务发现",
+      "en": "Service Discovery",
+      "definition": "调用方向注册处（或广播）查询“现在有哪些节点提供我需要的能力”，得到候选清单。发现解决“找得到”，连接解决“连得上”——两步之后才是具体的协作。",
+      "knowledgePointId": "ha.beg.ch10.k09",
+      "knowledgePointTitle": "城市天天在变，黄页天天要更新——ANP 的注册、发现与动态连接"
+    },
+    {
+      "id": "term.ha.beg.ch10.k10.服务选择",
+      "term": "服务选择",
+      "en": "Service Selection",
+      "definition": "在发现返回的候选节点中，按条件挑出本次实际连接的那个。输入是候选清单＋任务要求＋运行条件，输出是一个决定。选择是发现之后、协作之前的那个决策点。",
+      "knowledgePointId": "ha.beg.ch10.k10",
+      "knowledgePointTitle": "附近有五辆车，派哪一辆？——网络级调度与服务选择"
+    },
+    {
+      "id": "term.ha.beg.ch10.k11.MCP Server 的职责",
+      "term": "MCP Server 的职责",
+      "en": "MCP Server Responsibilities",
+      "definition": "按协议定义并暴露能力——把每个操作的名字、用途、参数说明写清楚供发现；收到调用后执行实际逻辑；把结果按规范返回。一句话：**说清楚我有什么、认真做完、如实回报**。",
+      "knowledgePointId": "ha.beg.ch10.k11",
+      "knowledgePointTitle": "开一家全公司都来光顾的店——自定义 MCP Server 的职责"
+    },
+    {
+      "id": "term.ha.beg.ch10.k12.发布与接入链路",
+      "term": "发布与接入链路",
+      "en": "Publish & Integration Pipeline",
+      "definition": "一项能力从代码变成智能体可用能力要走的完整路径：**实现 → 暴露 → 运行 → 连接 → 发现 → 使用**。链路是串行的：任何一步缺失，后面的步骤全部无从发生。",
+      "knowledgePointId": "ha.beg.ch10.k12",
+      "knowledgePointTitle": "从写完到能用，中间隔着五步——发布与接入链路"
+    },
+    {
+      "id": "term.ha.beg.ch11.k01.Agentic RL 问题模型",
+      "term": "Agentic RL 问题模型",
+      "en": "",
+      "definition": "智能体强化学习的形式化：智能体在**环境状态**（任务描述、已收集的信息、历史交互）中选择**行动**（调用工具、生成回复、决定下一步），环境（或评估器）反馈**奖励**并转移到新状态——如此多步交互直至任务结束，学习目标是优化整段任务的策略。",
+      "knowledgePointId": "ha.beg.ch11.k01",
+      "knowledgePointTitle": "把整场任务当考卷——Agentic RL 的基本问题模型"
+    },
+    {
+      "id": "term.ha.beg.ch11.k02.SFT（监督微调）",
+      "term": "SFT（监督微调）",
+      "en": "Supervised Fine-Tuning",
+      "definition": "用**高质量示范**（任务→理想回答的配对数据）微调预训练模型——让它学会“这类任务应该怎么答”的形态与格式。它学的是**像示范者**，不直接知道任务结果的好坏。",
+      "knowledgePointId": "ha.beg.ch11.k02",
+      "knowledgePointTitle": "抄作业与闯江湖——SFT 与强化学习的训练职责差异"
+    },
+    {
+      "id": "term.ha.beg.ch11.k02.RL（强化学习）训练",
+      "term": "RL（强化学习）训练",
+      "en": "",
+      "definition": "让模型在真实任务里**生成、被评价（奖励）、再调整**——按结果优化策略。它不要求标准答案（只要能评价好坏），学的是“怎样更好”，包括示范里没有的新解法。",
+      "knowledgePointId": "ha.beg.ch11.k02",
+      "knowledgePointTitle": "抄作业与闯江湖——SFT 与强化学习的训练职责差异"
+    },
+    {
+      "id": "term.ha.beg.ch11.k03.Agentic RL 训练闭环",
+      "term": "Agentic RL 训练闭环",
+      "en": "",
+      "definition": "训练运转的循环结构：**① 任务驱动**（智能体在任务里生成行动轨迹）→ **② 奖励产生**（环境/评价器对行为打分）→ **③ 策略更新**（按奖励调整模型参数——高分行为增强、低分减弱）→ **④ 重新评估**（新策略再跑任务、看真实表现）→ 回到 ①。闭环健康的前提：奖励与任务目标一致。",
+      "knowledgePointId": "ha.beg.ch11.k03",
+      "knowledgePointTitle": "分数涨了，活变差了——训练闭环与奖励一致性"
+    },
+    {
+      "id": "term.ha.beg.ch11.k04.SFT 数据",
+      "term": "SFT 数据",
+      "en": "",
+      "definition": "**示范配对**：任务→理想回答的成对数据（输入是题，输出是标准解法）。质量要求：回答确实好（示范的上限就是学习的上限）、格式统一、覆盖任务的典型形态。",
+      "knowledgePointId": "ha.beg.ch11.k04",
+      "knowledgePointTitle": "两套数据喂两套训练——SFT 数据与 RL 数据的职责区别"
+    },
+    {
+      "id": "term.ha.beg.ch11.k04.RL 数据",
+      "term": "RL 数据",
+      "en": "",
+      "definition": "**任务与可评价的结果**：只需要任务本身（模型自己生成回答）+ 判定好坏的机制（标准答案、测试通过、评分规则）。不要求“怎么答”的示范——只要“答完能判分”。",
+      "knowledgePointId": "ha.beg.ch11.k04",
+      "knowledgePointTitle": "两套数据喂两套训练——SFT 数据与 RL 数据的职责区别"
+    },
+    {
+      "id": "term.ha.beg.ch11.k04.评估集",
+      "term": "评估集",
+      "en": "Evaluation Set",
+      "definition": "**封存的独立任务集**：与训练数据隔离（held-out），用于检验真实能力。它是裁判不是教材——混入训练等于考试泄题，成绩即刻作废。",
+      "knowledgePointId": "ha.beg.ch11.k04",
+      "knowledgePointTitle": "两套数据喂两套训练——SFT 数据与 RL 数据的职责区别"
+    },
+    {
+      "id": "term.ha.beg.ch11.k05.Reward Design（奖励设计）",
+      "term": "Reward Design（奖励设计）",
+      "en": "",
+      "definition": "为 RL 训练构造评分函数的工程：从任务目标出发，把“什么是好的”翻译成可计算的分数。常见维度：**正确性**（答案对吗/测试过了吗）、**过程与步骤**（推理合理吗/步骤经济吗）、**格式合规**（符合输出规范吗）、**长度与成本**（简洁吗/调用省吗）。各维度加权合成总分。",
+      "knowledgePointId": "ha.beg.ch11.k05",
+      "knowledgePointTitle": "你奖励什么，就得到什么——Reward Design"
+    },
+    {
+      "id": "term.ha.beg.ch11.k05.权衡检查",
+      "term": "权衡检查",
+      "en": "Trade-off Check",
+      "definition": "多维度奖励合成的必经工序：逐对检查维度间的冲突场景（简洁 vs 正确：难题要长推理怎么办？步骤 vs 结果：过程漂亮但答案错怎么打分？），并为冲突设定优先级（如正确性是先决项——不正确则其他维度无效）。",
+      "knowledgePointId": "ha.beg.ch11.k05",
+      "knowledgePointTitle": "你奖励什么，就得到什么——Reward Design"
+    },
+    {
+      "id": "term.ha.beg.ch11.k06.SFT 的目的",
+      "term": "SFT 的目的",
+      "en": "",
+      "definition": "用高质量示范微调预训练模型，使其适配目标任务的行为形态：输出格式、领域风格、任务套路。它不灌新知识（底座已有），而是把“已有的能力”引导到“该出的形态”上——示范的上限决定学习的上限。",
+      "knowledgePointId": "ha.beg.ch11.k06",
+      "knowledgePointTitle": "先教会它照着写——SFT 的目的与 LoRA 思路"
+    },
+    {
+      "id": "term.ha.beg.ch11.k06.LoRA（低秩适配）",
+      "term": "LoRA（低秩适配）",
+      "en": "Low-Rank Adaptation",
+      "definition": "参数高效微调的主流方法：**冻结**预训练模型的全部原参数，只在旁边加一组**低秩小矩阵**（秩很低，参数量常为原模型的百分之零点几）参与训练。效果上接近全参数微调，显存与存储成本降一个量级——训完的 LoRA 权重是个小文件，可与基础模型组合复用。",
+      "knowledgePointId": "ha.beg.ch11.k06",
+      "knowledgePointTitle": "先教会它照着写——SFT 的目的与 LoRA 思路"
+    },
+    {
+      "id": "term.ha.beg.ch11.k07.SFT 训练与评估闭环",
+      "term": "SFT 训练与评估闭环",
+      "en": "",
+      "definition": "SFT 的完整流程：**① 准备数据**（高质量示范，上一课）、**② 训练**（最小化模仿损失）、**③ 任务评估**（在独立任务集上测真实能力——正确率、格式遵从率等）、**④ 训练前后对比**（与底座/上一版横向比）。四步缺一，结论就悬空。",
+      "knowledgePointId": "ha.beg.ch11.k07",
+      "knowledgePointTitle": "loss 下降不等于会干活——SFT 训练与评估闭环"
+    },
+    {
+      "id": "term.ha.beg.ch11.k08.GRPO（组相对策略优化）",
+      "term": "GRPO（组相对策略优化）",
+      "en": "Group Relative Policy Optimization",
+      "definition": "RL 训练算法（DeepSeek 团队提出并因 R1 的成功而广为人知）：对**同一个问题生成一组候选回答**（如 8/16 个），用奖励函数逐个打分，然后在**组内比较**——高于组均值的回答被增强、低于的被抑制。学习信号来自**组内相对优劣**，而非绝对分数。",
+      "knowledgePointId": "ha.beg.ch11.k08",
+      "knowledgePointTitle": "不看绝对分，看相对好——从 PPO 到 GRPO 的核心思想"
+    },
+    {
+      "id": "term.ha.beg.ch11.k09.GRPO 训练循环",
+      "term": "GRPO 训练循环",
+      "en": "",
+      "definition": "GRPO 的运转节奏：**① 生成**（对一批问题各采样一组候选）→ **② 奖励**（评价器逐个打分）→ **③ 组内比较**（算组均值与相对优劣）→ **④ 策略更新**（按相对信号调整参数）→ **⑤ 重复**（新策略回到①）。循环转动中，模型行为逐轮向组内优者靠拢。",
+      "knowledgePointId": "ha.beg.ch11.k09",
+      "knowledgePointTitle": "练兵要配仪表盘——GRPO 训练循环与监控"
+    },
+    {
+      "id": "term.ha.beg.ch11.k10.多维评估",
+      "term": "多维评估",
+      "en": "Multi-dimensional Evaluation",
+      "definition": "Agentic RL 评估的立体框架：**正确性**（答案对/任务成）、**推理质量**（过程合理吗——步骤充分、无臆造、无绕路）、**效率**（token 与调用成本、耗时）、**类别分项**（按任务难度/类型分列）。四维同看，任何一个维度的退步都无处藏身。",
+      "knowledgePointId": "ha.beg.ch11.k10",
+      "knowledgePointTitle": "别让总分骗了你——评估不能只看单一指标"
+    },
+    {
+      "id": "term.ha.beg.ch11.k11.Error Analysis（错误分析）",
+      "term": "Error Analysis（错误分析）",
+      "en": "",
+      "definition": "训练改进的情报流程：**① 收集失败样本**（held-out 与训练中的错误案例）；**② 分类错误模式**（按失败方式聚类——理解错题/方法错/格式错/放弃早）；**③ 定位原因**（模式映射到根因：数据缺这类示范？奖励没惩罚这种行为？策略漂移？）——输出是下一轮训练的针对性改法。",
+      "knowledgePointId": "ha.beg.ch11.k11",
+      "knowledgePointTitle": "错题本驱动下一轮——Error Analysis 训练法"
+    },
+    {
+      "id": "term.ha.beg.ch11.k12.端到端训练流水线",
+      "term": "端到端训练流水线",
+      "en": "End-to-End Pipeline",
+      "definition": "Agentic RL 的完整工程闭环：**① 数据**（示范+任务+评估集三种）→ **② SFT**（形态适配）→ **③ 评估**（SFT 验收，第 7 课）→ **④ GRPO**（奖励优化，第 8–9 课）→ **⑤ 再评估**（多维+基线，第 10 课）→ **⑥ 错误分析**（根因与改法，第 11 课）→ **⑦ 部署**（下一课）。环环的产出是下一环的输入，⑤⑥的结果回流到①②④（循环迭代）。",
+      "knowledgePointId": "ha.beg.ch11.k12",
+      "knowledgePointTitle": "一条流水线跑全程——End-to-End Agentic RL Pipeline"
+    },
+    {
+      "id": "term.ha.beg.ch11.k13.超参数",
+      "term": "超参数",
+      "en": "Hyperparameters",
+      "definition": "训练开始前设定、训练中不学习的配置项。Agentic RL 常见的：**学习率**（每步改多大）、**组大小**（GRPO 每题采几个候选）、**训练轮数**、**奖励权重**（各维度占比）、**KL 系数**（缰绳松紧）。它们的取值没有理论圣杯——只有实验对比。",
+      "knowledgePointId": "ha.beg.ch11.k13",
+      "knowledgePointTitle": "换了个厨房，菜还是那道菜——超参数与分布式训练的原则"
+    },
+    {
+      "id": "term.ha.beg.ch11.k13.分布式训练",
+      "term": "分布式训练",
+      "en": "Distributed Training",
+      "definition": "把训练的计算分布到多机多卡：数据并行（各卡算不同批次再合并梯度）、模型并行（大模型拆到多卡）等。它改变的是**计算的组织方式**（更快地完成同样的数学），**有效训练配置**（等效批次大小、学习率对应关系）要保持一致——否则“换厨房”顺带换了菜谱。",
+      "knowledgePointId": "ha.beg.ch11.k13",
+      "knowledgePointTitle": "换了个厨房，菜还是那道菜——超参数与分布式训练的原则"
+    },
+    {
+      "id": "term.ha.beg.ch11.k14.部署（模型上线）",
+      "term": "部署（模型上线）",
+      "en": "Deployment",
+      "definition": "训练成果进入生产的三步：**① 权重处理**——基础模型与 LoRA 增量的组合加载（或合并导出）、量化与显存规划；**② 推理环境构建**——推理引擎/服务框架、吞吐与延迟配置、与既有系统的接口（第 5 章三层的后端位）；**③ 任务级验证**——在部署环境里跑真实任务的验证集，确认行为与训练评估一致。",
+      "knowledgePointId": "ha.beg.ch11.k14",
+      "knowledgePointTitle": "从实验室到生产线——训练结果到部署"
+    },
+    {
+      "id": "term.ha.beg.ch12.k01.系统化评估",
+      "term": "系统化评估",
+      "en": "Systematic Evaluation",
+      "definition": "用一组**预先确定的、覆盖多类场景的测试任务**，按统一标准和指标，对一个系统进行的可重复测量。三个关键词：预先确定（不能事后挑题）、覆盖多类（不是一道题）、可重复（同样条件下结论稳定）。",
+      "knowledgePointId": "ha.beg.ch12.k01",
+      "knowledgePointTitle": "演示跑通了，然后呢——为什么智能体需要系统化评估"
+    },
+    {
+      "id": "term.ha.beg.ch12.k02.评估对象",
+      "term": "评估对象",
+      "en": "Evaluation Target",
+      "definition": "评估所测量的那个具体性质。智能体场景常见的三类：**内容质量**（生成的文字/数据好不好）、**行为正确性**（工具选择、函数、参数对不对）、**任务完成度**（最终结果达没达成目标）。对象必须在设计评估之前显式确定。",
+      "knowledgePointId": "ha.beg.ch12.k02",
+      "knowledgePointTitle": "先想清楚评什么——评估对象决定评估方法"
+    },
+    {
+      "id": "term.ha.beg.ch12.k03.工具调用能力链路",
+      "term": "工具调用能力链路",
+      "en": "Tool Calling Capability Chain",
+      "definition": "一次合格的工具调用由三步组成：**工具选择**（该调工具吗？调哪个？）、**函数确定**（具体函数名对吗？）、**参数赋值**（每个参数的值传对了吗？）。评估必须三步分开看——任何一步错，调用就是错的，即使另外两步全对。",
+      "knowledgePointId": "ha.beg.ch12.k03",
+      "knowledgePointTitle": "「调用了工具」≠「调对了工具」——工具调用能力链路"
+    },
+    {
+      "id": "term.ha.beg.ch12.k04.结构化匹配",
+      "term": "结构化匹配",
+      "en": "Structured Matching",
+      "definition": "工具调用评估的判分方法：先把模型的输出**解析成结构**（哪个函数、哪些参数、各是什么值），再与预期调用**逐字段比较语义**——函数名相同、每个参数的值等价，即判对；字面格式差异（参数顺序、空白、引号）不影响判定。",
+      "knowledgePointId": "ha.beg.ch12.k04",
+      "knowledgePointTitle": "字符串比对会冤枉好答案——为什么需要结构化匹配"
+    },
+    {
+      "id": "term.ha.beg.ch12.k05.分类评估",
+      "term": "分类评估",
+      "en": "Categorized Evaluation",
+      "definition": "把评估任务按**场景或能力类别**分组，分别统计表现的评估报告方式。工具调用的常见分类：单次调用、多重调用、并行调用、参数边界情况等。分类报表与总体均值并列呈现，类别间不可互相替代。",
+      "knowledgePointId": "ha.beg.ch12.k05",
+      "knowledgePointTitle": "平均分会说谎——分类评估与错误定位"
+    },
+    {
+      "id": "term.ha.beg.ch12.k06.端到端任务评估",
+      "term": "端到端任务评估",
+      "en": "End-to-end Evaluation",
+      "definition": "以**任务最终完成情况**为对象的评估：给智能体一个完整任务（不是一步调用），对照标准答案判最终产出。它衡量的是整辆车的路试表现，涵盖调用环节之外的所有能力。",
+      "knowledgePointId": "ha.beg.ch12.k06",
+      "knowledgePointTitle": "考卷不止一道题——GAIA 与通用助手能力评估"
+    },
+    {
+      "id": "term.ha.beg.ch12.k06.GAIA",
+      "term": "GAIA",
+      "en": "General AI Assistants Benchmark",
+      "definition": "面向通用 AI 助手的端到端基准：题目是**真实世界的问题**（需要检索、读文件、算数、推理组合才能解决），每题有唯一的标准答案，按难度分级。它考的不是某个环节，是“助手把事办成”的综合能力。",
+      "knowledgePointId": "ha.beg.ch12.k06",
+      "knowledgePointTitle": "考卷不止一道题——GAIA 与通用助手能力评估"
+    },
+    {
+      "id": "term.ha.beg.ch12.k07.答案归一化",
+      "term": "答案归一化",
+      "en": "Answer Normalization",
+      "definition": "判分前把模型答案和标准答案**转换到统一的比较形式**：统一大小写、去多余空白、统一日期/数字格式、等价表达映射（“北京”与“Beijing”）。归一化后仍然不同，才是真不同。",
+      "knowledgePointId": "ha.beg.ch12.k07",
+      "knowledgePointTitle": "大小写不是错——答案归一化与分级评估"
+    },
+    {
+      "id": "term.ha.beg.ch12.k07.分级评估",
+      "term": "分级评估",
+      "en": "Leveled Evaluation",
+      "definition": "把任务按难度分级（简单/中等/困难），**分别统计正确率**的报告方式。GAIA 等基准采用。分级暴露能力断层：哪一档塌了、塌了多少——总均值做不到这一点。",
+      "knowledgePointId": "ha.beg.ch12.k07",
+      "knowledgePointTitle": "大小写不是错——答案归一化与分级评估"
+    },
+    {
+      "id": "term.ha.beg.ch12.k08.自动评分",
+      "term": "自动评分",
+      "en": "Automatic Scoring",
+      "definition": "用程序规则打分的评估方法：格式校验、规则匹配、可计算的指标（长度、结构、是否含必填字段）。快、便宜、可全量跑；盲区是**只能测规则覆盖的性质**——逻辑错误、事实错误这类“需要理解”的问题它看不见。",
+      "knowledgePointId": "ha.beg.ch12.k08",
+      "knowledgePointTitle": "一个裁判不够用——多方法评估互补"
+    },
+    {
+      "id": "term.ha.beg.ch12.k08.参考比较",
+      "term": "参考比较",
+      "en": "Reference Comparison",
+      "definition": "把生成内容与已有参考（标准答案、参考样本）对照的评估方法。能发现偏离、遗漏；盲区是**质量上限被参考锁死**——参考没有的维度测不了，参考本身错则跟着错。",
+      "knowledgePointId": "ha.beg.ch12.k08",
+      "knowledgePointTitle": "一个裁判不够用——多方法评估互补"
+    },
+    {
+      "id": "term.ha.beg.ch12.k08.人工审核",
+      "term": "人工审核",
+      "en": "Human Review",
+      "definition": "由人逐条检查正确性、逻辑、表达的方法。最准、最贵、最慢；盲区是**不可全量**——只能抽样，且人也会疲劳、不一致。它的角色是兜底与校准，不是主力产能。",
+      "knowledgePointId": "ha.beg.ch12.k08",
+      "knowledgePointTitle": "一个裁判不够用——多方法评估互补"
+    },
+    {
+      "id": "term.ha.beg.ch12.k09.LLM Judge",
+      "term": "LLM Judge",
+      "en": "模型评审",
+      "definition": "用大语言模型按给定标准评价生成内容的方法：给 Judge 输入被评内容（和可选的参考标准），让它按**预定义的维度**输出分数与理由。它比规则灵活（能读语义）、比人工便宜（可大量跑），因此成为生成内容评估的主力初筛——但它是评估工具，不是真值的来源。",
+      "knowledgePointId": "ha.beg.ch12.k09",
+      "knowledgePointTitle": "让模型当裁判——LLM Judge 多维评价"
+    },
+    {
+      "id": "term.ha.beg.ch12.k10.Win Rate（胜率评估）",
+      "term": "Win Rate（胜率评估）",
+      "en": "相对评估",
+      "definition": "把生成内容与参考内容**成对**交给评判方（人工或 Judge），选出更好的一方，统计生成方的胜率。它规避了绝对打分的标准漂移（只比相对），适合快速回答“新版本比旧的/竞品好吗”。",
+      "knowledgePointId": "ha.beg.ch12.k10",
+      "knowledgePointTitle": "「比参考好」意味着什么——Win Rate 相对评估"
+    },
+    {
+      "id": "term.ha.beg.ch12.k11.人工验证",
+      "term": "人工验证",
+      "en": "Human Validation",
+      "definition": "由人对（自动评估放行或存疑的）内容做最终正确性检查：核对事实、验证逻辑、检查一致性。它是第 8 课漏斗的末端——**自动高分的严格错误，只有这道关口能拦**。",
+      "knowledgePointId": "ha.beg.ch12.k11",
+      "knowledgePointTitle": "最后一道人工关口——人工验证与质量闭环"
+    },
+    {
+      "id": "term.ha.beg.ch12.k11.质量闭环",
+      "term": "质量闭环",
+      "en": "Quality Loop",
+      "definition": "把评估发现的问题**系统性地反馈到生成端**并重新评估的循环：汇总错误模式 → 定位生成策略的问题 → 修改 → 重新跑评估 → 确认修复。评估从“打分的终点”变成“改进的起点”。",
+      "knowledgePointId": "ha.beg.ch12.k11",
+      "knowledgePointTitle": "最后一道人工关口——人工验证与质量闭环"
+    },
+    {
+      "id": "term.ha.beg.ch13.k01.完整业务链路",
+      "term": "完整业务链路",
+      "en": "End-to-end Business Chain",
+      "definition": "一个“能用”的 Agent 应用必须打通的四段：**需求**（用户要什么、约束是什么）→ **外部数据**（实时房价、天气、景点信息）→ **规划**（把数据组织成满足需求的方案）→ **展示**（用户看得懂、能执行、能修改的结果呈现）。任何一段缺失，产品就退回聊天框。",
+      "knowledgePointId": "ha.beg.ch13.k01",
+      "knowledgePointTitle": "会聊天 ≠ 会干活——从复杂业务到 Agent 应用"
+    },
+    {
+      "id": "term.ha.beg.ch13.k02.三层架构",
+      "term": "三层架构",
+      "en": "Three-tier Architecture",
+      "definition": "Agent 应用的经典分层：**前端层**（交互与展示：收集需求、呈现结果）、**后端 Agent 层**（组织任务：调用模型、编排工具、执行规划逻辑）、**外部服务层**（提供数据：酒店 API、天气服务、地图服务）。层间通过明确定义的接口通信，职责不越界。",
+      "knowledgePointId": "ha.beg.ch13.k02",
+      "knowledgePointTitle": "三层各管一段——分层架构与端到端数据流"
+    },
+    {
+      "id": "term.ha.beg.ch13.k03.类型化数据模型",
+      "term": "类型化数据模型",
+      "en": "Typed Data Model",
+      "definition": "对系统内流转的数据的**正式定义**：每个对象的字段清单、每个字段的类型（字符串/数字/日期）、必填还是可选、取值约束（日期格式、数值范围）。它是数据世界的宪法——所有代码围绕它展开，所有验证依据它执行。",
+      "knowledgePointId": "ha.beg.ch13.k03",
+      "knowledgePointTitle": "先定数据形状——类型化模型与边界验证"
+    },
+    {
+      "id": "term.ha.beg.ch13.k03.边界验证",
+      "term": "边界验证",
+      "en": "Boundary Validation",
+      "definition": "在数据**进入系统的地方**（外部服务返回处、用户提交处）执行的一致性检查：必填字段缺失、类型不符、格式错位、数值越界都在此拦截。合格的放行，不合格的按预案处理（重试/降级/告警），脏数据绝不向内传播。",
+      "knowledgePointId": "ha.beg.ch13.k03",
+      "knowledgePointTitle": "先定数据形状——类型化模型与边界验证"
+    },
+    {
+      "id": "term.ha.beg.ch13.k04.自底向上建模",
+      "term": "自底向上建模",
+      "en": "Bottom-up Modeling",
+      "definition": "数据建模的顺序策略：先定义**最小共用单元**（如位置：经纬度+地址+名称），再逐层组合成复杂对象（景点含位置、酒店含位置、日程含景点、总计划含日程）。每一层的类型由下层组合而成，共用单元只定义一次。",
+      "knowledgePointId": "ha.beg.ch13.k04",
+      "knowledgePointTitle": "搭积木的数据——自底向上的嵌套模型"
+    },
+    {
+      "id": "term.ha.beg.ch13.k05.全能 Agent 失控",
+      "term": "全能 Agent 失控",
+      "en": "Monolithic Agent Overload",
+      "definition": "单个 Agent 承担全部任务时的系统性退化：提示词为覆盖每个领域不断膨胀（互斥的规则挤在一起）、工具清单混杂（订酒店的步骤和查天气的步骤互相干扰）、出错误难定位（不知道是哪段规则的锅）。它是拆分多智能体的直接动因。",
+      "knowledgePointId": "ha.beg.ch13.k05",
+      "knowledgePointTitle": "一个全能选手的崩溃——拆分专业 Agent 的价值"
+    },
+    {
+      "id": "term.ha.beg.ch13.k05.专业 Agent",
+      "term": "专业 Agent",
+      "en": "Specialist Agent",
+      "definition": "按任务领域拆分出的单一职责 Agent：每个 Agent 有**自己的人设提示**（只管本领域）、**自己的工具清单**（只挂本领域的工具）、**明确的输出边界**（产出什么结构给下游）。旅行助手的经典拆法：酒店 Agent、天气 Agent、景点 Agent、规划 Agent（Planner）。",
+      "knowledgePointId": "ha.beg.ch13.k05",
+      "knowledgePointTitle": "一个全能选手的崩溃——拆分专业 Agent 的价值"
+    },
+    {
+      "id": "term.ha.beg.ch13.k06.Agent 三边界",
+      "term": "Agent 三边界",
+      "en": "Agent Boundaries",
+      "definition": "每个专业 Agent 的接口契约：**输入边界**（接收什么数据：字段、类型、来源）、**工具边界**（挂载哪些工具：且只挂这些）、**输出边界**（产出什么结构化数据：字段与格式）。三边界对内定义行为范围，对外提供协作接口。",
+      "knowledgePointId": "ha.beg.ch13.k06",
+      "knowledgePointTitle": "给每个部门发岗位说明书——Agent 的输入、工具与输出边界"
+    },
+    {
+      "id": "term.ha.beg.ch13.k07.Context Handoff",
+      "term": "Context Handoff",
+      "en": "上下文交接",
+      "definition": "多 Agent 协作中，把**下游完成任务所需的全部信息显式组装**后传递的动作：用户原始需求（约束、偏好）+ 各上游 Agent 的结果（结构化），按下游的输入边界组装。核心纪律：下游需要什么，交接里就有什么——缺了就是上游的 bug，不是下游的悟性。",
+      "knowledgePointId": "ha.beg.ch13.k07",
+      "knowledgePointTitle": "接力棒怎么交——协作流程与 Context Handoff"
+    },
+    {
+      "id": "term.ha.beg.ch13.k08.标准工具层",
+      "term": "标准工具层",
+      "en": "Standard Tool Layer",
+      "definition": "所有外部能力（API、服务、本地函数）的统一接入层：对上提供**统一格式的工具定义**（名称、参数、返回结构），对下用**适配器**消化各家 API 的差异（认证方式、字段命名、分页风格）。Agent 只见统一接口，不见原始差异。",
+      "knowledgePointId": "ha.beg.ch13.k08",
+      "knowledgePointTitle": "工具的统一国界——标准 Tool/MCP 边界"
+    },
+    {
+      "id": "term.ha.beg.ch13.k09.Agent 工具与普通 Service",
+      "term": "Agent 工具与普通 Service",
+      "en": "Agent Tools vs Plain Services",
+      "definition": "外部能力的两种接入方式：**Agent 工具**——需要动态决策何时用、怎么用（模型来判断与选择参数），挂到 Agent 的工具边界上；**普通 Service**——流程固定、参数机械（增强图片、发通知邮件），用确定性代码直接调用。判断标准：这个能力的调用需要“判断”吗？",
+      "knowledgePointId": "ha.beg.ch13.k09",
+      "knowledgePointTitle": "不是所有事都要 Agent——工具生命周期与共享能力"
+    },
+    {
+      "id": "term.ha.beg.ch13.k10.前后端数据契约",
+      "term": "前后端数据契约",
+      "en": "API Contract",
+      "definition": "前端与后端之间关于数据结构的约定：API 的每个端点返回什么结构（字段名、类型、必填可选），前端的类型模型与之**一一对应**。契约的一致性是页面正确渲染的前提——渲染代码的每个字段引用，都依赖契约里真的有这个字段。",
+      "knowledgePointId": "ha.beg.ch13.k10",
+      "knowledgePointTitle": "前后端的握手协议——数据契约与类型一致"
+    },
+    {
+      "id": "term.ha.beg.ch13.k11.异步任务用户状态",
+      "term": "异步任务用户状态",
+      "en": "Async Task UX States",
+      "definition": "长时任务的用户侧状态设计，三件套：**加载反馈**（明确告知“正在处理”及可见的阶段进度）、**防重复触发**（进行中禁止/合并重复提交）、**成败闭环**（结束时刻有明确成功或失败的呈现，失败给出下一步动作）。",
+      "knowledgePointId": "ha.beg.ch13.k11",
+      "knowledgePointTitle": "等待是一门设计——异步任务的用户状态"
+    },
+    {
+      "id": "term.ha.beg.ch13.k12.业务规则归属",
+      "term": "业务规则归属",
+      "en": "Business Logic Placement",
+      "definition": "每条业务规则（预算计算、时长估算、冲突检查）应该只在一个层执行：**掌握该规则所需全部数据的那个层**。归属判据：规则要用的输入，这一层是否都拿得到、拿得到的是否是最终值。多处执行同一规则=多处版本漂移的温床。",
+      "knowledgePointId": "ha.beg.ch13.k12",
+      "knowledgePointTitle": "规则住在哪里——业务逻辑放在正确的层"
+    },
+    {
+      "id": "term.ha.beg.ch13.k13.编辑状态机",
+      "term": "编辑状态机",
+      "en": "Editing State Machine",
+      "definition": "用户编辑流程的状态设计：**确认态**（已保存的当前版本）→ **编辑态**（未保存的临时修改，可预览）→ 取消（丢弃临时修改，**恢复到确认态**）或保存（临时修改升级为新的确认态）。铁律：取消必须无损恢复，保存必须全量同步。",
+      "knowledgePointId": "ha.beg.ch13.k13",
+      "knowledgePointTitle": "用户改了主意之后——编辑与状态一致性"
+    },
+    {
+      "id": "term.ha.beg.ch13.k13.单一数据源",
+      "term": "单一数据源",
+      "en": "Single Source of Truth",
+      "definition": "已确认的行程**只有一份**（后端的确认态数据）：地图视图、行程列表、预算汇总、导出功能全部读这一份。保存 = 更新这唯一的一份 + 通知所有视图刷新——不存在“地图自己的行程副本”。",
+      "knowledgePointId": "ha.beg.ch13.k13",
+      "knowledgePointTitle": "用户改了主意之后——编辑与状态一致性"
+    },
+    {
+      "id": "term.ha.beg.ch14.k01.深度研究",
+      "term": "深度研究",
+      "en": "Deep Research",
+      "definition": "对复杂问题的自动化研究流程：**拆解**（把大问题分解为可搜索的子问题）、**多轮取证**（逐个子问题搜索、阅读、筛选证据）、**综合**（跨子任务整合、去重、形成带引用的结论）。与单次搜索的本质区别：中间有结构化的研究过程，而不只是一问一答。",
+      "knowledgePointId": "ha.beg.ch14.k01",
+      "knowledgePointTitle": "一次搜索回答不了的问题——深度研究是什么"
+    },
+    {
+      "id": "term.ha.beg.ch14.k02.研究系统分层",
+      "term": "研究系统分层",
+      "en": "Research System Layers",
+      "definition": "深度研究系统的职责分层：**界面层**（提交问题、展示进度与结果）、**服务层**（任务生命周期管理：受理、状态、返回）、**研究协调器**（编排研究流程：规划→执行→报告）、**Agent 层**（各认知职责的执行者）、**工具层**（搜索、网页读取等能力供给）。",
+      "knowledgePointId": "ha.beg.ch14.k02",
+      "knowledgePointTitle": "研究工厂的流水线——系统分层数据流"
+    },
+    {
+      "id": "term.ha.beg.ch14.k03.研究 TODO",
+      "term": "研究 TODO",
+      "en": "Research TODO",
+      "definition": "研究计划中的子任务条目，合格要件两个：**研究意图**（这个子问题要回答什么——服务于原问题的哪个角度）和**可执行的搜索目标**（搜什么关键词、看什么来源、取什么数据）。两者缺一：缺意图是机械任务，缺搜索目标是空泛方向。",
+      "knowledgePointId": "ha.beg.ch14.k03",
+      "knowledgePointTitle": "把大问题切成能搜的小问题——TODO 驱动的任务分解"
+    },
+    {
+      "id": "term.ha.beg.ch14.k04.规划-执行-报告三阶段",
+      "term": "规划-执行-报告三阶段",
+      "en": "Plan–Execute–Report",
+      "definition": "深度研究的标准流程结构：**规划阶段**（把原问题变成 TODO 清单——定义“研究什么”）、**执行阶段**（逐 TODO 搜索取证、筛选证据、形成子任务摘要——产出“局部结论+证据”）、**报告阶段**（跨子任务综合、去重、组织成带引用的报告——产出“整体结论”）。",
+      "knowledgePointId": "ha.beg.ch14.k04",
+      "knowledgePointTitle": "规划、执行、报告——研究的三幕剧"
+    },
+    {
+      "id": "term.ha.beg.ch14.k05.认知职责拆分",
+      "term": "认知职责拆分",
+      "en": "Cognitive Role Split",
+      "definition": "按思维活动的类型而非技术环节拆分 Agent：**规划者**（问题→TODO：结构化拆解思维）、**子任务总结者**（证据→局部结论：提炼压缩思维）、**报告写作者**（局部→整体：综合组织思维）。每个角色有独立的人设提示、独立的输入输出契约、独立的优化空间。",
+      "knowledgePointId": "ha.beg.ch14.k05",
+      "knowledgePointTitle": "三个大脑各想各的——按认知职责拆分 Agent"
+    },
+    {
+      "id": "term.ha.beg.ch14.k06.工具调用可观测性",
+      "term": "工具调用可观测性",
+      "en": "Tool-call Observability",
+      "definition": "对每次工具调用的完整记录：**参数**（搜了什么关键词、传了什么输入）、**结果**（拿回了什么、多少条、来源是什么）、**状态**（成功/失败/超时/重试了几次）。三个要件合成一条调用事件，事件按时间串成调用轨迹。",
+      "knowledgePointId": "ha.beg.ch14.k06",
+      "knowledgePointTitle": "黑灯瞎火里跑不了研究——工具调用可观测性"
+    },
+    {
+      "id": "term.ha.beg.ch14.k07.研究依赖链",
+      "term": "研究依赖链",
+      "en": "Research Dependency Chain",
+      "definition": "研究流程中必须按序满足的依赖关系：**子任务摘要 ← 对应 TODO 的搜索结果**（总结者等搜索完成）；**报告 ← 全部子任务摘要**（写作者等所有摘要就绪）。依赖未满足就启动下游=让下游在没有输入的情况下工作——它只能猜。",
+      "knowledgePointId": "ha.beg.ch14.k07",
+      "knowledgePointTitle": "证据不能靠猜——顺序协作与上下文交接"
+    },
+    {
+      "id": "term.ha.beg.ch14.k08.统一搜索接口",
+      "term": "统一搜索接口",
+      "en": "Unified Search Interface",
+      "definition": "搜索能力的统一抽象层（第 13 章标准工具层的研究特化）：对上提供统一的搜索签名与结果结构，对下适配多家搜索供应商。研究场景的额外职责：**结果必须携带规范化来源信息**（URL、站点、时间、标题）——没有来源的结果不出接口。",
+      "knowledgePointId": "ha.beg.ch14.k08",
+      "knowledgePointTitle": "换搜索引擎不改研究系统——统一搜索接口与来源治理"
+    },
+    {
+      "id": "term.ha.beg.ch14.k08.来源治理",
+      "term": "来源治理",
+      "en": "Source Governance",
+      "definition": "证据进入 Agent 上下文前的处理流程：**去重**（同一内容/同一事件的回声合并）、**来源信息保留**（每条证据带 URL/站点/时间——证据链的原料）、**规模控制**（按相关度截断、控制进入上下文的条数与长度——窗口预算的管理）。",
+      "knowledgePointId": "ha.beg.ch14.k08",
+      "knowledgePointTitle": "换搜索引擎不改研究系统——统一搜索接口与来源治理"
+    },
+    {
+      "id": "term.ha.beg.ch14.k09.持久研究状态",
+      "term": "持久研究状态",
+      "en": "Persistent Research State",
+      "definition": "存放在模型上下文之外（数据库/文件）的研究工作区：**任务清单及状态**（每条 TODO：待办/进行/完成/失败）、**已收集的来源**（治理过的证据包）、**子任务摘要**。上下文是工作台（临时），工作区是仓库（持久）——两者职责分明。",
+      "knowledgePointId": "ha.beg.ch14.k09",
+      "knowledgePointTitle": "断了电也能接着查——持久研究状态与工具注册"
+    },
+    {
+      "id": "term.ha.beg.ch14.k10.Agent 输出验证",
+      "term": "Agent 输出验证",
+      "en": "Agent Output Validation",
+      "definition": "服务层对模型输出的标准处理流程（第 13 章边界验证的 Agent 输出版）：**语法解析**（是合法结构吗——JSON 能否 parse）、**字段完整性**（必填字段齐吗——子任务要有目标、摘要要有来源）、**业务语义**（值合理吗——日期在范围内、引用的来源真的在证据包里）。三关全过才形成业务对象进入下游。",
+      "knowledgePointId": "ha.beg.ch14.k10",
+      "knowledgePointTitle": "模型说“这是 JSON”不代表是 JSON——服务层验证 Agent 输出"
+    },
+    {
+      "id": "term.ha.beg.ch14.k11.子任务摘要",
+      "term": "子任务摘要",
+      "en": "Subtask Summary",
+      "definition": "单条 TODO 的证据压缩产物，构成三件：**局部结论**（这条子问题的答案）、**关键证据**（支撑结论的核心事实/数据）、**来源**（每条证据的出处 ID）。检验标准：读者不看原始搜索结果，也能理解并信任这条结论——压缩的是篇幅，不丢的是证据链。",
+      "knowledgePointId": "ha.beg.ch14.k11",
+      "knowledgePointTitle": "摘要与报告的分工——局部压缩与全局综合"
+    },
+    {
+      "id": "term.ha.beg.ch14.k11.最终报告",
+      "term": "最终报告",
+      "en": "Final Report",
+      "definition": "全部子任务摘要之上的综合产物，本职三件事：**跨任务去重**（三个摘要都引用的事实只呈现一次）、**组织结论**（按逻辑结构组装——分主题/分层次/分时间，而非按 TODO 顺序）、**保留引用**（每个论断挂来源——证据链的最后成品段）。",
+      "knowledgePointId": "ha.beg.ch14.k11",
+      "knowledgePointTitle": "摘要与报告的分工——局部压缩与全局综合"
+    },
+    {
+      "id": "term.ha.beg.ch14.k12.研究任务状态机",
+      "term": "研究任务状态机",
+      "en": "Research Task States",
+      "definition": "长研究任务的用户侧状态集：**规划中**（生成 TODO）、**搜索中**（取证进行，可到子任务粒度）、**总结中**（摘要生成）、**已完成**（报告就绪）、**失败**（原因+可重试）。核心纪律：只有“已完成”状态下的产物才标记为最终结果——中间状态的一切文本都是过程展示。",
+      "knowledgePointId": "ha.beg.ch14.k12",
+      "knowledgePointTitle": "让用户看见进度——长任务实时反馈"
+    },
+    {
+      "id": "term.ha.beg.ch14.k13.可追溯展示",
+      "term": "可追溯展示",
+      "en": "Traceable Presentation",
+      "definition": "研究结果页的分层结构：**第一层 报告正文**（结论+内嵌引用标记）；**第二层 子任务视图**（每个结论块对应哪条 TODO、摘要是什么）；**第三层 来源与执行状态**（原文链接、抓取时间、该子任务的调用轨迹）。三层从结论到证据到过程，逐层可下钻。",
+      "knowledgePointId": "ha.beg.ch14.k13",
+      "knowledgePointTitle": "结论要能翻账本——可追溯研究结果展示"
+    },
+    {
+      "id": "term.ha.beg.ch15.k01.客户端与 AI 服务解耦",
+      "term": "客户端与 AI 服务解耦",
+      "en": "Client–AI Decoupling",
+      "definition": "游戏系统的三层分工：**游戏客户端**（渲染、动画、玩家操作——画面与交互的一切）、**后端服务**（NPC 状态、关系数据、接口编排——数据的真相所在地）、**Agent 层**（NPC 的理解与生成——智能行为的生产者）。层间只经接口通信，互不越界。",
+      "knowledgePointId": "ha.beg.ch15.k01",
+      "knowledgePointTitle": "游戏归游戏，AI 归 AI——客户端与 AI 服务解耦"
+    },
+    {
+      "id": "term.ha.beg.ch15.k02.NPC 交互闭环",
+      "term": "NPC 交互闭环",
+      "en": "NPC Interaction Loop",
+      "definition": "玩家一次交互的完整处理链：**① 客户端发起**（收集输入、标识 NPC）→ **② 后端校验与加载**（请求合法吗、加载 NPC 的 Persona/记忆/关系状态）→ **③ Agent 处理**（生成回复与行为）→ **④ 状态更新**（好感度变化、对话历史入档）→ **⑤ 响应返回**（结构化回复+状态变化，客户端渲染）。五环全通，交互才完整。",
+      "knowledgePointId": "ha.beg.ch15.k02",
+      "knowledgePointTitle": "一句话走过的路——NPC 交互端到端闭环"
+    },
+    {
+      "id": "term.ha.beg.ch15.k03.Persona（角色人设）",
+      "term": "Persona（角色人设）",
+      "en": "",
+      "definition": "NPC 智能行为的稳定约束，四个组成：**身份**（是谁：背景、职业、经历）、**性格**（什么样：待人风格、价值倾向）、**行为边界**（不做什么：话题禁区、能力范围、时间习惯）、**说话方式**（怎么说：句式、口头禅、用词习惯）。Persona 在每轮交互的加载环节注入 Agent 上下文，持续生效。",
+      "knowledgePointId": "ha.beg.ch15.k03",
+      "knowledgePointTitle": "角色不能精神分裂——Persona 稳定约束 NPC"
+    },
+    {
+      "id": "term.ha.beg.ch15.k04.短期记忆",
+      "term": "短期记忆",
+      "en": "Short-term Memory",
+      "definition": "**当前对话会话内**的上下文：本轮之前的对话轮次、当前话题状态。作用是连续性（话题不跳跃、指代能理解）。会话结束即归档（转入长期），窗口成本可控。",
+      "knowledgePointId": "ha.beg.ch15.k04",
+      "knowledgePointTitle": "记得住上周，聊得起今天——短期与长期记忆分工"
+    },
+    {
+      "id": "term.ha.beg.ch15.k04.长期记忆",
+      "term": "长期记忆",
+      "en": "Long-term Memory",
+      "definition": "**跨会话持久**的历史库：过往对话的沉淀（约定、事件、偏好）。使用方式是**按相关性检索**——当前话题需要什么，检索什么进上下文（“玩家提到钓鱼”→检索出“上周约定教钓鱼”）。它是 NPC 认识玩家的资本。",
+      "knowledgePointId": "ha.beg.ch15.k04",
+      "knowledgePointTitle": "记得住上周，聊得起今天——短期与长期记忆分工"
+    },
+    {
+      "id": "term.ha.beg.ch15.k05.批量预制与实时生成",
+      "term": "批量预制与实时生成",
+      "en": "Batch Pre-generation vs Real-time",
+      "definition": "NPC 内容的两条生成通道：**批量预制**——不依赖具体玩家输入的内容（环境对白、背景活动、闲聊素材）离线批量生成、缓存备用；**实时生成**——依赖玩家当下输入与关系状态的内容（直接对话回应）现场生成。判断标准：这个内容在玩家到来前能确定吗？",
+      "knowledgePointId": "ha.beg.ch15.k05",
+      "knowledgePointTitle": "能预制的预制，该实时的实时——后台批量与实时交互"
+    },
+    {
+      "id": "term.ha.beg.ch15.k06.关系状态",
+      "term": "关系状态",
+      "en": "Relationship State",
+      "definition": "NPC 与玩家关系的持久业务数据（如好感度等级），三条属性：**事件驱动**（变化必须由明确的互动事件触发——帮了忙、放了鸽子）、**有边界**（变化幅度有规则、数值有上下限——不能一轮对话从 0 到 100）、**可持久**（落库存储、断电可恢复——它是玩家投入的沉淀）。",
+      "knowledgePointId": "ha.beg.ch15.k06",
+      "knowledgePointTitle": "好感度是资产——关系状态是持久业务状态"
+    },
+    {
+      "id": "term.ha.beg.ch15.k07.关系驱动的行为",
+      "term": "关系驱动的行为",
+      "en": "Relationship-driven Behavior",
+      "definition": "关系状态影响 NPC 行为的三个层面：**语气**（措辞的温度与随意的程度）、**信息开放度**（愿意透露多少——秘密、内部消息、Persona 边界的松动）、**主动性**（是否主动发起互动、惦记玩家）。三层由浅入深，构成“关系有感”的完整体验。",
+      "knowledgePointId": "ha.beg.ch15.k07",
+      "knowledgePointTitle": "关系要长在行为里——好感度如何影响 Agent"
+    },
+    {
+      "id": "term.ha.beg.ch15.k08.后端请求编排",
+      "term": "后端请求编排",
+      "en": "Backend Orchestration",
+      "definition": "NPC 请求在后端的处理流程五步：**① 校验**（请求合法、参数齐全）→ **② 加载**（NPC 的 Persona/记忆/关系，并标记临时占用——NPC 进入 busy）→ **③ 运行 Agent**（生成回复与行为）→ **④ 更新状态**（好感度、记忆落库）→ **⑤ 释放占用**（清 busy，NPC 恢复可交互）。",
+      "knowledgePointId": "ha.beg.ch15.k08",
+      "knowledgePointTitle": "「忙碌」不能是黑洞——后端编排与临时锁恢复"
+    },
+    {
+      "id": "term.ha.beg.ch15.k09.状态管理与事件日志",
+      "term": "状态管理与事件日志",
+      "en": "State & Event Log",
+      "definition": "后端的两种数据：**状态**（NPC/玩家的当前值——busy 标记、好感度当前分、当前对话对象：回答“现在怎么样”）；**事件日志**（带时间、对象、阶段的记录——每次交互五步各发生什么、每次状态变化因什么：回答“发生过什么”）。状态可被覆盖，日志只追加。",
+      "knowledgePointId": "ha.beg.ch15.k09",
+      "knowledgePointTitle": "现在的状态和过去的事——状态管理与可观测日志"
+    },
+    {
+      "id": "term.ha.beg.ch15.k09.并发状态冲突",
+      "term": "并发状态冲突",
+      "en": "Concurrent State Conflict",
+      "definition": "多个请求同时读写同一 NPC 状态引发的问题：两个玩家同时和 NPC 对话（都通过了 busy 检查——竞态）、两个交互同时更新好感度（后写覆盖先写——丢失更新）。解法两族：**串行化**（同一 NPC 的请求排队处理——简单可靠）与**原子更新**（数据库层面的原子操作/版本控制——高吞吐场景）。",
+      "knowledgePointId": "ha.beg.ch15.k09",
+      "knowledgePointTitle": "现在的状态和过去的事——状态管理与可观测日志"
+    },
+    {
+      "id": "term.ha.beg.ch15.k10.场景组件模块化",
+      "term": "场景组件模块化",
+      "en": "Scene Componentization",
+      "definition": "游戏场景的工程组织：把玩家控制、NPC 实体、对话界面、主场景管理拆为独立组件，各管各的职责；组件通过组合与配置复用——新内容 = 复用组件 + 差异配置，而不是复制代码。",
+      "knowledgePointId": "ha.beg.ch15.k10",
+      "knowledgePointTitle": "新 NPC 不该靠复制粘贴——场景组件模块化"
+    },
+    {
+      "id": "term.ha.beg.ch15.k11.交互状态机",
+      "term": "交互状态机",
+      "en": "Interaction State Machine",
+      "definition": "玩家与 NPC 交互的状态管理：**空闲**（自由移动）→ **可交互**（靠近 NPC，提示出现）→ **交互中**（对话打开，移动锁定，控制权移交对话）→ **恢复**（对话结束，锁定释放，控制权归还）→ 回到空闲。核心纪律：每条进入路径配一条退出路径，锁定的资源（移动、输入、UI）在退出时全部归还。",
+      "knowledgePointId": "ha.beg.ch15.k11",
+      "knowledgePointTitle": "聊完天要能走路——交互状态机"
+    },
+    {
+      "id": "term.ha.beg.ch15.k12.游戏主循环",
+      "term": "游戏主循环",
+      "en": "Game Loop",
+      "definition": "游戏的心跳：每秒 60 次的“接收输入→更新逻辑→渲染画面”循环。**主循环卡多久，画面就冻结多久**——60 帧/秒意味着每帧预算 16.7 毫秒，任何同步等待（网络请求动辄数百毫秒到数秒）都是冻结数十帧的灾难。",
+      "knowledgePointId": "ha.beg.ch15.k12",
+      "knowledgePointTitle": "别让主循环等你——异步客户端事件通信"
+    },
+    {
+      "id": "term.ha.beg.ch15.k13.乱序响应",
+      "term": "乱序响应",
+      "en": "Out-of-order Response",
+      "definition": "异步请求的响应不保证按发起顺序到达：后发的问题可能先得到回复（服务器负载、网络路径、生成时长都影响）。小镇场景的典型：玩家先问 A（生成慢）、转而问 B（生成快）——B 的回复先到，A 的后到。**任何“直接用最新到达的回复更新界面”的设计都会被乱序击穿**。",
+      "knowledgePointId": "ha.beg.ch15.k13",
+      "knowledgePointTitle": "迟到的信要核对收件人——乱序响应与状态一致性"
+    },
+    {
+      "id": "term.ha.beg.ch15.k13.响应核对",
+      "term": "响应核对",
+      "en": "Response Reconciliation",
+      "definition": "异步响应到达后的更新前检查，两项：**交互对象**（这笔回复对应哪个 NPC/哪个会话——请求发出时带的标识）与**当前状态**（该会话还活着吗——玩家还在对话中吗）。核对通过才更新界面；过期响应（对象不符或会话已结束）静默归档（不弹窗、不报错、留日志）。",
+      "knowledgePointId": "ha.beg.ch15.k13",
+      "knowledgePointTitle": "迟到的信要核对收件人——乱序响应与状态一致性"
+    },
+    {
+      "id": "term.ha.beg.ch16.k01.可交付系统",
+      "term": "可交付系统",
+      "en": "Deliverable System",
+      "definition": "毕业设计的合格形态：围绕一个**真实问题**，完成设计（怎么拆解）、实现（真的做出来）、验证（证明它工作）和交付（别人能复现使用）四个环节的完整闭环。概念清单、架构图、PPT 都只是它的附件，不是它本身。",
+      "knowledgePointId": "ha.beg.ch16.k01",
+      "knowledgePointTitle": "课程的最后一关——从知识走向可交付系统"
+    },
+    {
+      "id": "term.ha.beg.ch16.k02.可复现交付",
+      "term": "可复现交付",
+      "en": "Reproducible Delivery",
+      "definition": "接手者**不需要原作者在场**就能把项目跑起来并验证效果的交付标准。五件套：实现（源码）、依赖定义（装什么）、配置说明（配什么）、使用说明（怎么跑）、示例（跑什么样）。",
+      "knowledgePointId": "ha.beg.ch16.k02",
+      "knowledgePointTitle": "别人拿到你的项目能跑起来吗——可复现交付物清单"
+    },
+    {
+      "id": "term.ha.beg.ch16.k03.问题优先选题",
+      "term": "问题优先选题",
+      "en": "Problem-first Selection",
+      "definition": "选题的第一原则：先明确**用户**（谁在受这个问题的折磨）、**真实问题**（具体到能描述一个场景）和**成功标准**（做到什么程度算解决），然后**只选择解决它所需的技术**。技术是手段清单，不是目的本身。",
+      "knowledgePointId": "ha.beg.ch16.k03",
+      "knowledgePointTitle": "先有问题，再有技术——问题优先的选题"
+    },
+    {
+      "id": "term.ha.beg.ch16.k04.核心场景",
+      "term": "核心场景",
+      "en": "Core Scenario",
+      "definition": "项目**最小但端到端完整**的使用路径：从真实输入进入，经过系统的关键环节，产出可验收的结果。判定标准：砍掉它项目不成立，它之外的都是增强。毕业设计必须优先保证核心场景全程可演示。",
+      "knowledgePointId": "ha.beg.ch16.k04",
+      "knowledgePointTitle": "砍功能的勇气——控制范围与可完成性"
+    },
+    {
+      "id": "term.ha.beg.ch16.k05.配置模板",
+      "term": "配置模板",
+      "en": "Config Template",
+      "definition": "说明项目需要哪些配置项的**示例文件**（如 config.example.yaml、.env.example）：列出每个配置项的名称、格式和用途，值用占位符。它进仓库，是配置的“说明书”。",
+      "knowledgePointId": "ha.beg.ch16.k05",
+      "knowledgePointTitle": "让项目在任何机器上复活——可复现环境与 Secret 分离"
+    },
+    {
+      "id": "term.ha.beg.ch16.k06.仓库目录边界",
+      "term": "仓库目录边界",
+      "en": "Repository Layout",
+      "definition": "按文件性质分区存放的仓库组织方式：**源码**（src/ 或包目录）、**示例数据**（examples/ 或 data/）、**输出**（output/，入 .gitignore）、**文档**（docs/ 或 README 体系）、**配置**（config/ 模板）。分区让每种文件的归属唯一，新成员按图索骥。",
+      "knowledgePointId": "ha.beg.ch16.k06",
+      "knowledgePointTitle": "打开仓库不迷路——清晰的目录边界"
+    },
+    {
+      "id": "term.ha.beg.ch16.k07.README 使用契约",
+      "term": "README 使用契约",
+      "en": "Usage Contract",
+      "definition": "README 的本质：项目与使用者之间的契约——承诺“照此操作能得到承诺的结果”。六段：**目的**（解决什么问题、给谁）、**安装**（装什么环境）、**配置**（填什么参数）、**运行**（敲什么命令）、**使用**（怎么交互）、**验证**（怎么确认成功）。",
+      "knowledgePointId": "ha.beg.ch16.k07",
+      "knowledgePointTitle": "README 是使用契约——六段式写法"
+    },
+    {
+      "id": "term.ha.beg.ch16.k08.错误路径测试",
+      "term": "错误路径测试",
+      "en": "Error Path Testing",
+      "definition": "对系统**非正常输入与环境**下行为的验证。智能体项目三条必测：**缺配置**（密钥未填、文件不存在）、**坏输入**（格式错误、超长、空值）、**外部服务失败**（模型 API 超时、工具返回错误）。每条路径的合格标准：行为可预期（明确报错或优雅降级），而不是崩溃或静默错行。",
+      "knowledgePointId": "ha.beg.ch16.k08",
+      "knowledgePointTitle": "崩溃也要有剧本——测试错误路径与大资源管理"
+    },
+    {
+      "id": "term.ha.beg.ch16.k08.大资源管理",
+      "term": "大资源管理",
+      "en": "Large Asset Management",
+      "definition": "对模型权重、数据集等大文件的处理原则：**仓库只存获取方式（下载脚本+地址+校验值），不存文件本身**。版本管理适合文本差异，不适合二进制巨物——每次变更都让仓库膨胀。",
+      "knowledgePointId": "ha.beg.ch16.k08",
+      "knowledgePointTitle": "崩溃也要有剧本——测试错误路径与大资源管理"
+    },
+    {
+      "id": "term.ha.beg.ch16.k09.原子提交",
+      "term": "原子提交",
+      "en": "Atomic Commit",
+      "definition": "一个提交只做**一件事**（一个功能、一个修复、一次重构），提交信息说清**改了什么和为什么**。反面是“巨型提交”：修 bug、加功能、改格式混在一起——审阅者无法分段理解，回滚时无法部分撤销。",
+      "knowledgePointId": "ha.beg.ch16.k09",
+      "knowledgePointTitle": "让别人看懂你改了什么——可审阅的 Git 与 PR"
+    },
+    {
+      "id": "term.ha.beg.ch16.k09.可审阅 PR",
+      "term": "可审阅 PR",
+      "en": "Reviewable Pull Request",
+      "definition": "让审阅者在**不问你的情况下**理解并验证这个 PR 的交付形态。四段：**目的**（解决什么问题、为什么做）、**变更**（改了什么，按块罗列）、**验证**（怎么确认有效——测试、截图、数据）、**复现**（审阅者自己怎么验）。",
+      "knowledgePointId": "ha.beg.ch16.k09",
+      "knowledgePointTitle": "让别人看懂你改了什么——可审阅的 Git 与 PR"
+    },
+    {
+      "id": "term.ha.beg.ch16.k10.反馈闭环",
+      "term": "反馈闭环",
+      "en": "Feedback Loop",
+      "definition": "Review 的完整周期：**提交**（PR 就绪）→ **审阅**（Reviewer 给出意见）→ **修改**（修复或说明不修的理由）→ **验证**（跑测试/评估确认修复有效）→ **更新**（推送新提交，逐条回应意见）。五步走完才回到“就绪”——中途任何一步跳过，闭环就断。",
+      "knowledgePointId": "ha.beg.ch16.k10",
+      "knowledgePointTitle": "Review 不是闯关——反馈闭环的正确姿势"
+    },
+    {
+      "id": "term.ha.beg.ch16.k11.项目设计链条",
+      "term": "项目设计链条",
+      "en": "Project Design Chain",
+      "definition": "示例项目里可迁移的骨架：**问题**（谁的真实问题）→ **工具**（为此接了哪些能力）→ **Agent**（怎么组织决策与流程）→ **输入/输出**（数据契约长什么样）→ **演示**（端到端怎么证明有效）。五个环节的**连接方式**是模式，具体取值是场景。",
+      "knowledgePointId": "ha.beg.ch16.k11",
+      "knowledgePointTitle": "看示例学什么——从示例项目抽取通用模式"
+    },
+    {
+      "id": "term.ha.beg.ch16.k12.项目质量维度",
+      "term": "项目质量维度",
+      "en": "Project Quality Dimensions",
+      "definition": "综合评价智能体项目的五个维度：**问题清晰**（价值层）、**功能有效**（效果层）、**架构合理**（结构层）、**可靠健壮**（异常层）、**可复现交付**（工程层）。每个维度的合格不看自称，看证据。",
+      "knowledgePointId": "ha.beg.ch16.k12",
+      "knowledgePointTitle": "给项目打分——综合判断项目质量"
+    }
+  ]
+}

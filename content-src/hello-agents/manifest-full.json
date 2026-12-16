@@ -1,0 +1,28 @@
+{
+  "pipelineVersion": "1",
+  "schemaVersion": "1.1",
+  "packageId": "hello-agents.zh-cn.chapter01.sample",
+  "contentVersion": "3.0+5caceca4e4c9",
+  "generatedAt": "2026-09-28T00:00:00Z",
+  "courseFile": "course.json",
+  "sourceLockFile": "source-lock-full.json",
+  "chapterFiles": [
+    "chapters/ch01.json",
+    "chapters/ch02.json",
+    "chapters/ch03.json",
+    "chapters/ch04.json",
+    "chapters/ch05.json",
+    "chapters/ch06.json",
+    "chapters/ch07.json",
+    "chapters/ch08.json",
+    "chapters/ch09.json",
+    "chapters/ch10.json",
+    "chapters/ch11.json",
+    "chapters/ch12.json",
+    "chapters/ch13.json",
+    "chapters/ch14.json",
+    "chapters/ch15.json",
+    "chapters/ch16.json"
+  ],
+  "expectedCanonicalSha256": "14a5d7ef49d0c487dc2ded2bebd338c2e3e018adc5af17b793e46f72fcf222de"
+}
